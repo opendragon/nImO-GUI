@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
-// Used by Manage.rc
+// Used by Manager.rc
 
 // Next default values for new objects
 //

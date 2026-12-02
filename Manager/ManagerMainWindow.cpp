@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageMainWindow.cpp
+//  File:       ManagerMainWindow.cpp
 //
 //  Project:    nImO
 //
@@ -38,8 +38,8 @@
 
 #include <JuceHeader.h>
 
-#include "ManageMainWindow.h"
-//!!#include "ManageMainComponent.h"
+#include "ManagerMainWindow.h"
+//!!#include "ManagerMainComponent.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -79,10 +79,10 @@
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-ManageMainWindow::ManageMainWindow
+ManagerMainWindow::ManagerMainWindow
     (const juce::String &   name) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
-        _theMainComponent{new ManageMainComponent}*/
+        _theMainComponent{new ManagerMainComponent}*/
 {
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
@@ -99,12 +99,12 @@ ManageMainWindow::ManageMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-}   // ManageMainWindow::ManageMainWindow
+}   // ManagerMainWindow::ManagerMainWindow
 
-ManageMainWindow::~ManageMainWindow
+ManagerMainWindow::~ManagerMainWindow
     (void)
 {
-}   // ManageMainWindow::~ManageMainWindow
+}   // ManagerMainWindow::~ManagerMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -112,50 +112,50 @@ ManageMainWindow::~ManageMainWindow
 
 #if 0
 void
-ManageMainWindow::addLine
+ManagerMainWindow::addLine
     (const char *   aLine)
 {
     _theMainComponent->addLine(aLine);
-}   // ManageMainWindow::addLine
+}   // ManagerMainWindow::addLine
 
 void
-ManageMainWindow::closeButtonPressed
+ManagerMainWindow::closeButtonPressed
     (void)
 {
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
-}   // ManageMainWindow::closeButtonPressed
+}   // ManagerMainWindow::closeButtonPressed
 
 bool
-ManageMainWindow::getEnableTracking
+ManagerMainWindow::getEnableTracking
     (void)
     const
 {
     return _theMainComponent->getEnableTracking();
-}   // ManageMainWindow::getEnableTracking
+}   // ManagerMainWindow::getEnableTracking
 
 bool
-ManageMainWindow::getWatchForLogMessages
+ManagerMainWindow::getWatchForLogMessages
     (void)
     const
 {
     return _theMainComponent->getWatchForLogMessages();
-}   // ManageMainWindow::getWatchForLogMessages
+}   // ManagerMainWindow::getWatchForLogMessages
 
 bool
-ManageMainWindow::getWatchForRegistrySearchMessages
+ManagerMainWindow::getWatchForRegistrySearchMessages
     (void)
     const
 {
     return _theMainComponent->getWatchForRegistrySearchMessages();
-}   // ManageMainWindow::getWatchForRegistrySearchMessages
+}   // ManagerMainWindow::getWatchForRegistrySearchMessages
 
 bool
-ManageMainWindow::getWatchForStatusMessages
+ManagerMainWindow::getWatchForStatusMessages
     (void)
     const
 {
     return _theMainComponent->getWatchForStatusMessages();
-}   // ManageMainWindow::getWatchForStatusMessages
+}   // ManagerMainWindow::getWatchForStatusMessages
 #endif//0
 
 #if defined(__APPLE__)

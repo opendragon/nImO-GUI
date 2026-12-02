@@ -1,10 +1,10 @@
 #--------------------------------------------------------------------------------------------------
 #
-#  File:       non-iOS/Manage/CMakeLists.txt
+#  File:       non-iOS/Manager/CMakeLists.txt
 #
 #  Project:    nImO
 #
-#  Contains:   The CMAKE definitions for the Manage application.
+#  Contains:   The CMAKE definitions for the Manager application.
 #
 #  Written by: Norman Jaffe
 #
@@ -36,7 +36,7 @@
 #
 #--------------------------------------------------------------------------------------------------
 
-set(THIS_SOURCE_DIR ${PROJECT_SOURCE_DIR}/../Manage)
+set(THIS_SOURCE_DIR ${PROJECT_SOURCE_DIR}/../Manager)
 
 set(THIS_TARGET nImOmanage)
 
@@ -55,7 +55,7 @@ juce_add_gui_app(${THIS_TARGET}
                 COMPANY_WEBSITE "http://www.opendragon.com"
                 COMPANY_COPYRIGHT "Copyright (c) 2026 by OpenDragon"
                 FOLDER "${THIS_SOURCE_DIR}"
-                ICON_BIG "${THIS_SOURCE_DIR}/manageIconBig.jpg"
+                ICON_BIG "${THIS_SOURCE_DIR}/managerIconBig.jpg"
                 LOCAL_NETWORK_PERMISSION_ENABLED TRUE
                 LOCAL_NETWORK_PERMISSION_TEXT "${THIS_TARGET} needs local network access in order to connect to nImO services."
                 NETWORK_MULTICAST_ENABLED TRUE)
@@ -63,13 +63,13 @@ juce_add_gui_app(${THIS_TARGET}
 juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
-                ${THIS_SOURCE_DIR}/ManageApplication.cpp
+                ${THIS_SOURCE_DIR}/ManagerApplication.cpp
                 #${THIS_SOURCE_DIR}/WatcherFilterComponent.cpp
-                ${THIS_SOURCE_DIR}/ManageMain.cpp
+                ${THIS_SOURCE_DIR}/ManagerMain.cpp
                 #${THIS_SOURCE_DIR}/WatcherMainComponent.cpp
-                ${THIS_SOURCE_DIR}/ManageMainWindow.cpp
+                ${THIS_SOURCE_DIR}/ManagerMainWindow.cpp
                 #${THIS_SOURCE_DIR}/WatcherMenuBar.cpp
-                ${THIS_SOURCE_DIR}/ManageThread.cpp
+                ${THIS_SOURCE_DIR}/ManagerThread.cpp
                 ${VERS_RESOURCE})
 
 target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR})

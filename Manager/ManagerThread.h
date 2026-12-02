@@ -1,10 +1,10 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageMainWindow.h
+//  File:       ManagerThread.h
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a GUI window to control a nImO installation.
+//  Contains:   The class declaration for a thread to control a nImO installation.
 //
 //  Written by: Norman Jaffe
 //
@@ -36,10 +36,11 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(ManageMainWindow_H_))
-# define ManageMainWindow_H_   /* Header guard */
+#if (! defined(ManagerThread_H_))
+# define ManagerThread_H_ /* Header guard */
 
 # include <JuceHeader.h>
+# include <nImOreceiveQueue.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -47,16 +48,16 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a GUI window to control a #nImO installation. */
+ @brief The class declaration for a thread to control a #nImO installation. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
 // Forward declarations.
-class ManageMainComponent;
+class ManagerMainWindow;
 
-/*! @brief A class to provide a GUI window to control a #nImO installation. */
-class ManageMainWindow final : public juce::DocumentWindow
+/*! @brief A class to monitor the receive queue for the application. */
+class ManagerThread final : public juce::Thread
 {
     public :
         // Public type definitions.
@@ -68,65 +69,33 @@ class ManageMainWindow final : public juce::DocumentWindow
         // Private type definitions.
 
         /*! @brief The class that this class is derived from. */
-        using inherited = juce::DocumentWindow;
+        using inherited = juce::Thread;
 
-    public:
+    public :
         // Public methods.
 
         /*! @brief The constructor.
-         @param[in] name The name of the window. */
-        ManageMainWindow
-            (const juce::String &   name);
+         @param[in] name The name of the thread.
+         @param[in] theQueue The queue to hold messages received by this thread.
+         @param[in] theWindow The window where the messages are to be displayed. */
+        ManagerThread
+            (const juce::String &   name,
+             nImO::ReceiveQueue &   theQueue,
+             ManagerMainWindow *    theWindow);
 
         /*! @brief The destructor. */
-        ~ManageMainWindow
+        ~ManagerThread
             (void)
             override;
 
-#if 0
-    /*! @brief Add a line of text to the window.
-         @param[in] aLine The text to add. */
-        void
-        addLine
-            (const char *   aLine);
-
-        /*! @brief The 'close' button has been pressed. */
-        void
-        closeButtonPressed
-            (void)
-            override;
-
-        /*! @brief Return whether tracking is enabled.
-         @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
-        bool
-        getEnableTracking
-            (void)
-            const;
-
-        /*! @brief Return @c true if log messages are being tracked.
-         @return @c true if log messages are being tracked. */
-        bool
-        getWatchForLogMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if Registry search messages are being tracked.
-         @return @c true if Registry search messages are being tracked. */
-        bool
-        getWatchForRegistrySearchMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if status messages are being tracked.
-         @return @c true if status messages are being tracked. */
-        bool
-        getWatchForStatusMessages
-            (void)
-            const;
-#endif//0
-    
     protected :
         // Protected methods.
+
+        /*! @brief The run loop for the thread. */
+        void
+        run
+            (void)
+            override;
 
     private :
         // Private methods.
@@ -140,11 +109,15 @@ class ManageMainWindow final : public juce::DocumentWindow
     private :
         // Private fields.
 
-        /*! @brief The main component of the window. */
-        ManageMainComponent *  _theMainComponent;
+        /*! @brief The sequence of received messages. */
+        nImO::ReceiveQueue &    _receiveQueue;
 
-        JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(ManageMainWindow)
+        /*! @brief The window where the messages will be displayed. */
+        ManagerMainWindow * _theWindow;
 
-};  // ManageMainWindow
+};
 
-#endif // not defined(ManageMainWindow_H_)
+/*! @brief Set to @c true to cause the watch thread to terminate. */
+extern std::atomic<bool>    gManagerThreadStop;
+
+#endif // not defined(nImOManagerThread_H_)

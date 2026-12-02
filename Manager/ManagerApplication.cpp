@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageApplication.cpp
+//  File:       ManagerApplication.cpp
 //
 //  Project:    nImO
 //
@@ -38,9 +38,9 @@
 
 #include <JuceHeader.h>
 
-#include "ManageApplication.h"
-#include "ManageThread.h"
-#include "ManageMainWindow.h"
+#include "ManagerApplication.h"
+#include "ManagerThread.h"
+#include "ManagerMainWindow.h"
 
 #include <nImOmainSupport.h>
 #include <nImOstandardOptions.h>
@@ -85,39 +85,39 @@ nImO::ReceiveQueue  gReceiveQueue;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-ManageApplication::ManageApplication
+ManagerApplication::ManagerApplication
     (void) :
         inherited{}
 {
-}   // ManageApplication::ManageApplication
+}   // ManagerApplication::ManagerApplication
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-ManageApplication::anotherInstanceStarted
+ManagerApplication::anotherInstanceStarted
     (const juce::String &   commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-}   // ManageApplication::anotherInstanceStarted
+}   // ManagerApplication::anotherInstanceStarted
 
 const juce::String
-ManageApplication::getApplicationName
+ManagerApplication::getApplicationName
     (void)
 {
     return ProjectInfo::projectName;
-}   // ManageApplication::getApplicationName
+}   // ManagerApplication::getApplicationName
 
 const juce::String
-ManageApplication::getApplicationVersion
+ManagerApplication::getApplicationVersion
     (void)
 {
     return ProjectInfo::versionString;
-}   // ManageApplication::getApplicationVersion
+}   // ManagerApplication::getApplicationVersion
 
 void
-ManageApplication::initialise
+ManagerApplication::initialise
     (const juce::String &   commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
@@ -125,7 +125,7 @@ ManageApplication::initialise
     auto    appNameAsString{std::string{getApplicationName().toRawUTF8()}};
     auto    appNameLength{appNameAsString.size()};
 
-    _mainWindow.reset(new ManageMainWindow{appNameAsString.c_str()});
+    _mainWindow.reset(new ManagerMainWindow{appNameAsString.c_str()});
     const auto  params{JUCEApplication::getCommandLineParameterArray()};
     int         argc{params.size() + 1};
     char * *    argv;
@@ -163,7 +163,7 @@ ManageApplication::initialise
     ODL_ENTER(); //####
     nImO::Initialize();
     nImO::ReportVersions();
-    if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Watch nImO"s, "Manage"s, 2026, nImO::kCopyrightName, optionValues, nullptr,
+    if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Watch nImO"s, "Manager"s, 2026, nImO::kCopyrightName, optionValues, nullptr,
                                      nImO::kSkipExpandedOption | nImO::kSkipFlavoursOption | nImO::kSkipLoggingOption | nImO::kSkipMachineOption))
     {
         nImO::LoadConfiguration(optionValues._configFilePath);
@@ -174,10 +174,10 @@ ManageApplication::initialise
                                   (void)
                                     {
                                         gReceiveQueue.stop();
-                                        gManageThreadStop = true;
-                                        ODL_B1(gManageThreadStop); //####
+                                        gManagerThreadStop = true;
+                                        ODL_B1(gManagerThreadStop); //####
                                     });
-            _searchContext.reset(new nImO::SearchContext{"Manage"s, optionValues._logging});
+            _searchContext.reset(new nImO::SearchContext{"Manager"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_searchContext->getLoggingInfo()};
             auto    registrySearchConnection{_searchContext->getRegistrySearchInfo()};
@@ -187,7 +187,7 @@ ManageApplication::initialise
             _registrySearchReceiver.reset(new nImO::ReceiveFromMulticast{_searchContext->getService(), registrySearchConnection, gReceiveQueue, nImO::kMessageFromRegistrySearch});
             _statusReceiver.reset(new nImO::ReceiveFromMulticast{_searchContext->getService(), statusConnection, gReceiveQueue, nImO::kMessageFromStatus});
             ODL_P3(_logReceiver.get(), _registrySearchReceiver.get(), _statusReceiver.get()); //####
-            _manageThread.reset(new ManageThread{"Manage", gReceiveQueue, _mainWindow.get()});
+            _manageThread.reset(new ManagerThread{"Manager", gReceiveQueue, _mainWindow.get()});
             _manageThread->startThread();
         }
         catch (const std::string &  fault)
@@ -210,25 +210,25 @@ ManageApplication::initialise
         shutdown();
     }
 #endif//0
-}   // ManageApplication::initialise
+}   // ManagerApplication::initialise
 
 bool
-ManageApplication::moreThanOneInstanceAllowed
+ManagerApplication::moreThanOneInstanceAllowed
     (void)
 {
     return true;
-}   // ManageApplication::moreThanOneInstanceAllowed
+}   // ManagerApplication::moreThanOneInstanceAllowed
 
 void
-ManageApplication::shutdown
+ManagerApplication::shutdown
     (void)
 {
     stopActivity();
 //!!    _mainWindow = nullptr;
-}   // ManageApplication::shutdown
+}   // ManagerApplication::shutdown
 
 void
-ManageApplication::stopActivity
+ManagerApplication::stopActivity
     (void)
 {
     nImO::gKeepRunning = false;
@@ -236,15 +236,15 @@ ManageApplication::stopActivity
 //!!    _logReceiver->stop();
 //!!    _registrySearchReceiver->stop();
 //!!    _statusReceiver->stop();
-}   // ManageApplication::stopActivity
+}   // ManagerApplication::stopActivity
 
 void
-ManageApplication::systemRequestedQuit
+ManagerApplication::systemRequestedQuit
     (void)
 {
     stopActivity();
     quit();
-}   // ManageApplication::systemRequestedQuit
+}   // ManagerApplication::systemRequestedQuit
 
 #if defined(__APPLE__)
 # pragma mark Global functions

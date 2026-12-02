@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageThread.cpp
+//  File:       ManagerThread.cpp
 //
 //  Project:    nImO
 //
@@ -36,8 +36,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#include "ManageThread.h"
-#include "ManageMainWindow.h"
+#include "ManagerThread.h"
+#include "ManagerMainWindow.h"
 
 #include <BasicTypes/nImOinteger.h>
 #include <BasicTypes/nImOstring.h>
@@ -72,7 +72,7 @@
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
 
-std::atomic_bool    gManageThreadStop;
+std::atomic_bool    gManagerThreadStop;
 
 #if defined(__APPLE__)
 # pragma mark Local functions
@@ -86,36 +86,36 @@ std::atomic_bool    gManageThreadStop;
 # pragma mark Constructors and Destructors
 #endif // defined(__APPLE__)
 
-ManageThread::ManageThread
+ManagerThread::ManagerThread
     (const juce::String &   name,
      nImO::ReceiveQueue &   theQueue,
-     ManageMainWindow *     theWindow) :
+     ManagerMainWindow *     theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // ManageThread::ManageThread
+}   // ManagerThread::ManagerThread
 
-ManageThread::~ManageThread
+ManagerThread::~ManagerThread
     (void)
 {
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // ManageThread::~ManageThread
+}   // ManagerThread::~ManagerThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
 void
-ManageThread::run
+ManagerThread::run
     (void)
 {
     ODL_ENTER(); //####
 #if 0
-    for ( ; nImO::gKeepRunning && (! gManageThreadStop) && (! threadShouldExit()); )
+    for ( ; nImO::gKeepRunning && (! gManagerThreadStop) && (! threadShouldExit()); )
     {
         if (_receiveQueue.hasMessage())
         {
@@ -152,7 +152,7 @@ ManageThread::run
             {
                 processThisMessage = false;
             }
-            if (nImO::gKeepRunning && processThisMessage && (! gManageThreadStop) && (! threadShouldExit()))
+            if (nImO::gKeepRunning && processThisMessage && (! gManagerThreadStop) && (! threadShouldExit()))
             {
                 time_t              rawTime;
                 std::string         nowAsString;
@@ -325,7 +325,7 @@ ManageThread::run
 #endif//0
     sleep(100);
     ODL_EXIT(); //####
-}   // ManageThread::run
+}   // ManagerThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

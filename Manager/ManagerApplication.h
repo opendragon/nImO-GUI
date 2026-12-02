@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageApplication.h
+//  File:       ManagerApplication.h
 //
 //  Project:    nImO
 //
@@ -36,8 +36,8 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#if (! defined(ManageApplication_H_))
-# define ManageApplication_H_   /* Header guard */
+#if (! defined(ManagerApplication_H_))
+# define ManagerApplication_H_   /* Header guard */
 
 # include <JuceHeader.h>
 # include <Contexts/nImOsearchContext.h>
@@ -55,11 +55,11 @@
 # endif // defined(__APPLE__)
 
 // Forward declarations.
-class ManageMainWindow;
-class ManageThread;
+class ManagerMainWindow;
+class ManagerThread;
 
 /*! @brief A class for a JUCE application to control a #nImO installation. */
-class ManageApplication final : public juce::JUCEApplication
+class ManagerApplication final : public juce::JUCEApplication
 {
     public :
         // Public type definitions.
@@ -77,7 +77,7 @@ class ManageApplication final : public juce::JUCEApplication
         // Public methods.
 
         /*! @brief The constructor. */
-        ManageApplication
+        ManagerApplication
             (void);
 
         /*! @brief Called when another copy of this application has been started.
@@ -149,7 +149,7 @@ class ManageApplication final : public juce::JUCEApplication
         std::shared_ptr<nImO::ReceiveFromMulticast> _logReceiver;
 
         /*! @brief The main window of this application. */
-        std::unique_ptr<ManageMainWindow> _mainWindow;
+        std::unique_ptr<ManagerMainWindow> _mainWindow;
 
         /*! @brief The receiver for Registry search messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
@@ -161,12 +161,12 @@ class ManageApplication final : public juce::JUCEApplication
         std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;
 
         /*! @brief The thread that handles received messages. */
-        std::unique_ptr<ManageThread>  _ManageThread;
+        std::unique_ptr<ManagerThread>  _ManagerThread;
 #endif//0
 
-};  // ManageApplication
+};  // ManagerApplication
 
 /*! @brief The shared queue for incoming messages. */
 extern nImO::ReceiveQueue   gReceiveQueue;
 
-#endif // not defined(ManageApplication_H_)
+#endif // not defined(ManagerApplication_H_)

@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       ManageMain.cpp
+//  File:       ManagerMain.cpp
 //
 //  Project:    nImO
 //
@@ -36,7 +36,7 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#include "ManageApplication.h"
+#include "ManagerApplication.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -84,4 +84,4 @@
 # pragma mark Global functions
 #endif // defined(__APPLE__)
 
-START_JUCE_APPLICATION(ManageApplication)
+START_JUCE_APPLICATION(ManagerApplication)

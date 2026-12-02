@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 54;
 	objects = {
 
 /* Begin PBXFileReference section */
@@ -17,30 +17,30 @@
 		F659AF3830C038D6005FA3CE /* DisplayApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayApplication.cpp; sourceTree = "<group>"; };
 		F659AF3930C038D6005FA3CE /* displayIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = displayIconBig.jpg; sourceTree = "<group>"; };
 		F659AF3A30C038D6005FA3CE /* DisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMain.cpp; sourceTree = "<group>"; };
-		F659AF3B30C038EA005FA3CE /* ManageApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageApplication.h; sourceTree = "<group>"; };
-		F659AF3C30C038EA005FA3CE /* ManageApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageApplication.cpp; sourceTree = "<group>"; };
-		F659AF3D30C038EA005FA3CE /* manageIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = manageIconBig.jpg; sourceTree = "<group>"; };
-		F659AF3E30C038EA005FA3CE /* ManageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageMain.cpp; sourceTree = "<group>"; };
+		F659AF3B30C038EA005FA3CE /* ManagerApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManagerApplication.h; sourceTree = "<group>"; };
+		F659AF3C30C038EA005FA3CE /* ManagerApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManagerApplication.cpp; sourceTree = "<group>"; };
+		F659AF3D30C038EA005FA3CE /* managerIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = managerIconBig.jpg; sourceTree = "<group>"; };
+		F659AF3E30C038EA005FA3CE /* ManagerMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManagerMain.cpp; sourceTree = "<group>"; };
 		F659AF3F30C0411F005FA3CE /* ChartThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChartThread.h; sourceTree = "<group>"; };
 		F659AF4030C0411F005FA3CE /* ChartThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartThread.cpp; sourceTree = "<group>"; };
 		F659AF4130C042BF005FA3CE /* DisplayThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayThread.h; sourceTree = "<group>"; };
 		F659AF4230C042BF005FA3CE /* DisplayThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayThread.cpp; sourceTree = "<group>"; };
-		F659AF4330C043DF005FA3CE /* ManageThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageThread.h; sourceTree = "<group>"; };
-		F659AF4430C043DF005FA3CE /* ManageThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageThread.cpp; sourceTree = "<group>"; };
+		F659AF4330C043DF005FA3CE /* ManagerThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManagerThread.h; sourceTree = "<group>"; };
+		F659AF4430C043DF005FA3CE /* ManagerThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManagerThread.cpp; sourceTree = "<group>"; };
 		F659AF4530C045F8005FA3CE /* ChartMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChartMainWindow.h; sourceTree = "<group>"; };
 		F659AF4630C045F8005FA3CE /* ChartMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartMainWindow.cpp; sourceTree = "<group>"; };
 		F659AF4730C04609005FA3CE /* DisplayMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayMainWindow.h; sourceTree = "<group>"; };
 		F659AF4830C04609005FA3CE /* DisplayMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMainWindow.cpp; sourceTree = "<group>"; };
-		F659AF4930C04619005FA3CE /* ManageMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageMainWindow.h; sourceTree = "<group>"; };
-		F659AF4A30C04619005FA3CE /* ManageMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageMainWindow.cpp; sourceTree = "<group>"; };
+		F659AF4930C04619005FA3CE /* ManagerMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManagerMainWindow.h; sourceTree = "<group>"; };
+		F659AF4A30C04619005FA3CE /* ManagerMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManagerMainWindow.cpp; sourceTree = "<group>"; };
+		F659AF4B30C04E77005FA3CE /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7330BDA47E00A23215 /* Chart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Chart.rc.in; sourceTree = "<group>"; };
 		F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOchartMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7530BDA47E00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6AF4B7730BDA49600A23215 /* Display.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Display.rc.in; sourceTree = "<group>"; };
 		F6AF4B7830BDA49600A23215 /* nImOdisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOdisplayMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7930BDA49600A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
-		F6AF4B7F30BDA4FC00A23215 /* Manage.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Manage.rc.in; sourceTree = "<group>"; };
-		F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
+		F6AF4B7F30BDA4FC00A23215 /* Manager.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Manager.rc.in; sourceTree = "<group>"; };
 		F6AF4B8130BDA4FC00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6AF4B8330BDA50900A23215 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
 		F6AF4B8430BDA50900A23215 /* MeasurableLabel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MeasurableLabel.h; sourceTree = "<group>"; };
@@ -110,23 +110,23 @@
 			path = Display;
 			sourceTree = "<group>";
 		};
-		F6AF4B8230BDA4FC00A23215 /* Manage */ = {
+		F6AF4B8230BDA4FC00A23215 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
 				F6C1031230C02160008F5CE9 /* Info-App.plist */,
-				F6AF4B7F30BDA4FC00A23215 /* Manage.rc.in */,
-				F659AF3B30C038EA005FA3CE /* ManageApplication.h */,
-				F659AF3C30C038EA005FA3CE /* ManageApplication.cpp */,
-				F659AF3D30C038EA005FA3CE /* manageIconBig.jpg */,
-				F659AF3E30C038EA005FA3CE /* ManageMain.cpp */,
-				F659AF4930C04619005FA3CE /* ManageMainWindow.h */,
-				F659AF4A30C04619005FA3CE /* ManageMainWindow.cpp */,
-				F659AF4330C043DF005FA3CE /* ManageThread.h */,
-				F659AF4430C043DF005FA3CE /* ManageThread.cpp */,
-				F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */,
+				F6AF4B7F30BDA4FC00A23215 /* Manager.rc.in */,
+				F659AF3B30C038EA005FA3CE /* ManagerApplication.h */,
+				F659AF3C30C038EA005FA3CE /* ManagerApplication.cpp */,
+				F659AF3D30C038EA005FA3CE /* managerIconBig.jpg */,
+				F659AF3E30C038EA005FA3CE /* ManagerMain.cpp */,
+				F659AF4930C04619005FA3CE /* ManagerMainWindow.h */,
+				F659AF4A30C04619005FA3CE /* ManagerMainWindow.cpp */,
+				F659AF4330C043DF005FA3CE /* ManagerThread.h */,
+				F659AF4430C043DF005FA3CE /* ManagerThread.cpp */,
+				F659AF4B30C04E77005FA3CE /* nImOmanageMain.cpp */,
 				F6AF4B8130BDA4FC00A23215 /* resource.h */,
 			);
-			path = Manage;
+			path = Manager;
 			sourceTree = "<group>";
 		};
 		F6AF4B9530BDA50900A23215 /* Watcher */ = {
@@ -172,13 +172,13 @@
 			path = "non-iOS/Display";
 			sourceTree = "<group>";
 		};
-		F6AF4B9B30BDA54400A23215 /* Manage */ = {
+		F6AF4B9B30BDA54400A23215 /* Manager */ = {
 			isa = PBXGroup;
 			children = (
 				F6AF4B9A30BDA54400A23215 /* CMakeLists.txt */,
 			);
-			name = Manage;
-			path = "non-iOS/Manage";
+			name = Manager;
+			path = "non-iOS/Manager";
 			sourceTree = "<group>";
 		};
 		F6AF4B9D30BDA54400A23215 /* Watcher */ = {
@@ -197,7 +197,7 @@
 				F6AF4B7A30BDA49600A23215 /* Display */,
 				F6D7AD07224A5D7C0095AA43 /* iOS */,
 				F60B49732104F760009D2CDA /* LICENSE.txt */,
-				F6AF4B8230BDA4FC00A23215 /* Manage */,
+				F6AF4B8230BDA4FC00A23215 /* Manager */,
 				F6D7AD05224A5D560095AA43 /* non-iOS */,
 				F60B49742104F787009D2CDA /* README.md */,
 				F6AF4B9530BDA50900A23215 /* Watcher */,
@@ -209,7 +209,7 @@
 			children = (
 				F6AF4B9730BDA54400A23215 /* Chart */,
 				F6AF4B9930BDA54400A23215 /* Display */,
-				F6AF4B9B30BDA54400A23215 /* Manage */,
+				F6AF4B9B30BDA54400A23215 /* Manager */,
 				F6AF4B9D30BDA54400A23215 /* Watcher */,
 				F6D7AD04224A5D4B0095AA43 /* CMakeLists.txt */,
 			);
@@ -246,7 +246,8 @@
 		F6B388E01C77F18B004B2D42 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0940;
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2720;
 				ORGANIZATIONNAME = "Norman Jaffe";
 			};
 			buildConfigurationList = F6B388E31C77F18B004B2D42 /* Build configuration list for PBXProject "nImO-GUI" */;
@@ -270,6 +271,7 @@
 		F6AF4B7D30BDA4D100A23215 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
 				DEBUGGING_SYMBOLS = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
@@ -283,6 +285,7 @@
 		F6AF4B7E30BDA4D100A23215 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = "";
@@ -294,6 +297,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
@@ -312,15 +316,18 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
 				GCC_NO_COMMON_BLOCKS = YES;
@@ -337,6 +344,7 @@
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Debug;
 		};
@@ -344,6 +352,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
@@ -362,15 +371,18 @@
 				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
 				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
 				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
 				CLANG_WARN_STRICT_PROTOTYPES = YES;
 				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
@@ -380,6 +392,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MTL_ENABLE_DEBUG_INFO = NO;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 			};
 			name = Release;
 		};
