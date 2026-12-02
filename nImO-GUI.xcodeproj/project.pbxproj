@@ -1,0 +1,362 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXFileReference section */
+		F60B49732104F760009D2CDA /* LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
+		F60B49742104F787009D2CDA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
+		F6AF4B7330BDA47E00A23215 /* nImOchart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOchart.rc.in; sourceTree = "<group>"; };
+		F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOchartMain.cpp; sourceTree = "<group>"; };
+		F6AF4B7530BDA47E00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
+		F6AF4B7730BDA49600A23215 /* nImOdisplay.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOdisplay.rc.in; sourceTree = "<group>"; };
+		F6AF4B7830BDA49600A23215 /* nImOdisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOdisplayMain.cpp; sourceTree = "<group>"; };
+		F6AF4B7930BDA49600A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
+		F6AF4B7F30BDA4FC00A23215 /* nImOmanage.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOmanage.rc.in; sourceTree = "<group>"; };
+		F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
+		F6AF4B8130BDA4FC00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
+		F6AF4B8330BDA50900A23215 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
+		F6AF4B8430BDA50900A23215 /* MeasurableLabel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MeasurableLabel.h; sourceTree = "<group>"; };
+		F6AF4B8530BDA50900A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
+		F6AF4B8630BDA50900A23215 /* Watcher.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Watcher.rc.in; sourceTree = "<group>"; };
+		F6AF4B8730BDA50900A23215 /* WatcherApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherApplication.h; sourceTree = "<group>"; };
+		F6AF4B8830BDA50900A23215 /* WatcherApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherApplication.cpp; sourceTree = "<group>"; };
+		F6AF4B8930BDA50900A23215 /* WatcherFilterComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherFilterComponent.h; sourceTree = "<group>"; };
+		F6AF4B8A30BDA50900A23215 /* WatcherFilterComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherFilterComponent.cpp; sourceTree = "<group>"; };
+		F6AF4B8B30BDA50900A23215 /* watcherIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = watcherIconBig.jpg; sourceTree = "<group>"; };
+		F6AF4B8C30BDA50900A23215 /* WatcherMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMain.cpp; sourceTree = "<group>"; };
+		F6AF4B8D30BDA50900A23215 /* WatcherMainComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMainComponent.h; sourceTree = "<group>"; };
+		F6AF4B8E30BDA50900A23215 /* WatcherMainComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMainComponent.cpp; sourceTree = "<group>"; };
+		F6AF4B8F30BDA50900A23215 /* WatcherMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMainWindow.h; sourceTree = "<group>"; };
+		F6AF4B9030BDA50900A23215 /* WatcherMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMainWindow.cpp; sourceTree = "<group>"; };
+		F6AF4B9130BDA50900A23215 /* WatcherMenuBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherMenuBar.h; sourceTree = "<group>"; };
+		F6AF4B9230BDA50900A23215 /* WatcherMenuBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMenuBar.cpp; sourceTree = "<group>"; };
+		F6AF4B9330BDA50900A23215 /* WatcherThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherThread.h; sourceTree = "<group>"; };
+		F6AF4B9430BDA50900A23215 /* WatcherThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherThread.cpp; sourceTree = "<group>"; };
+		F6AF4B9630BDA54400A23215 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		F6AF4B9830BDA54400A23215 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		F6AF4B9A30BDA54400A23215 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		F6AF4B9C30BDA54400A23215 /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
+		F6C1031230C02160008F5CE9 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
+		F6C1031330C02188008F5CE9 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
+		F6C1031430C021F8008F5CE9 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
+		F6D7AD04224A5D4B0095AA43 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CMakeLists.txt; path = "non-iOS/CMakeLists.txt"; sourceTree = "<group>"; };
+		F6D7AD06224A5D760095AA43 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CMakeLists.txt; path = iOS/CMakeLists.txt; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		F6AF4B7630BDA47E00A23215 /* Chart */ = {
+			isa = PBXGroup;
+			children = (
+				F6C1031430C021F8008F5CE9 /* Info-App.plist */,
+				F6AF4B7330BDA47E00A23215 /* nImOchart.rc.in */,
+				F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */,
+				F6AF4B7530BDA47E00A23215 /* resource.h */,
+			);
+			path = Chart;
+			sourceTree = "<group>";
+		};
+		F6AF4B7A30BDA49600A23215 /* Display */ = {
+			isa = PBXGroup;
+			children = (
+				F6C1031330C02188008F5CE9 /* Info-App.plist */,
+				F6AF4B7730BDA49600A23215 /* nImOdisplay.rc.in */,
+				F6AF4B7830BDA49600A23215 /* nImOdisplayMain.cpp */,
+				F6AF4B7930BDA49600A23215 /* resource.h */,
+			);
+			path = Display;
+			sourceTree = "<group>";
+		};
+		F6AF4B8230BDA4FC00A23215 /* Manage */ = {
+			isa = PBXGroup;
+			children = (
+				F6C1031230C02160008F5CE9 /* Info-App.plist */,
+				F6AF4B7F30BDA4FC00A23215 /* nImOmanage.rc.in */,
+				F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */,
+				F6AF4B8130BDA4FC00A23215 /* resource.h */,
+			);
+			path = Manage;
+			sourceTree = "<group>";
+		};
+		F6AF4B9530BDA50900A23215 /* Watcher */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B8330BDA50900A23215 /* Info-App.plist */,
+				F6AF4B8430BDA50900A23215 /* MeasurableLabel.h */,
+				F6AF4B8530BDA50900A23215 /* resource.h */,
+				F6AF4B8630BDA50900A23215 /* Watcher.rc.in */,
+				F6AF4B8730BDA50900A23215 /* WatcherApplication.h */,
+				F6AF4B8830BDA50900A23215 /* WatcherApplication.cpp */,
+				F6AF4B8930BDA50900A23215 /* WatcherFilterComponent.h */,
+				F6AF4B8A30BDA50900A23215 /* WatcherFilterComponent.cpp */,
+				F6AF4B8B30BDA50900A23215 /* watcherIconBig.jpg */,
+				F6AF4B8C30BDA50900A23215 /* WatcherMain.cpp */,
+				F6AF4B8D30BDA50900A23215 /* WatcherMainComponent.h */,
+				F6AF4B8E30BDA50900A23215 /* WatcherMainComponent.cpp */,
+				F6AF4B8F30BDA50900A23215 /* WatcherMainWindow.h */,
+				F6AF4B9030BDA50900A23215 /* WatcherMainWindow.cpp */,
+				F6AF4B9130BDA50900A23215 /* WatcherMenuBar.h */,
+				F6AF4B9230BDA50900A23215 /* WatcherMenuBar.cpp */,
+				F6AF4B9330BDA50900A23215 /* WatcherThread.h */,
+				F6AF4B9430BDA50900A23215 /* WatcherThread.cpp */,
+			);
+			path = Watcher;
+			sourceTree = "<group>";
+		};
+		F6AF4B9730BDA54400A23215 /* Chart */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B9630BDA54400A23215 /* CMakeLists.txt */,
+			);
+			name = Chart;
+			path = "non-iOS/Chart";
+			sourceTree = "<group>";
+		};
+		F6AF4B9930BDA54400A23215 /* Display */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B9830BDA54400A23215 /* CMakeLists.txt */,
+			);
+			name = Display;
+			path = "non-iOS/Display";
+			sourceTree = "<group>";
+		};
+		F6AF4B9B30BDA54400A23215 /* Manage */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B9A30BDA54400A23215 /* CMakeLists.txt */,
+			);
+			name = Manage;
+			path = "non-iOS/Manage";
+			sourceTree = "<group>";
+		};
+		F6AF4B9D30BDA54400A23215 /* Watcher */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B9C30BDA54400A23215 /* CMakeLists.txt */,
+			);
+			name = Watcher;
+			path = "non-iOS/Watcher";
+			sourceTree = "<group>";
+		};
+		F6B388DF1C77F18B004B2D42 = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B7630BDA47E00A23215 /* Chart */,
+				F6AF4B7A30BDA49600A23215 /* Display */,
+				F6D7AD07224A5D7C0095AA43 /* iOS */,
+				F60B49732104F760009D2CDA /* LICENSE.txt */,
+				F6AF4B8230BDA4FC00A23215 /* Manage */,
+				F6D7AD05224A5D560095AA43 /* non-iOS */,
+				F60B49742104F787009D2CDA /* README.md */,
+				F6AF4B9530BDA50900A23215 /* Watcher */,
+			);
+			sourceTree = "<group>";
+		};
+		F6D7AD05224A5D560095AA43 /* non-iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F6AF4B9730BDA54400A23215 /* Chart */,
+				F6AF4B9930BDA54400A23215 /* Display */,
+				F6AF4B9B30BDA54400A23215 /* Manage */,
+				F6AF4B9D30BDA54400A23215 /* Watcher */,
+				F6D7AD04224A5D4B0095AA43 /* CMakeLists.txt */,
+			);
+			name = "non-iOS";
+			sourceTree = "<group>";
+		};
+		F6D7AD07224A5D7C0095AA43 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				F6D7AD06224A5D760095AA43 /* CMakeLists.txt */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXLegacyTarget section */
+		F6AF4B7B30BDA4D100A23215 /* nImO-GUI */ = {
+			isa = PBXLegacyTarget;
+			buildArgumentsString = "$(ACTION)";
+			buildConfigurationList = F6AF4B7C30BDA4D100A23215 /* Build configuration list for PBXLegacyTarget "nImO-GUI" */;
+			buildPhases = (
+			);
+			buildToolPath = /usr/bin/make;
+			dependencies = (
+			);
+			name = "nImO-GUI";
+			passBuildSettingsInEnvironment = 1;
+			productName = nImO;
+		};
+/* End PBXLegacyTarget section */
+
+/* Begin PBXProject section */
+		F6B388E01C77F18B004B2D42 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 0940;
+				ORGANIZATIONNAME = "Norman Jaffe";
+			};
+			buildConfigurationList = F6B388E31C77F18B004B2D42 /* Build configuration list for PBXProject "nImO-GUI" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				English,
+				en,
+			);
+			mainGroup = F6B388DF1C77F18B004B2D42;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F6AF4B7B30BDA4D100A23215 /* nImO-GUI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin XCBuildConfiguration section */
+		F6AF4B7D30BDA4D100A23215 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUGGING_SYMBOLS = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_GENERATE_DEBUGGING_SYMBOLS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Debug;
+		};
+		F6AF4B7E30BDA4D100A23215 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				OTHER_CFLAGS = "";
+				OTHER_LDFLAGS = "";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+			};
+			name = Release;
+		};
+		F6B388E51C77F18B004B2D42 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+			};
+			name = Debug;
+		};
+		F6B388E61C77F18B004B2D42 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F6AF4B7C30BDA4D100A23215 /* Build configuration list for PBXLegacyTarget "nImO-GUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6AF4B7D30BDA4D100A23215 /* Debug */,
+				F6AF4B7E30BDA4D100A23215 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F6B388E31C77F18B004B2D42 /* Build configuration list for PBXProject "nImO-GUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F6B388E51C77F18B004B2D42 /* Debug */,
+				F6B388E61C77F18B004B2D42 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F6B388E01C77F18B004B2D42 /* Project object */;
+}
