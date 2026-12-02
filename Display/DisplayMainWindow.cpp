@@ -39,7 +39,7 @@
 #include <JuceHeader.h>
 
 #include "DisplayMainWindow.h"
-//!!#include "DisplayMainComponent.h"
+#include "DisplayMainComponent.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -81,8 +81,8 @@
 
 DisplayMainWindow::DisplayMainWindow
     (const juce::String &   name) :
-        inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
-        _theMainComponent{new DisplayMainComponent}*/
+        inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
+        _theMainComponent{new DisplayMainComponent}
 {
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
@@ -93,7 +93,7 @@ DisplayMainWindow::DisplayMainWindow
     auto    initialWidth{minWidth};
 
     setUsingNativeTitleBar(true);
-//!!    setContentOwned(_theMainComponent, true);
+    setContentOwned(_theMainComponent, true);
     setResizable(true, true);
     setResizeLimits(minWidth, minHeight, width, height);
     centreWithSize(initialWidth, initialHeight);
