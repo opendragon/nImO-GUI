@@ -41,7 +41,7 @@
 
 # include <JuceHeader.h>
 # include <regex>
-//!!# include "DisplayMenuBar.h"
+# include "DisplayMenuBar.h"
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -104,24 +104,28 @@ class DisplayMainComponent final : public juce::Component
         {
             _filterDialogIsOpen = false;
         }
+#endif//0
 
         /*! @brief Clear the text area. */
         void
         clearTextArea
             (void);
 
-        /*! @brief Open a dlalog window to edit a regular expression filter.
+#if 0
+    /*! @brief Open a dlalog window to edit a regular expression filter.
          @param[in] forInclude @c true if the filter being edited is an 'include' filter and @c false if it is an 'exclude' filter. */
         void
         collectFilter
             (const bool forInclude);
+#endif//0
 
         /*! @brief Display an 'about' description. */
         void
         doAbout
             (void);
 
-        /*! @brief Return whether tracking is enabled.
+#if 0
+    /*! @brief Return whether tracking is enabled.
          @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
         bool
         getEnableTracking
@@ -191,6 +195,7 @@ class DisplayMainComponent final : public juce::Component
         {
             return _watchForStatusMessages;
         }
+#endif//0
 
         /*! @brief Called when the component has been resized. */
         void
@@ -198,7 +203,8 @@ class DisplayMainComponent final : public juce::Component
             (void)
             override;
 
-        /*! @brief Set the whether tracking is enabled.
+#if 0
+    /*! @brief Set the whether tracking is enabled.
          @param[in] newValue  @c true if message tracking is enabled and @c false if message tracking is disabled. */
         void
         setEnableTracking
@@ -290,10 +296,12 @@ class DisplayMainComponent final : public juce::Component
 
         /*! @brief @c true if the 'include' filter is case-insensitive. */
         std::atomic<bool>   _includeFilterCaseInsensitive{false};
+#endif//0
 
         /*! @brief The menu bar for the component. */
         std::unique_ptr<DisplayMenuBar> _menuBar;
 
+#if 0
         /*! @brief The 'exclude' regular expression as a string. */
         juce::String    _rawExcludeFilter;
 

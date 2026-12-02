@@ -147,11 +147,13 @@ class DisplayApplication final : public juce::JUCEApplication
 #if 0
     /*! @brief The receiver for log messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _logReceiver;
+#endif//0
 
         /*! @brief The main window of this application. */
         std::unique_ptr<DisplayMainWindow> _mainWindow;
 
-        /*! @brief The receiver for Registry search messages. */
+#if 0
+    /*! @brief The receiver for Registry search messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
 
         /*! @brief THe context that manages asynchronous activities. */

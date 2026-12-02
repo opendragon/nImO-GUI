@@ -121,11 +121,11 @@ DisplayApplication::initialise
     (const juce::String &   commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-#if 0
     auto    appNameAsString{std::string{getApplicationName().toRawUTF8()}};
     auto    appNameLength{appNameAsString.size()};
 
     _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str()});
+#if 0
     const auto  params{JUCEApplication::getCommandLineParameterArray()};
     int         argc{params.size() + 1};
     char * *    argv;

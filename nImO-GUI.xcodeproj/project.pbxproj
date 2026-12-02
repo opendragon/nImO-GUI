@@ -71,6 +71,8 @@
 		F6D7AD06224A5D760095AA43 /* CMakeLists.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = CMakeLists.txt; path = iOS/CMakeLists.txt; sourceTree = "<group>"; };
 		F6FB404E30C058B9006A4BCB /* DisplayMainComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayMainComponent.h; sourceTree = "<group>"; };
 		F6FB404F30C058B9006A4BCB /* DisplayMainComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMainComponent.cpp; sourceTree = "<group>"; };
+		F6FB405030C05AE6006A4BCB /* DisplayMenuBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayMenuBar.h; sourceTree = "<group>"; };
+		F6FB405130C05AE6006A4BCB /* DisplayMenuBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMenuBar.cpp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -105,6 +107,8 @@
 				F6FB404F30C058B9006A4BCB /* DisplayMainComponent.cpp */,
 				F659AF4730C04609005FA3CE /* DisplayMainWindow.h */,
 				F659AF4830C04609005FA3CE /* DisplayMainWindow.cpp */,
+				F6FB405030C05AE6006A4BCB /* DisplayMenuBar.h */,
+				F6FB405130C05AE6006A4BCB /* DisplayMenuBar.cpp */,
 				F659AF4130C042BF005FA3CE /* DisplayThread.h */,
 				F659AF4230C042BF005FA3CE /* DisplayThread.cpp */,
 				F6C1031330C02188008F5CE9 /* Info-App.plist */,

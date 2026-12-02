@@ -80,7 +80,7 @@
 
 DisplayMainComponent::DisplayMainComponent
     (void) :
-        inherited{}, /*!!_menuBar{std::make_unique<DisplayMenuBar>(this)},*/ _textArea{new juce::TextEditor}
+        inherited{}, _menuBar{std::make_unique<DisplayMenuBar>(this)}, _textArea{new juce::TextEditor}
 {
     _textArea->setMultiLine(true, false);
     _textArea->setJustification(juce::Justification::topLeft);
@@ -90,7 +90,7 @@ DisplayMainComponent::DisplayMainComponent
     _textArea->setColour(juce::TextEditor::textColourId, juce::Colours::black);
     _textArea->setWantsKeyboardFocus(true);
     _textArea->setReadOnly(true);
-//!!    addAndMakeVisible(_menuBar.get());
+    addAndMakeVisible(_menuBar.get());
     addAndMakeVisible(_textArea);
 }   // DisplayMainComponent::DisplayMainComponent
 
@@ -169,6 +169,7 @@ DisplayMainComponent::checkFilterValidity
     }
     return result;
 }   // DisplayMainComponent::checkFilterValidity
+#endif//0
 
 void
 DisplayMainComponent::clearTextArea
@@ -177,6 +178,7 @@ DisplayMainComponent::clearTextArea
     _textArea->clear();
 }   // DisplayMainComponent::clearTextArea
 
+#if 0
 void
 DisplayMainComponent::collectFilter
     (const bool forInclude)
@@ -193,13 +195,14 @@ DisplayMainComponent::collectFilter
     options.resizable = false;
     options.launchAsync();
 }   // DisplayMainComponent::collectFilter
+#endif//0
 
 void
 DisplayMainComponent::doAbout
     (void)
 {
     juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
-                                 withTitle("Display").withMessage("This application displays various nImO messages.").
+                                 withTitle("Display").withMessage("This application displays received messages.").
                                  withButton("OK"), nullptr);
 }   // DisplayMainComponent::doAbout
 
@@ -212,6 +215,7 @@ DisplayMainComponent::resized
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
 }   // DisplayMainComponent::resized
 
+#if 0
 void
 DisplayMainComponent::setExcludeFilter
     (const juce::String &   newFilter,

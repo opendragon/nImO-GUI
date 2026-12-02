@@ -67,7 +67,7 @@ target_sources(${THIS_TARGET} PRIVATE
                 ${THIS_SOURCE_DIR}/DisplayMain.cpp
                 ${THIS_SOURCE_DIR}/DisplayMainComponent.cpp
                 ${THIS_SOURCE_DIR}/DisplayMainWindow.cpp
-                #${THIS_SOURCE_DIR}/WatcherMenuBar.cpp
+                ${THIS_SOURCE_DIR}/DisplayMenuBar.cpp
                 ${THIS_SOURCE_DIR}/DisplayThread.cpp
                 ${VERS_RESOURCE})
 
