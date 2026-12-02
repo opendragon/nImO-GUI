@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   A utility application to display information about nImO.
+//  Contains:   A utility application to control a nImO installation.
 //
 //  Written by: Norman Jaffe
 //
@@ -32,7 +32,7 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2024-04-12
+//  Created:    2026-12-02
 //
 //--------------------------------------------------------------------------------------------------
 
@@ -61,7 +61,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief A utility application to monitor and control an #nImO installation. */
+ @brief A utility application to monitor and control a #nImO installation. */
 
 /*! @dir Manage
  @brief The set of files that implement the manage application. */
@@ -114,7 +114,7 @@ main
     ODL_ENTER(); //####
     nImO::Initialize();
     nImO::ReportVersions();
-    if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Manage nImO"s, "nImOmanage"s, 2024, nImO::kCopyrightName, optionValues, nullptr,
+    if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Manage nImO"s, "nImOmanage"s, 2026, nImO::kCopyrightName, optionValues, nullptr,
                                      nImO::kSkipExpandedOption | nImO::kSkipFlavoursOption | nImO::kSkipLoggingOption | nImO::kSkipMachineOption))
     {
         nImO::LoadConfiguration(optionValues._configFilePath);

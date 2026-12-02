@@ -221,9 +221,9 @@ endif()
 
 set(DONT_SET_USING_JUCE_NAMESPACE)
 
-##add_subdirectory(Chart)
-##add_subdirectory(Display)
-##add_subdirectory(Manage)
+add_subdirectory(Chart)
+add_subdirectory(Display)
+add_subdirectory(Manage)
 add_subdirectory(Watcher)
 
 enable_testing()

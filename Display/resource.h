@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
-// Used by nImOdisplay.rc
+// Used by Display.rc
 
 // Next default values for new objects
 //

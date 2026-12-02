@@ -63,13 +63,13 @@ juce_add_gui_app(${THIS_TARGET}
 juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
-                #${THIS_SOURCE_DIR}/WatcherApplication.cpp
+                ${THIS_SOURCE_DIR}/ManageApplication.cpp
                 #${THIS_SOURCE_DIR}/WatcherFilterComponent.cpp
-                #${THIS_SOURCE_DIR}/WatcherMain.cpp
+                ${THIS_SOURCE_DIR}/ManageMain.cpp
                 #${THIS_SOURCE_DIR}/WatcherMainComponent.cpp
-                #${THIS_SOURCE_DIR}/WatcherMainWindow.cpp
+                ${THIS_SOURCE_DIR}/ManageMainWindow.cpp
                 #${THIS_SOURCE_DIR}/WatcherMenuBar.cpp
-                #${THIS_SOURCE_DIR}/WatcherThread.cpp
+                ${THIS_SOURCE_DIR}/ManageThread.cpp
                 ${VERS_RESOURCE})
 
 target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR})

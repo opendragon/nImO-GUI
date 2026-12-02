@@ -9,13 +9,37 @@
 /* Begin PBXFileReference section */
 		F60B49732104F760009D2CDA /* LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = LICENSE.txt; sourceTree = "<group>"; };
 		F60B49742104F787009D2CDA /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		F6AF4B7330BDA47E00A23215 /* nImOchart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOchart.rc.in; sourceTree = "<group>"; };
+		F659AF3330C038C3005FA3CE /* ChartApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChartApplication.h; sourceTree = "<group>"; };
+		F659AF3430C038C3005FA3CE /* ChartApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartApplication.cpp; sourceTree = "<group>"; };
+		F659AF3530C038C3005FA3CE /* chartIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = chartIconBig.jpg; sourceTree = "<group>"; };
+		F659AF3630C038C3005FA3CE /* ChartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartMain.cpp; sourceTree = "<group>"; };
+		F659AF3730C038D6005FA3CE /* DisplayApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayApplication.h; sourceTree = "<group>"; };
+		F659AF3830C038D6005FA3CE /* DisplayApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayApplication.cpp; sourceTree = "<group>"; };
+		F659AF3930C038D6005FA3CE /* displayIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = displayIconBig.jpg; sourceTree = "<group>"; };
+		F659AF3A30C038D6005FA3CE /* DisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMain.cpp; sourceTree = "<group>"; };
+		F659AF3B30C038EA005FA3CE /* ManageApplication.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageApplication.h; sourceTree = "<group>"; };
+		F659AF3C30C038EA005FA3CE /* ManageApplication.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageApplication.cpp; sourceTree = "<group>"; };
+		F659AF3D30C038EA005FA3CE /* manageIconBig.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = manageIconBig.jpg; sourceTree = "<group>"; };
+		F659AF3E30C038EA005FA3CE /* ManageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageMain.cpp; sourceTree = "<group>"; };
+		F659AF3F30C0411F005FA3CE /* ChartThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChartThread.h; sourceTree = "<group>"; };
+		F659AF4030C0411F005FA3CE /* ChartThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartThread.cpp; sourceTree = "<group>"; };
+		F659AF4130C042BF005FA3CE /* DisplayThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayThread.h; sourceTree = "<group>"; };
+		F659AF4230C042BF005FA3CE /* DisplayThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayThread.cpp; sourceTree = "<group>"; };
+		F659AF4330C043DF005FA3CE /* ManageThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageThread.h; sourceTree = "<group>"; };
+		F659AF4430C043DF005FA3CE /* ManageThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageThread.cpp; sourceTree = "<group>"; };
+		F659AF4530C045F8005FA3CE /* ChartMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ChartMainWindow.h; sourceTree = "<group>"; };
+		F659AF4630C045F8005FA3CE /* ChartMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ChartMainWindow.cpp; sourceTree = "<group>"; };
+		F659AF4730C04609005FA3CE /* DisplayMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayMainWindow.h; sourceTree = "<group>"; };
+		F659AF4830C04609005FA3CE /* DisplayMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMainWindow.cpp; sourceTree = "<group>"; };
+		F659AF4930C04619005FA3CE /* ManageMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManageMainWindow.h; sourceTree = "<group>"; };
+		F659AF4A30C04619005FA3CE /* ManageMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManageMainWindow.cpp; sourceTree = "<group>"; };
+		F6AF4B7330BDA47E00A23215 /* Chart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Chart.rc.in; sourceTree = "<group>"; };
 		F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOchartMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7530BDA47E00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
-		F6AF4B7730BDA49600A23215 /* nImOdisplay.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOdisplay.rc.in; sourceTree = "<group>"; };
+		F6AF4B7730BDA49600A23215 /* Display.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Display.rc.in; sourceTree = "<group>"; };
 		F6AF4B7830BDA49600A23215 /* nImOdisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOdisplayMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7930BDA49600A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
-		F6AF4B7F30BDA4FC00A23215 /* nImOmanage.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = nImOmanage.rc.in; sourceTree = "<group>"; };
+		F6AF4B7F30BDA4FC00A23215 /* Manage.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Manage.rc.in; sourceTree = "<group>"; };
 		F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
 		F6AF4B8130BDA4FC00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6AF4B8330BDA50900A23215 /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
@@ -51,8 +75,16 @@
 		F6AF4B7630BDA47E00A23215 /* Chart */ = {
 			isa = PBXGroup;
 			children = (
+				F6AF4B7330BDA47E00A23215 /* Chart.rc.in */,
+				F659AF3330C038C3005FA3CE /* ChartApplication.h */,
+				F659AF3430C038C3005FA3CE /* ChartApplication.cpp */,
+				F659AF3530C038C3005FA3CE /* chartIconBig.jpg */,
+				F659AF3630C038C3005FA3CE /* ChartMain.cpp */,
+				F659AF4530C045F8005FA3CE /* ChartMainWindow.h */,
+				F659AF4630C045F8005FA3CE /* ChartMainWindow.cpp */,
+				F659AF3F30C0411F005FA3CE /* ChartThread.h */,
+				F659AF4030C0411F005FA3CE /* ChartThread.cpp */,
 				F6C1031430C021F8008F5CE9 /* Info-App.plist */,
-				F6AF4B7330BDA47E00A23215 /* nImOchart.rc.in */,
 				F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */,
 				F6AF4B7530BDA47E00A23215 /* resource.h */,
 			);
@@ -62,8 +94,16 @@
 		F6AF4B7A30BDA49600A23215 /* Display */ = {
 			isa = PBXGroup;
 			children = (
+				F6AF4B7730BDA49600A23215 /* Display.rc.in */,
+				F659AF3730C038D6005FA3CE /* DisplayApplication.h */,
+				F659AF3830C038D6005FA3CE /* DisplayApplication.cpp */,
+				F659AF3930C038D6005FA3CE /* displayIconBig.jpg */,
+				F659AF3A30C038D6005FA3CE /* DisplayMain.cpp */,
+				F659AF4730C04609005FA3CE /* DisplayMainWindow.h */,
+				F659AF4830C04609005FA3CE /* DisplayMainWindow.cpp */,
+				F659AF4130C042BF005FA3CE /* DisplayThread.h */,
+				F659AF4230C042BF005FA3CE /* DisplayThread.cpp */,
 				F6C1031330C02188008F5CE9 /* Info-App.plist */,
-				F6AF4B7730BDA49600A23215 /* nImOdisplay.rc.in */,
 				F6AF4B7830BDA49600A23215 /* nImOdisplayMain.cpp */,
 				F6AF4B7930BDA49600A23215 /* resource.h */,
 			);
@@ -74,7 +114,15 @@
 			isa = PBXGroup;
 			children = (
 				F6C1031230C02160008F5CE9 /* Info-App.plist */,
-				F6AF4B7F30BDA4FC00A23215 /* nImOmanage.rc.in */,
+				F6AF4B7F30BDA4FC00A23215 /* Manage.rc.in */,
+				F659AF3B30C038EA005FA3CE /* ManageApplication.h */,
+				F659AF3C30C038EA005FA3CE /* ManageApplication.cpp */,
+				F659AF3D30C038EA005FA3CE /* manageIconBig.jpg */,
+				F659AF3E30C038EA005FA3CE /* ManageMain.cpp */,
+				F659AF4930C04619005FA3CE /* ManageMainWindow.h */,
+				F659AF4A30C04619005FA3CE /* ManageMainWindow.cpp */,
+				F659AF4330C043DF005FA3CE /* ManageThread.h */,
+				F659AF4430C043DF005FA3CE /* ManageThread.cpp */,
 				F6AF4B8030BDA4FC00A23215 /* nImOmanageMain.cpp */,
 				F6AF4B8130BDA4FC00A23215 /* resource.h */,
 			);

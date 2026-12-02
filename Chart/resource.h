@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
 // Microsoft Visual C++ generated include file.
-// Used by nImOchart.rc
+// Used by Chart.rc
 
 // Next default values for new objects
 //

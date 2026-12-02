@@ -1,6 +1,6 @@
 //--------------------------------------------------------------------------------------------------
 //
-//  File:       WatcherMainComponent.h
+//  File:       WatcherMainComponent.cpp
 //
 //  Project:    nImO
 //
