@@ -8,7 +8,7 @@
 //
 //  Written by: Norman Jaffe
 //
-//  Copyright:  (c) 2025 by OpenDragon.
+//  Copyright:  (c) 2026 by OpenDragon.
 //
 //              All rights reserved. Redistribution and use in source and binary forms, with or
 //              without modification, are permitted provided that the following conditions are met:
@@ -32,7 +32,7 @@
 //              ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH
 //              DAMAGE.
 //
-//  Created:    2025-05-23
+//  Created:    2026-12-02
 //
 //--------------------------------------------------------------------------------------------------
 
@@ -107,7 +107,7 @@ main
     nImO::Initialize();
     nImO::ReportVersions();
     argumentList.push_back(firstArg);
-    if (nImO::ProcessServiceOptions(argc, argv, argumentList, "Chart values from the input SIGNAL channels"s, "nImOchart 2"s, 2025, nImO::kCopyrightName,
+    if (nImO::ProcessServiceOptions(argc, argv, argumentList, "Chart values from the input SIGNAL channels"s, "nImOchart 2"s, 2026, nImO::kCopyrightName,
                                     optionValues, nImO::kSkipExpandedOption | nImO::kSkipInTypeOption, true))
     {
         try
