@@ -33,7 +33,7 @@
 		F659AF4830C04609005FA3CE /* DisplayMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayMainWindow.cpp; sourceTree = "<group>"; };
 		F659AF4930C04619005FA3CE /* ManagerMainWindow.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = ManagerMainWindow.h; sourceTree = "<group>"; };
 		F659AF4A30C04619005FA3CE /* ManagerMainWindow.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = ManagerMainWindow.cpp; sourceTree = "<group>"; };
-		F659AF4C30C04F40005FA3CE /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
+		F659AF4D30C05004005FA3CE /* nImOmanageMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOmanageMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7330BDA47E00A23215 /* Chart.rc.in */ = {isa = PBXFileReference; lastKnownFileType = text; path = Chart.rc.in; sourceTree = "<group>"; };
 		F6AF4B7430BDA47E00A23215 /* nImOchartMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOchartMain.cpp; sourceTree = "<group>"; };
 		F6AF4B7530BDA47E00A23215 /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
@@ -123,7 +123,7 @@
 				F659AF4A30C04619005FA3CE /* ManagerMainWindow.cpp */,
 				F659AF4330C043DF005FA3CE /* ManagerThread.h */,
 				F659AF4430C043DF005FA3CE /* ManagerThread.cpp */,
-				F659AF4C30C04F40005FA3CE /* nImOmanageMain.cpp */,
+				F659AF4D30C05004005FA3CE /* nImOmanageMain.cpp */,
 				F6AF4B8130BDA4FC00A23215 /* resource.h */,
 			);
 			path = Manager;
