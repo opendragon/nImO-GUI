@@ -103,13 +103,13 @@ DisplayMainComponent::~DisplayMainComponent
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
-#if 0
 void
 DisplayMainComponent::addLine
     (const char *   aLine)
 {
-    bool    okToAdd;
+//!!    bool    okToAdd;
 
+#if 0
     if (_includeFilterActive)
     {
         okToAdd = std::regex_match(aLine, _includeFilter);
@@ -122,7 +122,8 @@ DisplayMainComponent::addLine
     {
         okToAdd = (! std::regex_match(aLine, _excludeFilter));
     }
-    if (okToAdd)
+#endif//0
+//!!    if (okToAdd)
     {
         // first check if aLine can be used.
         const juce::MessageManagerLock  mml{juce::Thread::getCurrentThread()};
@@ -136,6 +137,7 @@ DisplayMainComponent::addLine
     }
 }   // DisplayMainComponent::addLine
 
+#if 0
 bool
 DisplayMainComponent::checkFilterValidity
     (const juce::String &   toBeChecked,

@@ -83,7 +83,6 @@ class DisplayMainWindow final : public juce::DocumentWindow
             (void)
             override;
 
-#if 0
     /*! @brief Add a line of text to the window.
          @param[in] aLine The text to add. */
         void
@@ -96,6 +95,7 @@ class DisplayMainWindow final : public juce::DocumentWindow
             (void)
             override;
 
+#if 0
         /*! @brief Return whether tracking is enabled.
          @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
         bool

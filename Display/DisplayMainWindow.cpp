@@ -110,7 +110,6 @@ DisplayMainWindow::~DisplayMainWindow
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
-#if 0
 void
 DisplayMainWindow::addLine
     (const char *   aLine)
@@ -125,6 +124,7 @@ DisplayMainWindow::closeButtonPressed
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
 }   // DisplayMainWindow::closeButtonPressed
 
+#if 0
 bool
 DisplayMainWindow::getEnableTracking
     (void)

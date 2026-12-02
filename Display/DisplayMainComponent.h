@@ -81,13 +81,13 @@ class DisplayMainComponent final : public juce::Component
             (void)
             override;
 
-#if 0
     /*! @brief Add a line of text to the text area.
          @param[in] aLine The text to add. */
         void
         addLine
             (const char *   aLine);
 
+#if 0
         /*! @brief Check if a text string is a valid regular expression.
          @param[in] toBeChecked The string to be validated.
          @param[in] caseInsensitive @c true if the regular expression is case-insensitive.
