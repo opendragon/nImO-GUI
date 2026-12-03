@@ -87,15 +87,15 @@ std::atomic_bool    gDisplayThreadStop;
 #endif // defined(__APPLE__)
 
 DisplayThread::DisplayThread
-    (const juce::String &   name,
-     nImO::ReceiveQueue &   theQueue,
-     DisplayMainWindow *    theWindow) :
+    (CRef(juce::String)         name,
+     Ref(nImO::ReceiveQueue)    theQueue,
+     Ptr(DisplayMainWindow)     theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // DisplayThread::DisplayThread
+} // DisplayThread::DisplayThread
 
 DisplayThread::~DisplayThread
     (void)
@@ -103,7 +103,7 @@ DisplayThread::~DisplayThread
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // DisplayThread::~DisplayThread
+} // DisplayThread::~DisplayThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -325,7 +325,7 @@ DisplayThread::run
 #endif//0
     sleep(100);
     ODL_EXIT(); //####
-}   // DisplayThread::run
+} // DisplayThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

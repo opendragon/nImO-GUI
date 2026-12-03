@@ -85,11 +85,11 @@ enum E_TopLevelMenuItems
 #endif // defined(__APPLE__)
 
 DisplayMenuBar::DisplayMenuBar
-    (DisplayMainComponent * owner) :
+    (Ptr(DisplayMainComponent)  owner) :
         inherited1{"DisplayMenuBar"}, inherited2{}, _menuBar{new MenuBarComponent{this}}, _owner{owner}
 {
     addAndMakeVisible(_menuBar.get());
-}   // DisplayMenuBar::DisplayMenuBar
+} // DisplayMenuBar::DisplayMenuBar
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -100,12 +100,12 @@ DisplayMenuBar::getMenuBarNames
     (void)
 {
     return { "File", "Options" };
-}   // DisplayMenuBar::getMenuBarNames
+} // DisplayMenuBar::getMenuBarNames
 
 juce::PopupMenu
 DisplayMenuBar::getMenuForIndex
-    (const int              topLevelMenuIndex,
-     const juce::String &   menuName)
+    (const int          topLevelMenuIndex,
+     CRef(juce::String) menuName)
 {
     NIMO_UNUSED_VAR_(menuName);
     auto                    menu{juce::PopupMenu()};
@@ -182,7 +182,7 @@ DisplayMenuBar::getMenuForIndex
 
     }
     return menu;
-}   // DisplayMenuBar::getMenuForIndex
+} // DisplayMenuBar::getMenuForIndex
 
 void
 DisplayMenuBar::menuItemSelected
@@ -192,21 +192,21 @@ DisplayMenuBar::menuItemSelected
     NIMO_UNUSED_VAR_(menuItemID);
     NIMO_UNUSED_VAR_(topLevelMenuIndex);
     // Do nothing - the associated actions will do the work.
-}   // DisplayMenuBar::menuItemSelected
+} // DisplayMenuBar::menuItemSelected
 
 void
 DisplayMenuBar::paint
-    (juce::Graphics &   graphics)
+    (Ref(juce::Graphics)    graphics)
 {
     graphics.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
-}   // DisplayMenuBar::paint
+} // DisplayMenuBar::paint
 
 void
 DisplayMenuBar::resized
     (void)
 {
     _menuBar->setBounds(0, 0, getWidth(), MENU_BAR_HEIGHT_);
-}   // DisplayMenuBar::resized
+} // DisplayMenuBar::resized
 
 #if defined(__APPLE__)
 # pragma mark Global functions

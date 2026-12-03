@@ -79,9 +79,9 @@ class ManagerThread final : public juce::Thread
          @param[in] theQueue The queue to hold messages received by this thread.
          @param[in] theWindow The window where the messages are to be displayed. */
         ManagerThread
-            (const juce::String &   name,
-             nImO::ReceiveQueue &   theQueue,
-             ManagerMainWindow *    theWindow);
+            (CRef(juce::String)         name,
+             Ref(nImO::ReceiveQueue)    theQueue,
+             Ptr(ManagerMainWindow)     theWindow);
 
         /*! @brief The destructor. */
         ~ManagerThread
@@ -110,10 +110,10 @@ class ManagerThread final : public juce::Thread
         // Private fields.
 
         /*! @brief The sequence of received messages. */
-        nImO::ReceiveQueue &    _receiveQueue;
+        Ref(nImO::ReceiveQueue) _receiveQueue;
 
         /*! @brief The window where the messages will be displayed. */
-        ManagerMainWindow * _theWindow;
+        Ptr(ManagerMainWindow)  _theWindow;
 
 };
 

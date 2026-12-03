@@ -89,7 +89,7 @@ ChartApplication::ChartApplication
     (void) :
         inherited{}
 {
-}   // ChartApplication::ChartApplication
+} // ChartApplication::ChartApplication
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -97,28 +97,28 @@ ChartApplication::ChartApplication
 
 void
 ChartApplication::anotherInstanceStarted
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-}   // ChartApplication::anotherInstanceStarted
+} // ChartApplication::anotherInstanceStarted
 
 const juce::String
 ChartApplication::getApplicationName
     (void)
 {
     return ProjectInfo::projectName;
-}   // ChartApplication::getApplicationName
+} // ChartApplication::getApplicationName
 
 const juce::String
 ChartApplication::getApplicationVersion
     (void)
 {
     return ProjectInfo::versionString;
-}   // ChartApplication::getApplicationVersion
+} // ChartApplication::getApplicationVersion
 
 void
 ChartApplication::initialise
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
 #if 0
@@ -126,11 +126,11 @@ ChartApplication::initialise
     auto    appNameLength{appNameAsString.size()};
 
     _mainWindow.reset(new ChartMainWindow{appNameAsString.c_str()});
-    const auto  params{JUCEApplication::getCommandLineParameterArray()};
-    int         argc{params.size() + 1};
-    char * *    argv;
+    const auto      params{JUCEApplication::getCommandLineParameterArray()};
+    int             argc{params.size() + 1};
+    Handle(char)    argv;
 
-    argv = new char * [argc];
+    argv = new Ptr(char)[argc];
     *argv = new char[appNameLength + 1];
     strcpy(*argv, appNameAsString.c_str());
     for (int ii{0}; ii < (argc - 1); ++ii)
@@ -140,9 +140,9 @@ ChartApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto    workingLength{aParamAsString.size()};
-            char *  newArg{new char[workingLength + 1]};
+            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto        workingLength{aParamAsString.size()};
+            Ptr(char)  newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;
@@ -190,7 +190,7 @@ ChartApplication::initialise
             _chartThread.reset(new ChartThread{"Chart", gReceiveQueue, _mainWindow.get()});
             _chartThread->startThread();
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;
@@ -210,14 +210,14 @@ ChartApplication::initialise
         shutdown();
     }
 #endif//0
-}   // ChartApplication::initialise
+} // ChartApplication::initialise
 
 bool
 ChartApplication::moreThanOneInstanceAllowed
     (void)
 {
     return true;
-}   // ChartApplication::moreThanOneInstanceAllowed
+} // ChartApplication::moreThanOneInstanceAllowed
 
 void
 ChartApplication::shutdown
@@ -225,7 +225,7 @@ ChartApplication::shutdown
 {
     stopActivity();
 //!!    _mainWindow = nullptr;
-}   // ChartApplication::shutdown
+} // ChartApplication::shutdown
 
 void
 ChartApplication::stopActivity
@@ -236,7 +236,7 @@ ChartApplication::stopActivity
 //!!    _logReceiver->stop();
 //!!    _registrySearchReceiver->stop();
 //!!    _statusReceiver->stop();
-}   // ChartApplication::stopActivity
+} // ChartApplication::stopActivity
 
 void
 ChartApplication::systemRequestedQuit
@@ -244,7 +244,7 @@ ChartApplication::systemRequestedQuit
 {
     stopActivity();
     quit();
-}   // ChartApplication::systemRequestedQuit
+} // ChartApplication::systemRequestedQuit
 
 #if defined(__APPLE__)
 # pragma mark Global functions

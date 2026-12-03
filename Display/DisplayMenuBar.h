@@ -40,6 +40,7 @@
 # define DisplayMenuBar_H_   /* Header guard */
 
 # include <JuceHeader.h>
+# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -82,13 +83,13 @@ class DisplayMenuBar final : public juce::Component,
         /*! @brief The constructor.
          @param[in] owner The owning component. */
         DisplayMenuBar
-            (DisplayMainComponent * owner);
+            (Ptr(DisplayMainComponent)  owner);
 
         /*! @brief The destructor. */
         ~DisplayMenuBar
             (void) = default;
 
-    /*! @brief */
+        /*! @brief */
         juce::StringArray
         getMenuBarNames
             (void)
@@ -100,8 +101,8 @@ class DisplayMenuBar final : public juce::Component,
          @return A pop-up menu for the given index or name. */
         juce::PopupMenu
         getMenuForIndex
-            (const int              topLevelMenuIndex,
-             const juce::String &   menuName)
+            (const int          topLevelMenuIndex,
+             CRef(juce::String) menuName)
             override;
 
         /*! @brief Process a menu item.
@@ -117,7 +118,7 @@ class DisplayMenuBar final : public juce::Component,
          @param[in/out] graphics The visual area to be drawn in. */
         void
         paint
-            (juce::Graphics &   graphics)
+            (Ref(juce::Graphics)    graphics)
             override;
 
         /*! @brief Called when the menu bar has been resized. */
@@ -145,8 +146,8 @@ class DisplayMenuBar final : public juce::Component,
         std::unique_ptr<juce::MenuBarComponent>   _menuBar;
 
         /*! @brief The owning component. */
-        DisplayMainComponent *  _owner;
+        Ptr(DisplayMainComponent)   _owner;
 
-};  // DisplayMenuBar
+}; // DisplayMenuBar
 
 #endif // not defined(DisplayMenuBar_H_)

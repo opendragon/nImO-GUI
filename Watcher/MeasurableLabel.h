@@ -40,6 +40,7 @@
 # define MeasurableLabel_H_   /* Header guard */
 
 # include <JuceHeader.h>
+# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -71,8 +72,8 @@ class MeasurableLabel final : public juce::Label
          @param[in] componentName The name of the label.
          @param[in] labelText The text contents of the label. */
         MeasurableLabel
-            (const juce::String & componentName,
-             const juce::String & labelText) :
+            (CRef(juce::String) componentName,
+             CRef(juce::String) labelText) :
                 juce::Label{componentName, labelText}
         {
         }
@@ -101,6 +102,6 @@ class MeasurableLabel final : public juce::Label
     private :
         // Private fields.
 
-};  // MeasurableLabel
+}; // MeasurableLabel
 
 #endif // not defined(MeasurableLabel_H_)

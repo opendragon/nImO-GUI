@@ -40,6 +40,7 @@
 # define WatcherFilterComponent_H_   /* Header guard */
 
 # include "MeasurableLabel.h"
+# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -79,8 +80,8 @@ class WatcherFilterComponent final : public juce::Component,
          @param[in] owner The owning GUI element.
          @param[in] forInclude @c true if this is an 'include' filter and @c false if this is an 'exclude' filter. */
         WatcherFilterComponent
-            (WatcherMainComponent * owner,
-             const bool             forInclude);
+            (Ptr(WatcherMainComponent)  owner,
+             const bool                 forInclude);
 
         /*! @brief The destructor. */
         ~WatcherFilterComponent
@@ -91,7 +92,7 @@ class WatcherFilterComponent final : public juce::Component,
          @param[in] button The button that was clicked. */
         void
         buttonClicked
-            (juce::Button * button)
+            (Ptr(juce::Button)  button)
             override;
 
         /*! @brief Called when the component has been resized. */
@@ -104,21 +105,21 @@ class WatcherFilterComponent final : public juce::Component,
          @param[in/out] editor The text component with the focus. */
         void
         textEditorEscapeKeyPressed
-            (juce::TextEditor & editor)
+            (Ref(juce::TextEditor)  editor)
             override;
 
         /*! @brief Called when the 'return' key has been pressed.
          @param[in/out] editor The text component with the focus. */
         void
         textEditorReturnKeyPressed
-            (juce::TextEditor & editor)
+            (Ref(juce::TextEditor)  editor)
             override;
 
         /*! @brief Called when the contents of a text component has changed.
          @param[in/out] editor The text component with the focus. */
         void
         textEditorTextChanged
-            (juce::TextEditor & editor)
+            (Ref(juce::TextEditor)  editor)
             override;
 
     protected :
@@ -163,7 +164,7 @@ class WatcherFilterComponent final : public juce::Component,
         juce::TextButton    _okButton;
 
         /*! @brief The component that contains this component. */
-        WatcherMainComponent * _owner;
+        Ptr(WatcherMainComponent)   _owner;
 
         /*! @brief The label for the regular expression component. */
         MeasurableLabel _regExpLabel;
@@ -182,6 +183,6 @@ class WatcherFilterComponent final : public juce::Component,
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(WatcherFilterComponent)
 
-};  // WatcherFilterComponent
+}; // WatcherFilterComponent
 
 #endif // not defined(WatcherFilterComponent_H_)

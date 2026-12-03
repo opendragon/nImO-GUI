@@ -40,6 +40,7 @@
 # define WatcherMainWindow_H_   /* Header guard */
 
 # include <JuceHeader.h>
+# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -76,7 +77,7 @@ class WatcherMainWindow final : public juce::DocumentWindow
         /*! @brief The constructor.
          @param[in] name The name of the window. */
         WatcherMainWindow
-            (const juce::String &   name);
+            (CRef(juce::String) name);
 
         /*! @brief The destructor. */
         ~WatcherMainWindow
@@ -87,7 +88,7 @@ class WatcherMainWindow final : public juce::DocumentWindow
          @param[in] aLine The text to add. */
         void
         addLine
-            (const char *   aLine);
+            (CPtr(char) aLine);
 
         /*! @brief The 'close' button has been pressed. */
         void
@@ -139,10 +140,10 @@ class WatcherMainWindow final : public juce::DocumentWindow
         // Private fields.
 
         /*! @brief The main component of the window. */
-        WatcherMainComponent *  _theMainComponent;
+        Ptr(WatcherMainComponent)   _theMainComponent;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(WatcherMainWindow)
 
-};  // WatcherMainWindow
+}; // WatcherMainWindow
 
 #endif // not defined(WatcherMainWindow_H_)

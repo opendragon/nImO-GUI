@@ -80,7 +80,7 @@
 #endif // defined(__APPLE__)
 
 ManagerMainWindow::ManagerMainWindow
-    (const juce::String &   name) :
+    (CRef(juce::String) name) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
         _theMainComponent{new ManagerMainComponent}*/
 {
@@ -99,12 +99,12 @@ ManagerMainWindow::ManagerMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-}   // ManagerMainWindow::ManagerMainWindow
+} // ManagerMainWindow::ManagerMainWindow
 
 ManagerMainWindow::~ManagerMainWindow
     (void)
 {
-}   // ManagerMainWindow::~ManagerMainWindow
+} // ManagerMainWindow::~ManagerMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -113,17 +113,17 @@ ManagerMainWindow::~ManagerMainWindow
 #if 0
 void
 ManagerMainWindow::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
     _theMainComponent->addLine(aLine);
-}   // ManagerMainWindow::addLine
+} // ManagerMainWindow::addLine
 
 void
 ManagerMainWindow::closeButtonPressed
     (void)
 {
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
-}   // ManagerMainWindow::closeButtonPressed
+} // ManagerMainWindow::closeButtonPressed
 
 bool
 ManagerMainWindow::getEnableTracking
@@ -131,7 +131,7 @@ ManagerMainWindow::getEnableTracking
     const
 {
     return _theMainComponent->getEnableTracking();
-}   // ManagerMainWindow::getEnableTracking
+} // ManagerMainWindow::getEnableTracking
 
 bool
 ManagerMainWindow::getWatchForLogMessages
@@ -139,7 +139,7 @@ ManagerMainWindow::getWatchForLogMessages
     const
 {
     return _theMainComponent->getWatchForLogMessages();
-}   // ManagerMainWindow::getWatchForLogMessages
+} // ManagerMainWindow::getWatchForLogMessages
 
 bool
 ManagerMainWindow::getWatchForRegistrySearchMessages
@@ -147,7 +147,7 @@ ManagerMainWindow::getWatchForRegistrySearchMessages
     const
 {
     return _theMainComponent->getWatchForRegistrySearchMessages();
-}   // ManagerMainWindow::getWatchForRegistrySearchMessages
+} // ManagerMainWindow::getWatchForRegistrySearchMessages
 
 bool
 ManagerMainWindow::getWatchForStatusMessages
@@ -155,7 +155,7 @@ ManagerMainWindow::getWatchForStatusMessages
     const
 {
     return _theMainComponent->getWatchForStatusMessages();
-}   // ManagerMainWindow::getWatchForStatusMessages
+} // ManagerMainWindow::getWatchForStatusMessages
 #endif//0
 
 #if defined(__APPLE__)

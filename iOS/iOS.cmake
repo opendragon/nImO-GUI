@@ -154,7 +154,7 @@ if (NOT EXISTS ${CMAKE_IOS_DEVELOPER_ROOT})
     "${CMAKE_IOS_DEVELOPER_ROOT} does not exist.")
 endif()
 
-# Find the C & C++ compilers for the specified SDK.
+# Find the C and C++ compilers for the specified SDK.
 if (NOT CMAKE_C_COMPILER)
   execute_process(COMMAND xcrun -sdk ${CMAKE_OSX_SYSROOT} -find clang
     OUTPUT_VARIABLE CMAKE_C_COMPILER

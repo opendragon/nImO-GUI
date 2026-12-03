@@ -87,15 +87,15 @@ std::atomic_bool    gWatcherThreadStop;
 #endif // defined(__APPLE__)
 
 WatcherThread::WatcherThread
-    (const juce::String &   name,
-     nImO::ReceiveQueue &   theQueue,
-     WatcherMainWindow *    theWindow) :
+    (CRef(juce::String)         name,
+     Ref(nImO::ReceiveQueue)    theQueue,
+     Ptr(WatcherMainWindow)     theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // WatcherThread::WatcherThread
+} // WatcherThread::WatcherThread
 
 WatcherThread::~WatcherThread
     (void)
@@ -103,7 +103,7 @@ WatcherThread::~WatcherThread
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // WatcherThread::~WatcherThread
+} // WatcherThread::~WatcherThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -323,7 +323,7 @@ WatcherThread::run
     }
     sleep(100);
     ODL_EXIT(); //####
-}   // WatcherThread::run
+} // WatcherThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

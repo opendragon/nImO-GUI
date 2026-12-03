@@ -82,8 +82,8 @@
 #endif // defined(__APPLE__)
 
 WatcherFilterComponent::WatcherFilterComponent
-    (WatcherMainComponent * owner,
-     const bool             forInclude) :
+    (Ptr(WatcherMainComponent)  owner,
+     const bool                 forInclude) :
         inherited{}, _cancelButton{"Cancel", "Cancel any edits"}, _clearButton{"Clear", "Clear the edit field"},
         _forInclude{forInclude}, _ignoreCaseButton{"Ignore case"}, _okButton{"OK", "Save the changes"},
         _owner{owner}, _regExpLabel{"RegLabel", "Regular Expression:"}, _regExpValue{"RegValue"},
@@ -136,13 +136,13 @@ WatcherFilterComponent::WatcherFilterComponent
                                     _regExpValue.grabKeyboardFocus();
                                 });
     updateButtons();
-}   // WatcherFilterComponent::WatcherFilterComponent
+} // WatcherFilterComponent::WatcherFilterComponent
 
 WatcherFilterComponent::~WatcherFilterComponent
     (void)
 {
     _owner->clearFilterDialogIsOpen();
-}   // WatcherFilterComponent::~WatcherFilterComponent
+} // WatcherFilterComponent::~WatcherFilterComponent
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -150,7 +150,7 @@ WatcherFilterComponent::~WatcherFilterComponent
 
 void
 WatcherFilterComponent::buttonClicked
-    (juce::Button * button)
+    (Ptr(juce::Button)  button)
 {
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
 
@@ -199,7 +199,7 @@ WatcherFilterComponent::buttonClicked
             }
         }
     }
-}   // WatcherFilterComponent::buttonClicked
+} // WatcherFilterComponent::buttonClicked
 
 void
 WatcherFilterComponent::resized
@@ -224,11 +224,11 @@ WatcherFilterComponent::resized
     _clearButton.setTopLeftPosition(_okButton.getRight() + horizGap, _okButton.getY());
     _resetButton.setTopLeftPosition(_clearButton.getRight() + horizGap, _okButton.getY());
     _cancelButton.setTopLeftPosition(_resetButton.getRight() + horizGap, _okButton.getY());
-}   // WatcherFilterComponent::resized
+} // WatcherFilterComponent::resized
 
 void
 WatcherFilterComponent::textEditorEscapeKeyPressed
-    (juce::TextEditor & editor)
+    (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
@@ -237,11 +237,11 @@ WatcherFilterComponent::textEditorEscapeKeyPressed
     {
         containingDialog->exitModalState();
     }
-}   // WatcherFilterComponent::textEditorEscapeKeyPressed
+} // WatcherFilterComponent::textEditorEscapeKeyPressed
 
 void
 WatcherFilterComponent::textEditorReturnKeyPressed
-    (juce::TextEditor & editor)
+    (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
@@ -261,15 +261,15 @@ WatcherFilterComponent::textEditorReturnKeyPressed
             containingDialog->exitModalState();
         }
     }
-}   // WatcherFilterComponent::textEditorReturnKeyPressed
+} // WatcherFilterComponent::textEditorReturnKeyPressed
 
 void
 WatcherFilterComponent::textEditorTextChanged
-    (juce::TextEditor & editor)
+    (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
     updateButtons();
-}   // WatcherFilterComponent::textEditorTextChanged
+} // WatcherFilterComponent::textEditorTextChanged
 
 void
 WatcherFilterComponent::updateButtons
@@ -279,7 +279,7 @@ WatcherFilterComponent::updateButtons
     _clearButton.setEnabled(! _regExpValue.isEmpty());
     _okButton.setEnabled(_valid);
     _resetButton.setEnabled(! _initialFilterValue.isEmpty());
-}   // WatcherFilterComponent::updateButtons
+} // WatcherFilterComponent::updateButtons
 
 #if defined(__APPLE__)
 # pragma mark Global functions

@@ -89,7 +89,7 @@ ManagerApplication::ManagerApplication
     (void) :
         inherited{}
 {
-}   // ManagerApplication::ManagerApplication
+} // ManagerApplication::ManagerApplication
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -97,28 +97,28 @@ ManagerApplication::ManagerApplication
 
 void
 ManagerApplication::anotherInstanceStarted
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-}   // ManagerApplication::anotherInstanceStarted
+} // ManagerApplication::anotherInstanceStarted
 
 const juce::String
 ManagerApplication::getApplicationName
     (void)
 {
     return ProjectInfo::projectName;
-}   // ManagerApplication::getApplicationName
+} // ManagerApplication::getApplicationName
 
 const juce::String
 ManagerApplication::getApplicationVersion
     (void)
 {
     return ProjectInfo::versionString;
-}   // ManagerApplication::getApplicationVersion
+} // ManagerApplication::getApplicationVersion
 
 void
 ManagerApplication::initialise
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
 #if 0
@@ -126,11 +126,11 @@ ManagerApplication::initialise
     auto    appNameLength{appNameAsString.size()};
 
     _mainWindow.reset(new ManagerMainWindow{appNameAsString.c_str()});
-    const auto  params{JUCEApplication::getCommandLineParameterArray()};
-    int         argc{params.size() + 1};
-    char * *    argv;
+    const auto      params{JUCEApplication::getCommandLineParameterArray()};
+    int             argc{params.size() + 1};
+    Handle(char)    argv;
 
-    argv = new char * [argc];
+    argv = new Ptr(char)[argc];
     *argv = new char[appNameLength + 1];
     strcpy(*argv, appNameAsString.c_str());
     for (int ii{0}; ii < (argc - 1); ++ii)
@@ -140,9 +140,9 @@ ManagerApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto    workingLength{aParamAsString.size()};
-            char *  newArg{new char[workingLength + 1]};
+            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto        workingLength{aParamAsString.size()};
+            Ptr(char)   newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;
@@ -190,7 +190,7 @@ ManagerApplication::initialise
             _manageThread.reset(new ManagerThread{"Manager", gReceiveQueue, _mainWindow.get()});
             _manageThread->startThread();
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;
@@ -210,14 +210,14 @@ ManagerApplication::initialise
         shutdown();
     }
 #endif//0
-}   // ManagerApplication::initialise
+} // ManagerApplication::initialise
 
 bool
 ManagerApplication::moreThanOneInstanceAllowed
     (void)
 {
     return true;
-}   // ManagerApplication::moreThanOneInstanceAllowed
+} // ManagerApplication::moreThanOneInstanceAllowed
 
 void
 ManagerApplication::shutdown
@@ -225,7 +225,7 @@ ManagerApplication::shutdown
 {
     stopActivity();
 //!!    _mainWindow = nullptr;
-}   // ManagerApplication::shutdown
+} // ManagerApplication::shutdown
 
 void
 ManagerApplication::stopActivity
@@ -236,7 +236,7 @@ ManagerApplication::stopActivity
 //!!    _logReceiver->stop();
 //!!    _registrySearchReceiver->stop();
 //!!    _statusReceiver->stop();
-}   // ManagerApplication::stopActivity
+} // ManagerApplication::stopActivity
 
 void
 ManagerApplication::systemRequestedQuit
@@ -244,7 +244,7 @@ ManagerApplication::systemRequestedQuit
 {
     stopActivity();
     quit();
-}   // ManagerApplication::systemRequestedQuit
+} // ManagerApplication::systemRequestedQuit
 
 #if defined(__APPLE__)
 # pragma mark Global functions

@@ -92,12 +92,12 @@ DisplayMainComponent::DisplayMainComponent
     _textArea->setReadOnly(true);
     addAndMakeVisible(_menuBar.get());
     addAndMakeVisible(_textArea);
-}   // DisplayMainComponent::DisplayMainComponent
+} // DisplayMainComponent::DisplayMainComponent
 
 DisplayMainComponent::~DisplayMainComponent
     (void)
 {
-}   // DisplayMainComponent::~DisplayMainComponent
+} // DisplayMainComponent::~DisplayMainComponent
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -105,7 +105,7 @@ DisplayMainComponent::~DisplayMainComponent
 
 void
 DisplayMainComponent::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
 //!!    bool    okToAdd;
 
@@ -135,13 +135,13 @@ DisplayMainComponent::addLine
             _textArea->moveCaretToEnd();
         }
     }
-}   // DisplayMainComponent::addLine
+} // DisplayMainComponent::addLine
 
 #if 0
 bool
 DisplayMainComponent::checkFilterValidity
-    (const juce::String &   toBeChecked,
-     const bool             caseInsensitive)
+    (CRef(juce::String) toBeChecked,
+     const bool         caseInsensitive)
 {
     auto    result{false};
 
@@ -170,7 +170,7 @@ DisplayMainComponent::checkFilterValidity
         }
     }
     return result;
-}   // DisplayMainComponent::checkFilterValidity
+} // DisplayMainComponent::checkFilterValidity
 #endif//0
 
 void
@@ -178,7 +178,7 @@ DisplayMainComponent::clearTextArea
     (void)
 {
     _textArea->clear();
-}   // DisplayMainComponent::clearTextArea
+} // DisplayMainComponent::clearTextArea
 
 #if 0
 void
@@ -196,7 +196,7 @@ DisplayMainComponent::collectFilter
     options.useNativeTitleBar = false;
     options.resizable = false;
     options.launchAsync();
-}   // DisplayMainComponent::collectFilter
+} // DisplayMainComponent::collectFilter
 #endif//0
 
 void
@@ -206,7 +206,7 @@ DisplayMainComponent::doAbout
     juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
                                  withTitle("Display").withMessage("This application displays received messages.").
                                  withButton("OK"), nullptr);
-}   // DisplayMainComponent::doAbout
+} // DisplayMainComponent::doAbout
 
 void
 DisplayMainComponent::resized
@@ -215,13 +215,13 @@ DisplayMainComponent::resized
     _menuBar->setSize(getWidth(), MENU_BAR_HEIGHT_);
     _textArea->setSize(getWidth(), getHeight() - MENU_BAR_HEIGHT_);
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
-}   // DisplayMainComponent::resized
+} // DisplayMainComponent::resized
 
 #if 0
 void
 DisplayMainComponent::setExcludeFilter
-    (const juce::String &   newFilter,
-     const bool             caseInsensitive)
+    (CRef(juce::String) newFilter,
+     const bool         caseInsensitive)
 {
     if (newFilter.isEmpty())
     {
@@ -248,12 +248,12 @@ DisplayMainComponent::setExcludeFilter
         {
         }
     }
-}   // DisplayMainComponent::setExcludeFilter
+} // DisplayMainComponent::setExcludeFilter
 
 void
 DisplayMainComponent::setIncludeFilter
-    (const juce::String &   newFilter,
-     const bool             caseInsensitive)
+    (CRef(juce::String) newFilter,
+     const bool         caseInsensitive)
 {
     if (newFilter.isEmpty())
     {
@@ -280,7 +280,7 @@ DisplayMainComponent::setIncludeFilter
         {
         }
     }
-}   // DisplayMainComponent::setIncludeFilter
+} // DisplayMainComponent::setIncludeFilter
 #endif//0
 
 #if defined(__APPLE__)

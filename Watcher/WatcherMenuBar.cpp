@@ -85,11 +85,11 @@ enum E_TopLevelMenuItems
 #endif // defined(__APPLE__)
 
 WatcherMenuBar::WatcherMenuBar
-    (WatcherMainComponent * owner) :
+    (Ptr(WatcherMainComponent)  owner) :
         inherited1{"WatcherMenuBar"}, inherited2{}, _menuBar{new MenuBarComponent{this}}, _owner{owner}
 {
     addAndMakeVisible(_menuBar.get());
-}   // WatcherMenuBar::WatcherMenuBar
+} // WatcherMenuBar::WatcherMenuBar
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -100,12 +100,12 @@ WatcherMenuBar::getMenuBarNames
     (void)
 {
     return { "File", "Options" };
-}   // WatcherMenuBar::getMenuBarNames
+} // WatcherMenuBar::getMenuBarNames
 
 juce::PopupMenu
 WatcherMenuBar::getMenuForIndex
-    (const int              topLevelMenuIndex,
-     const juce::String &   menuName)
+    (const int          topLevelMenuIndex,
+     CRef(juce::String) menuName)
 {
     NIMO_UNUSED_VAR_(menuName);
     auto                    menu{juce::PopupMenu()};
@@ -180,7 +180,7 @@ WatcherMenuBar::getMenuForIndex
 
     }
     return menu;
-}   // WatcherMenuBar::getMenuForIndex
+} // WatcherMenuBar::getMenuForIndex
 
 void
 WatcherMenuBar::menuItemSelected
@@ -190,21 +190,21 @@ WatcherMenuBar::menuItemSelected
     NIMO_UNUSED_VAR_(menuItemID);
     NIMO_UNUSED_VAR_(topLevelMenuIndex);
     // Do nothing - the associated actions will do the work.
-}   // WatcherMenuBar::menuItemSelected
+} // WatcherMenuBar::menuItemSelected
 
 void
 WatcherMenuBar::paint
-    (juce::Graphics &   graphics)
+    (Ref(juce::Graphics)    graphics)
 {
     graphics.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
-}   // WatcherMenuBar::paint
+} // WatcherMenuBar::paint
 
 void
 WatcherMenuBar::resized
     (void)
 {
     _menuBar->setBounds(0, 0, getWidth(), MENU_BAR_HEIGHT_);
-}   // WatcherMenuBar::resized
+} // WatcherMenuBar::resized
 
 #if defined(__APPLE__)
 # pragma mark Global functions

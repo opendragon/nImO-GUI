@@ -87,15 +87,15 @@ std::atomic_bool    gSliderThreadStop;
 #endif // defined(__APPLE__)
 
 SliderThread::SliderThread
-    (const juce::String &   name,
-     nImO::ReceiveQueue &   theQueue,
-     SliderMainWindow *    theWindow) :
+    (CRef(juce::String)         name,
+     Ref(nImO::ReceiveQueue)    theQueue,
+     Ptr(SliderMainWindow)      theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // SliderThread::SliderThread
+} // SliderThread::SliderThread
 
 SliderThread::~SliderThread
     (void)
@@ -103,7 +103,7 @@ SliderThread::~SliderThread
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // SliderThread::~SliderThread
+} // SliderThread::~SliderThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -325,7 +325,7 @@ SliderThread::run
 #endif//0
     sleep(100);
     ODL_EXIT(); //####
-}   // SliderThread::run
+} // SliderThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

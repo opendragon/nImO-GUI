@@ -92,12 +92,12 @@ WatcherMainComponent::WatcherMainComponent
     _textArea->setReadOnly(true);
     addAndMakeVisible(_menuBar.get());
     addAndMakeVisible(_textArea);
-}   // WatcherMainComponent::WatcherMainComponent
+} // WatcherMainComponent::WatcherMainComponent
 
 WatcherMainComponent::~WatcherMainComponent
     (void)
 {
-}   // WatcherMainComponent::~WatcherMainComponent
+} // WatcherMainComponent::~WatcherMainComponent
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -105,7 +105,7 @@ WatcherMainComponent::~WatcherMainComponent
 
 void
 WatcherMainComponent::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
     bool    okToAdd;
 
@@ -133,12 +133,12 @@ WatcherMainComponent::addLine
             _textArea->moveCaretToEnd();
         }
     }
-}   // WatcherMainComponent::addLine
+} // WatcherMainComponent::addLine
 
 bool
 WatcherMainComponent::checkFilterValidity
-    (const juce::String &   toBeChecked,
-     const bool             caseInsensitive)
+    (CRef(juce::String) toBeChecked,
+     const bool         caseInsensitive)
 {
     auto    result{false};
 
@@ -167,14 +167,14 @@ WatcherMainComponent::checkFilterValidity
         }
     }
     return result;
-}   // WatcherMainComponent::checkFilterValidity
+} // WatcherMainComponent::checkFilterValidity
 
 void
 WatcherMainComponent::clearTextArea
     (void)
 {
     _textArea->clear();
-}   // WatcherMainComponent::clearTextArea
+} // WatcherMainComponent::clearTextArea
 
 void
 WatcherMainComponent::collectFilter
@@ -191,7 +191,7 @@ WatcherMainComponent::collectFilter
     options.useNativeTitleBar = false;
     options.resizable = false;
     options.launchAsync();
-}   // WatcherMainComponent::collectFilter
+} // WatcherMainComponent::collectFilter
 
 void
 WatcherMainComponent::doAbout
@@ -200,7 +200,7 @@ WatcherMainComponent::doAbout
     juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
                                  withTitle("Watcher").withMessage("This application displays various nImO messages.").
                                  withButton("OK"), nullptr);
-}   // WatcherMainComponent::doAbout
+} // WatcherMainComponent::doAbout
 
 void
 WatcherMainComponent::resized
@@ -209,12 +209,12 @@ WatcherMainComponent::resized
     _menuBar->setSize(getWidth(), MENU_BAR_HEIGHT_);
     _textArea->setSize(getWidth(), getHeight() - MENU_BAR_HEIGHT_);
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
-}   // WatcherMainComponent::resized
+} // WatcherMainComponent::resized
 
 void
 WatcherMainComponent::setExcludeFilter
-    (const juce::String &   newFilter,
-     const bool             caseInsensitive)
+    (CRef(juce::String) newFilter,
+     const bool         caseInsensitive)
 {
     if (newFilter.isEmpty())
     {
@@ -241,12 +241,12 @@ WatcherMainComponent::setExcludeFilter
         {
         }
     }
-}   // WatcherMainComponent::setExcludeFilter
+} // WatcherMainComponent::setExcludeFilter
 
 void
 WatcherMainComponent::setIncludeFilter
-    (const juce::String &   newFilter,
-     const bool             caseInsensitive)
+    (CRef(juce::String) newFilter,
+     const bool         caseInsensitive)
 {
     if (newFilter.isEmpty())
     {
@@ -273,7 +273,7 @@ WatcherMainComponent::setIncludeFilter
         {
         }
     }
-}   // WatcherMainComponent::setIncludeFilter
+} // WatcherMainComponent::setIncludeFilter
 
 #if defined(__APPLE__)
 # pragma mark Global functions

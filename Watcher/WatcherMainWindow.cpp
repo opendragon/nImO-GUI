@@ -80,7 +80,7 @@
 #endif // defined(__APPLE__)
 
 WatcherMainWindow::WatcherMainWindow
-    (const juce::String &   name) :
+    (CRef(juce::String) name) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
         _theMainComponent{new WatcherMainComponent}
 {
@@ -99,12 +99,12 @@ WatcherMainWindow::WatcherMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-}   // WatcherMainWindow::WatcherMainWindow
+} // WatcherMainWindow::WatcherMainWindow
 
 WatcherMainWindow::~WatcherMainWindow
     (void)
 {
-}   // WatcherMainWindow::~WatcherMainWindow
+} // WatcherMainWindow::~WatcherMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -112,17 +112,17 @@ WatcherMainWindow::~WatcherMainWindow
 
 void
 WatcherMainWindow::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
     _theMainComponent->addLine(aLine);
-}   // WatcherMainWindow::addLine
+} // WatcherMainWindow::addLine
 
 void
 WatcherMainWindow::closeButtonPressed
     (void)
 {
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
-}   // WatcherMainWindow::closeButtonPressed
+} // WatcherMainWindow::closeButtonPressed
 
 bool
 WatcherMainWindow::getEnableTracking
@@ -130,7 +130,7 @@ WatcherMainWindow::getEnableTracking
     const
 {
     return _theMainComponent->getEnableTracking();
-}   // WatcherMainWindow::getEnableTracking
+} // WatcherMainWindow::getEnableTracking
 
 bool
 WatcherMainWindow::getWatchForLogMessages
@@ -138,7 +138,7 @@ WatcherMainWindow::getWatchForLogMessages
     const
 {
     return _theMainComponent->getWatchForLogMessages();
-}   // WatcherMainWindow::getWatchForLogMessages
+} // WatcherMainWindow::getWatchForLogMessages
 
 bool
 WatcherMainWindow::getWatchForRegistrySearchMessages
@@ -146,7 +146,7 @@ WatcherMainWindow::getWatchForRegistrySearchMessages
     const
 {
     return _theMainComponent->getWatchForRegistrySearchMessages();
-}   // WatcherMainWindow::getWatchForRegistrySearchMessages
+} // WatcherMainWindow::getWatchForRegistrySearchMessages
 
 bool
 WatcherMainWindow::getWatchForStatusMessages
@@ -154,7 +154,7 @@ WatcherMainWindow::getWatchForStatusMessages
     const
 {
     return _theMainComponent->getWatchForStatusMessages();
-}   // WatcherMainWindow::getWatchForStatusMessages
+} // WatcherMainWindow::getWatchForStatusMessages
 
 #if defined(__APPLE__)
 # pragma mark Global functions

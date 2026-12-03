@@ -87,15 +87,15 @@ std::atomic_bool    gManagerThreadStop;
 #endif // defined(__APPLE__)
 
 ManagerThread::ManagerThread
-    (const juce::String &   name,
-     nImO::ReceiveQueue &   theQueue,
-     ManagerMainWindow *     theWindow) :
+    (CRef(juce::String)         name,
+     Ref(nImO::ReceiveQueue)    theQueue,
+     Ptr(ManagerMainWindow)     theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // ManagerThread::ManagerThread
+} // ManagerThread::ManagerThread
 
 ManagerThread::~ManagerThread
     (void)
@@ -103,7 +103,7 @@ ManagerThread::~ManagerThread
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // ManagerThread::~ManagerThread
+} // ManagerThread::~ManagerThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -325,7 +325,7 @@ ManagerThread::run
 #endif//0
     sleep(100);
     ODL_EXIT(); //####
-}   // ManagerThread::run
+} // ManagerThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

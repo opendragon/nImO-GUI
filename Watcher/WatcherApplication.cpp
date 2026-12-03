@@ -89,7 +89,7 @@ WatcherApplication::WatcherApplication
     (void) :
         inherited{}
 {
-}   // WatcherApplication::WatcherApplication
+} // WatcherApplication::WatcherApplication
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -97,39 +97,39 @@ WatcherApplication::WatcherApplication
 
 void
 WatcherApplication::anotherInstanceStarted
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-}   // WatcherApplication::anotherInstanceStarted
+} // WatcherApplication::anotherInstanceStarted
 
 const juce::String
 WatcherApplication::getApplicationName
     (void)
 {
     return ProjectInfo::projectName;
-}   // WatcherApplication::getApplicationName
+} // WatcherApplication::getApplicationName
 
 const juce::String
 WatcherApplication::getApplicationVersion
     (void)
 {
     return ProjectInfo::versionString;
-}   // WatcherApplication::getApplicationVersion
+} // WatcherApplication::getApplicationVersion
 
 void
 WatcherApplication::initialise
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
     auto    appNameAsString{std::string{getApplicationName().toRawUTF8()}};
     auto    appNameLength{appNameAsString.size()};
 
     _mainWindow.reset(new WatcherMainWindow{appNameAsString.c_str()});
-    const auto  params{JUCEApplication::getCommandLineParameterArray()};
-    int         argc{params.size() + 1};
-    char * *    argv;
+    const auto      params{JUCEApplication::getCommandLineParameterArray()};
+    int             argc{params.size() + 1};
+    Handle(char)    argv;
 
-    argv = new char * [argc];
+    argv = new Ptr(char)[argc];
     *argv = new char[appNameLength + 1];
     strcpy(*argv, appNameAsString.c_str());
     for (int ii{0}; ii < (argc - 1); ++ii)
@@ -139,9 +139,9 @@ WatcherApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto    workingLength{aParamAsString.size()};
-            char *  newArg{new char[workingLength + 1]};
+            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto        workingLength{aParamAsString.size()};
+            Ptr(char)   newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;
@@ -189,7 +189,7 @@ WatcherApplication::initialise
             _watcherThread.reset(new WatcherThread{"Watcher", gReceiveQueue, _mainWindow.get()});
             _watcherThread->startThread();
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;
@@ -208,14 +208,14 @@ WatcherApplication::initialise
     {
         shutdown();
     }
-}   // WatcherApplication::initialise
+} // WatcherApplication::initialise
 
 bool
 WatcherApplication::moreThanOneInstanceAllowed
     (void)
 {
     return true;
-}   // WatcherApplication::moreThanOneInstanceAllowed
+} // WatcherApplication::moreThanOneInstanceAllowed
 
 void
 WatcherApplication::shutdown
@@ -223,7 +223,7 @@ WatcherApplication::shutdown
 {
     stopActivity();
     _mainWindow = nullptr;
-}   // WatcherApplication::shutdown
+} // WatcherApplication::shutdown
 
 void
 WatcherApplication::stopActivity
@@ -234,7 +234,7 @@ WatcherApplication::stopActivity
     _logReceiver->stop();
     _registrySearchReceiver->stop();
     _statusReceiver->stop();
-}   // WatcherApplication::stopActivity
+} // WatcherApplication::stopActivity
 
 void
 WatcherApplication::systemRequestedQuit
@@ -242,7 +242,7 @@ WatcherApplication::systemRequestedQuit
 {
     stopActivity();
     quit();
-}   // WatcherApplication::systemRequestedQuit
+} // WatcherApplication::systemRequestedQuit
 
 #if defined(__APPLE__)
 # pragma mark Global functions

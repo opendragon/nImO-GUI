@@ -84,7 +84,7 @@ class WatcherApplication final : public juce::JUCEApplication
          @param[in] commandLine The command line used to invoke the other copy of this application. */
         void
         anotherInstanceStarted
-            (const juce::String &   commandLine)
+            (CRef(juce::String) commandLine)
             override;
 
         /*! @brief Return the application name.
@@ -105,7 +105,7 @@ class WatcherApplication final : public juce::JUCEApplication
          @param[in] commandLine The command line used to invoke this application. */
         void
         initialise
-            (const juce::String &   commandLine)
+            (CRef(juce::String) commandLine)
             override;
 
         /*! @brief Return @c true if more than one copy of this application can run simultaneously.
@@ -162,7 +162,7 @@ class WatcherApplication final : public juce::JUCEApplication
         /*! @brief The thread that handles received messages. */
         std::unique_ptr<WatcherThread>  _watcherThread;
 
-};  // WatcherApplication
+}; // WatcherApplication
 
 /*! @brief The shared queue for incoming messages. */
 extern nImO::ReceiveQueue   gReceiveQueue;

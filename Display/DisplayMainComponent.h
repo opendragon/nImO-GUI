@@ -42,6 +42,7 @@
 # include <JuceHeader.h>
 # include <regex>
 # include "DisplayMenuBar.h"
+# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -85,7 +86,7 @@ class DisplayMainComponent final : public juce::Component
          @param[in] aLine The text to add. */
         void
         addLine
-            (const char *   aLine);
+            (CPtr(char) aLine);
 
 #if 0
         /*! @brief Check if a text string is a valid regular expression.
@@ -94,8 +95,8 @@ class DisplayMainComponent final : public juce::Component
          @return @c true if the string is a valid regular expression. */
         bool
         checkFilterValidity
-            (const juce::String &   toBeChecked,
-             const bool             caseInsensitive);
+            (CRef(juce::String) toBeChecked,
+             const bool         caseInsensitive);
 
         /*! @brief Marks the filter dialog as closed. */
         void
@@ -149,7 +150,7 @@ class DisplayMainComponent final : public juce::Component
          @return The regular expression 'exclude' filter. */
         const juce::String
         getRawExcludeFilter
-            (bool & ignoreCase)
+            (Ref(bool)  ignoreCase)
         {
             ignoreCase = _excludeFilterCaseInsensitive;
             return _rawExcludeFilter;
@@ -160,7 +161,7 @@ class DisplayMainComponent final : public juce::Component
          @return The regular expression 'include' filter. */
         const juce::String
         getRawIncludeFilter
-            (bool & ignoreCase)
+            (Ref(bool)  ignoreCase)
         {
             ignoreCase = _includeFilterCaseInsensitive;
             return _rawIncludeFilter;
@@ -218,16 +219,16 @@ class DisplayMainComponent final : public juce::Component
          @param[in] caseInsensitive @c true if the regular expression is case-insensitive. */
         void
         setExcludeFilter
-            (const juce::String &   newFilter,
-             const bool             caseInsensitive);
+            (CRef(juce::String) newFilter,
+             const bool         caseInsensitive);
 
         /*! @brief Set the regular expression 'include' filter.
          @param[in] newFilter The regular expression 'include' filter.
          @param[in] caseInsensitive @c true if the regular expression is case-insensitive. */
         void
         setIncludeFilter
-            (const juce::String &   newFilter,
-             const bool             caseInsensitive);
+            (CRef(juce::String) newFilter,
+             const bool         caseInsensitive);
 
         /*! @brief Set if log messages are tracked.
          @param[in] newValue  @c true if log messages are tracked. */
@@ -310,7 +311,7 @@ class DisplayMainComponent final : public juce::Component
 #endif//0
 
         /*! @brief The collected messages. */
-        juce::TextEditor *  _textArea;
+        Ptr(juce::TextEditor)   _textArea;
 
 #if 0
     /*! @brief @c true if tracking of log messages is enabled. */
@@ -325,6 +326,6 @@ class DisplayMainComponent final : public juce::Component
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DisplayMainComponent)
 
-};  // DisplayMainComponent
+}; // DisplayMainComponent
 
 #endif // not defined(DisplayMainComponent_H_)

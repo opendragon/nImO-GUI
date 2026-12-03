@@ -80,7 +80,7 @@
 #endif // defined(__APPLE__)
 
 ChartMainWindow::ChartMainWindow
-    (const juce::String &   name) :
+    (CRef(juce::String) name) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
         _theMainComponent{new ChartMainComponent}*/
 {
@@ -99,12 +99,12 @@ ChartMainWindow::ChartMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-}   // ChartMainWindow::ChartMainWindow
+} // ChartMainWindow::ChartMainWindow
 
 ChartMainWindow::~ChartMainWindow
     (void)
 {
-}   // ChartMainWindow::~ChartMainWindow
+} // ChartMainWindow::~ChartMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -113,17 +113,17 @@ ChartMainWindow::~ChartMainWindow
 #if 0
 void
 ChartMainWindow::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
     _theMainComponent->addLine(aLine);
-}   // ChartMainWindow::addLine
+} // ChartMainWindow::addLine
 
 void
 ChartMainWindow::closeButtonPressed
     (void)
 {
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
-}   // ChartMainWindow::closeButtonPressed
+} // ChartMainWindow::closeButtonPressed
 
 bool
 ChartMainWindow::getEnableTracking
@@ -131,7 +131,7 @@ ChartMainWindow::getEnableTracking
     const
 {
     return _theMainComponent->getEnableTracking();
-}   // ChartMainWindow::getEnableTracking
+} // ChartMainWindow::getEnableTracking
 
 bool
 ChartMainWindow::getWatchForLogMessages
@@ -139,7 +139,7 @@ ChartMainWindow::getWatchForLogMessages
     const
 {
     return _theMainComponent->getWatchForLogMessages();
-}   // ChartMainWindow::getWatchForLogMessages
+} // ChartMainWindow::getWatchForLogMessages
 
 bool
 ChartMainWindow::getWatchForRegistrySearchMessages
@@ -147,7 +147,7 @@ ChartMainWindow::getWatchForRegistrySearchMessages
     const
 {
     return _theMainComponent->getWatchForRegistrySearchMessages();
-}   // ChartMainWindow::getWatchForRegistrySearchMessages
+} // ChartMainWindow::getWatchForRegistrySearchMessages
 
 bool
 ChartMainWindow::getWatchForStatusMessages
@@ -155,7 +155,7 @@ ChartMainWindow::getWatchForStatusMessages
     const
 {
     return _theMainComponent->getWatchForStatusMessages();
-}   // ChartMainWindow::getWatchForStatusMessages
+} // ChartMainWindow::getWatchForStatusMessages
 #endif//0
 
 #if defined(__APPLE__)

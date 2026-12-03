@@ -79,9 +79,9 @@ class DisplayThread final : public juce::Thread
          @param[in] theQueue The queue to hold messages received by this thread.
          @param[in] theWindow The window where the messages are to be displayed. */
         DisplayThread
-            (const juce::String &   name,
-             nImO::ReceiveQueue &   theQueue,
-             DisplayMainWindow *    theWindow);
+            (CRef(juce::String)         name,
+             Ref(nImO::ReceiveQueue)    theQueue,
+             Ptr(DisplayMainWindow)     theWindow);
 
         /*! @brief The destructor. */
         ~DisplayThread
@@ -110,10 +110,10 @@ class DisplayThread final : public juce::Thread
         // Private fields.
 
         /*! @brief The sequence of received messages. */
-        nImO::ReceiveQueue &    _receiveQueue;
+        Ref(nImO::ReceiveQueue) _receiveQueue;
 
         /*! @brief The window where the messages will be displayed. */
-        DisplayMainWindow * _theWindow;
+        Ptr(DisplayMainWindow)  _theWindow;
 
 };
 

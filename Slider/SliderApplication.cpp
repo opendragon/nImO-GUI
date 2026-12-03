@@ -89,7 +89,7 @@ SliderApplication::SliderApplication
     (void) :
         inherited{}
 {
-}   // SliderApplication::SliderApplication
+} // SliderApplication::SliderApplication
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -97,28 +97,28 @@ SliderApplication::SliderApplication
 
 void
 SliderApplication::anotherInstanceStarted
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
-}   // SliderApplication::anotherInstanceStarted
+} // SliderApplication::anotherInstanceStarted
 
 const juce::String
 SliderApplication::getApplicationName
     (void)
 {
     return ProjectInfo::projectName;
-}   // SliderApplication::getApplicationName
+} // SliderApplication::getApplicationName
 
 const juce::String
 SliderApplication::getApplicationVersion
     (void)
 {
     return ProjectInfo::versionString;
-}   // SliderApplication::getApplicationVersion
+} // SliderApplication::getApplicationVersion
 
 void
 SliderApplication::initialise
-    (const juce::String &   commandLine)
+    (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
 #if 0
@@ -126,11 +126,11 @@ SliderApplication::initialise
     auto    appNameLength{appNameAsString.size()};
 
     _mainWindow.reset(new SliderMainWindow{appNameAsString.c_str()});
-    const auto  params{JUCEApplication::getCommandLineParameterArray()};
-    int         argc{params.size() + 1};
-    char * *    argv;
+    const auto      params{JUCEApplication::getCommandLineParameterArray()};
+    int             argc{params.size() + 1};
+    Handle(char)    argv;
 
-    argv = new char * [argc];
+    argv = new Ptr(char)[argc];
     *argv = new char[appNameLength + 1];
     strcpy(*argv, appNameAsString.c_str());
     for (int ii{0}; ii < (argc - 1); ++ii)
@@ -140,9 +140,9 @@ SliderApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto    workingLength{aParamAsString.size()};
-            char *  newArg{new char[workingLength + 1]};
+            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto        workingLength{aParamAsString.size()};
+            Ptr(char)   newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;
@@ -190,7 +190,7 @@ SliderApplication::initialise
             _chartThread.reset(new SliderThread{"Slider", gReceiveQueue, _mainWindow.get()});
             _chartThread->startThread();
         }
-        catch (const std::string &  fault)
+        catch (CRef(std::string) fault)
         {
             std::cerr << "Exception: " << fault << "\n";
             exitCode = -1;
@@ -210,14 +210,14 @@ SliderApplication::initialise
         shutdown();
     }
 #endif//0
-}   // SliderApplication::initialise
+} // SliderApplication::initialise
 
 bool
 SliderApplication::moreThanOneInstanceAllowed
     (void)
 {
     return true;
-}   // SliderApplication::moreThanOneInstanceAllowed
+} // SliderApplication::moreThanOneInstanceAllowed
 
 void
 SliderApplication::shutdown
@@ -225,7 +225,7 @@ SliderApplication::shutdown
 {
     stopActivity();
 //!!    _mainWindow = nullptr;
-}   // SliderApplication::shutdown
+} // SliderApplication::shutdown
 
 void
 SliderApplication::stopActivity
@@ -236,7 +236,7 @@ SliderApplication::stopActivity
 //!!    _logReceiver->stop();
 //!!    _registrySearchReceiver->stop();
 //!!    _statusReceiver->stop();
-}   // SliderApplication::stopActivity
+} // SliderApplication::stopActivity
 
 void
 SliderApplication::systemRequestedQuit
@@ -244,7 +244,7 @@ SliderApplication::systemRequestedQuit
 {
     stopActivity();
     quit();
-}   // SliderApplication::systemRequestedQuit
+} // SliderApplication::systemRequestedQuit
 
 #if defined(__APPLE__)
 # pragma mark Global functions

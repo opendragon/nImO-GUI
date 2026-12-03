@@ -87,15 +87,15 @@ std::atomic_bool    gChartThreadStop;
 #endif // defined(__APPLE__)
 
 ChartThread::ChartThread
-    (const juce::String &   name,
-     nImO::ReceiveQueue &   theQueue,
-     ChartMainWindow *    theWindow) :
+    (CRef(juce::String)         name,
+     Ref(nImO::ReceiveQueue)    theQueue,
+     Ptr(ChartMainWindow)       theWindow) :
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
-}   // ChartThread::ChartThread
+} // ChartThread::ChartThread
 
 ChartThread::~ChartThread
     (void)
@@ -103,7 +103,7 @@ ChartThread::~ChartThread
     ODL_ENTER(); //####
     stopThread(2000);
     ODL_EXIT(); //####
-}   // ChartThread::~ChartThread
+} // ChartThread::~ChartThread
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -325,7 +325,7 @@ ChartThread::run
 #endif//0
     sleep(100);
     ODL_EXIT(); //####
-}   // ChartThread::run
+} // ChartThread::run
 
 #if defined(__APPLE__)
 # pragma mark Global functions

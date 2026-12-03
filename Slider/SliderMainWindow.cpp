@@ -80,7 +80,7 @@
 #endif // defined(__APPLE__)
 
 SliderMainWindow::SliderMainWindow
-    (const juce::String &   name) :
+    (CRef(juce::String) name) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
         _theMainComponent{new SliderMainComponent}*/
 {
@@ -99,12 +99,12 @@ SliderMainWindow::SliderMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-}   // SliderMainWindow::SliderMainWindow
+} // SliderMainWindow::SliderMainWindow
 
 SliderMainWindow::~SliderMainWindow
     (void)
 {
-}   // SliderMainWindow::~SliderMainWindow
+} // SliderMainWindow::~SliderMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
@@ -113,17 +113,17 @@ SliderMainWindow::~SliderMainWindow
 #if 0
 void
 SliderMainWindow::addLine
-    (const char *   aLine)
+    (CPtr(char) aLine)
 {
     _theMainComponent->addLine(aLine);
-}   // SliderMainWindow::addLine
+} // SliderMainWindow::addLine
 
 void
 SliderMainWindow::closeButtonPressed
     (void)
 {
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
-}   // SliderMainWindow::closeButtonPressed
+} // SliderMainWindow::closeButtonPressed
 
 bool
 SliderMainWindow::getEnableTracking
@@ -131,7 +131,7 @@ SliderMainWindow::getEnableTracking
     const
 {
     return _theMainComponent->getEnableTracking();
-}   // SliderMainWindow::getEnableTracking
+} // SliderMainWindow::getEnableTracking
 
 bool
 SliderMainWindow::getWatchForLogMessages
@@ -139,7 +139,7 @@ SliderMainWindow::getWatchForLogMessages
     const
 {
     return _theMainComponent->getWatchForLogMessages();
-}   // SliderMainWindow::getWatchForLogMessages
+} // SliderMainWindow::getWatchForLogMessages
 
 bool
 SliderMainWindow::getWatchForRegistrySearchMessages
@@ -147,7 +147,7 @@ SliderMainWindow::getWatchForRegistrySearchMessages
     const
 {
     return _theMainComponent->getWatchForRegistrySearchMessages();
-}   // SliderMainWindow::getWatchForRegistrySearchMessages
+} // SliderMainWindow::getWatchForRegistrySearchMessages
 
 bool
 SliderMainWindow::getWatchForStatusMessages
@@ -155,7 +155,7 @@ SliderMainWindow::getWatchForStatusMessages
     const
 {
     return _theMainComponent->getWatchForStatusMessages();
-}   // SliderMainWindow::getWatchForStatusMessages
+} // SliderMainWindow::getWatchForStatusMessages
 #endif//0
 
 #if defined(__APPLE__)
