@@ -117,7 +117,14 @@ std::cerr << "** Unimplemented **\n";
 #if 0
             nImO::CheckArgumentDescriptions(argumentList);
             nImO::LoadConfiguration(optionValues._configFilePath);
-            nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (optionValue._suppressTerminalKill)
+            {
+                nImO::SetSignalHandlers(nImO::IgnoreSignal);
+            }
+            else
+            {
+                nImO::SetSignalHandlers(nImO::CatchSignal);
+            }
             std::string         thisService{"Chart"s};
             auto                nodeName{nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, thisService, optionValues._tag,
                                                                  ! optionValues._suppressStandardSuffix)};

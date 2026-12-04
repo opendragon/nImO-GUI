@@ -40,7 +40,7 @@
 # define ChartApplication_H_   /* Header guard */
 
 # include <JuceHeader.h>
-# include <Contexts/nImOsearchContext.h>
+# include <Contexts/nImOsinkContext.h>
 # include <nImOreceiveFromMulticast.h>
 
 # if defined(__APPLE__)
@@ -155,7 +155,7 @@ class ChartApplication final : public juce::JUCEApplication
         std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
 
         /*! @brief THe context that manages asynchronous activities. */
-        std::shared_ptr<nImO::SearchContext> _searchContext;
+        std::shared_ptr<nImO::SinkContext>  _sinkContext;
 
         /*! @brief The receiver for status messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;

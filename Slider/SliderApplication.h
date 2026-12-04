@@ -40,7 +40,7 @@
 # define SliderApplication_H_   /* Header guard */
 
 # include <JuceHeader.h>
-# include <Contexts/nImOsearchContext.h>
+# include <Contexts/nImOsourceContext.h>
 # include <nImOreceiveFromMulticast.h>
 
 # if defined(__APPLE__)
@@ -155,7 +155,7 @@ class SliderApplication final : public juce::JUCEApplication
         std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
 
         /*! @brief THe context that manages asynchronous activities. */
-        std::shared_ptr<nImO::SearchContext> _searchContext;
+        std::shared_ptr<nImO::SourceContext>    _sourceContext;
 
         /*! @brief The receiver for status messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;

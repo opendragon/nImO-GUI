@@ -163,6 +163,7 @@ DisplayApplication::initialise
     ODL_ENTER(); //####
     nImO::Initialize();
     nImO::ReportVersions();
+    // WRONG WRONG WRONG This is a service!!!
     if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Watch nImO"s, "Display"s, 2026, nImO::kCopyrightName, optionValues, nullptr,
                                      nImO::kSkipExpandedOption | nImO::kSkipFlavoursOption | nImO::kSkipLoggingOption | nImO::kSkipMachineOption))
     {
@@ -177,11 +178,11 @@ DisplayApplication::initialise
                                         gDisplayThreadStop = true;
                                         ODL_B1(gDisplayThreadStop); //####
                                     });
-            _searchContext.reset(new nImO::SearchContext{"Display"s, optionValues._logging});
+            _sinkContext.reset(new nImO::SinkContext{"Display"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
-            auto    loggingConnection{_searchContext->getLoggingInfo()};
-            auto    registrySearchConnection{_searchContext->getRegistrySearchInfo()};
-            auto    statusConnection{_searchContext->getStatusInfo()};
+            auto    loggingConnection{_sinkContext->getLoggingInfo()};
+            auto    registrySearchConnection{_sinkContext->getRegistrySearchInfo()};
+            auto    statusConnection{_sinkContext->getStatusInfo()};
 
             _logReceiver.reset(new nImO::ReceiveFromMulticast{_searchContext->getService(), loggingConnection, gReceiveQueue, nImO::kMessageFromLog});
             _registrySearchReceiver.reset(new nImO::ReceiveFromMulticast{_searchContext->getService(), registrySearchConnection, gReceiveQueue, nImO::kMessageFromRegistrySearch});
