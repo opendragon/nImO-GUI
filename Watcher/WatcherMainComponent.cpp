@@ -184,7 +184,7 @@ WatcherMainComponent::collectFilter
     juce::DialogWindow::LaunchOptions   options;
     auto                                panel{std::make_unique<WatcherFilterComponent>(this, forInclude)};
 
-    panel->setSize(500, 120);
+    panel->setSize(WatcherFilterComponent::kPreferredWidth, WatcherFilterComponent::kPreferredHeight);
     options.dialogTitle = (forInclude ? "Text inclusion filter" : "Text exclusion filter");
     options.componentToCentreAround = this;
     options.content.setOwned(panel.release());

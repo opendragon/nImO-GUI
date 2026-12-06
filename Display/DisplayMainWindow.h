@@ -54,7 +54,13 @@
 # endif // defined(__APPLE__)
 
 // Forward declarations.
+class DisplayApplication;
 class DisplayMainComponent;
+
+namespace nImO
+{
+    class SearchContext;
+}; // nImO
 
 /*! @brief A class to provide a GUI window to display data from a channel. */
 class DisplayMainWindow final : public juce::DocumentWindow
@@ -75,9 +81,15 @@ class DisplayMainWindow final : public juce::DocumentWindow
         // Public methods.
 
         /*! @brief The constructor.
-         @param[in] name The name of the window. */
+         @param[in] name The name of the window.
+         @param[in] theApp The owning application.
+         @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
+         @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainWindow
-            (CRef(juce::String) name);
+            (CRef(juce::String)         name,
+             Ptr(DisplayApplication)    theApp,
+             CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
+             CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
 
         /*! @brief The destructor. */
         ~DisplayMainWindow
@@ -140,6 +152,9 @@ class DisplayMainWindow final : public juce::DocumentWindow
 
     private :
         // Private fields.
+
+        /*! @brief The owning application. */
+        Ptr(DisplayApplication) _theApp;
 
         /*! @brief The main component of the window. */
         Ptr(DisplayMainComponent)   _theMainComponent;

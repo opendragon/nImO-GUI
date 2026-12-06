@@ -63,6 +63,7 @@ juce_add_gui_app(${THIS_TARGET}
 juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
+                ${THIS_SHARED_DIR}/CheckRegistryComponent.cpp
                 ${THIS_SOURCE_DIR}/DisplayApplication.cpp
                 ${THIS_SOURCE_DIR}/DisplayMain.cpp
                 ${THIS_SOURCE_DIR}/DisplayMainComponent.cpp
@@ -71,7 +72,7 @@ target_sources(${THIS_TARGET} PRIVATE
                 ${THIS_SOURCE_DIR}/DisplayThread.cpp
                 ${VERS_RESOURCE})
 
-target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR})
+target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR} ${THIS_SHARED_DIR})
 
 target_link_libraries(${THIS_TARGET} PRIVATE
                         juce::juce_core

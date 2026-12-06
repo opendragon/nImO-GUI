@@ -40,9 +40,9 @@
 # define DisplayMainComponent_H_   /* Header guard */
 
 # include <JuceHeader.h>
+# include <nImOcommon.h>
 # include <regex>
 # include "DisplayMenuBar.h"
-# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -54,6 +54,14 @@
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
+
+// Forward declarations.
+namespace nImO
+{
+    class SearchContext;
+}; // nImO
+
+class DisplayApplication;
 
 /*! @brief A class to provide a GUI component that displays data from a channel. */
 class DisplayMainComponent final : public juce::Component
@@ -73,9 +81,14 @@ class DisplayMainComponent final : public juce::Component
     public:
         // Public methods.
 
-        /*! @brief The constructor. */
+        /*! @brief The constructor.
+         @param[in] theApp The owning application.
+         @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
+         @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainComponent
-            (void);
+            (Ptr(DisplayApplication)    theApp,
+             CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
+             CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
 
         /*! @brief The destructor. */
         ~DisplayMainComponent
@@ -88,175 +101,25 @@ class DisplayMainComponent final : public juce::Component
         addLine
             (CPtr(char) aLine);
 
-#if 0
-        /*! @brief Check if a text string is a valid regular expression.
-         @param[in] toBeChecked The string to be validated.
-         @param[in] caseInsensitive @c true if the regular expression is case-insensitive.
-         @return @c true if the string is a valid regular expression. */
-        bool
-        checkFilterValidity
-            (CRef(juce::String) toBeChecked,
-             const bool         caseInsensitive);
-
-        /*! @brief Marks the filter dialog as closed. */
         void
-        clearFilterDialogIsOpen
-            (void)
-        {
-            _filterDialogIsOpen = false;
-        }
-#endif//0
+        checkForRegistry
+            (void);
 
         /*! @brief Clear the text area. */
         void
         clearTextArea
             (void);
 
-#if 0
-    /*! @brief Open a dlalog window to edit a regular expression filter.
-         @param[in] forInclude @c true if the filter being edited is an 'include' filter and @c false if it is an 'exclude' filter. */
-        void
-        collectFilter
-            (const bool forInclude);
-#endif//0
-
         /*! @brief Display an 'about' description. */
         void
         doAbout
             (void);
-
-#if 0
-    /*! @brief Return whether tracking is enabled.
-         @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
-        bool
-        getEnableTracking
-            (void)
-            const
-        {
-            return _enableTracking;
-        }
-
-        /*! @brief Return whether the regular expression dialog window is open.
-         @return @c true if the regular expression dialog window is open. */
-        bool
-        getFilterDialogIsOpen
-            (void)
-        {
-            return _filterDialogIsOpen;
-        }
-
-        /*! @brief Return the regular expression 'exclude' filter as a string.
-         @param[out] ignoreCase @c true if the regular expression is case-insensitive.
-         @return The regular expression 'exclude' filter. */
-        const juce::String
-        getRawExcludeFilter
-            (Ref(bool)  ignoreCase)
-        {
-            ignoreCase = _excludeFilterCaseInsensitive;
-            return _rawExcludeFilter;
-        }
-
-        /*! @brief Return the regular expression 'include' filter as a string.
-         @param[out] ignoreCase @c true if the regular expression is case-insensitive.
-         @return The regular expression 'include' filter. */
-        const juce::String
-        getRawIncludeFilter
-            (Ref(bool)  ignoreCase)
-        {
-            ignoreCase = _includeFilterCaseInsensitive;
-            return _rawIncludeFilter;
-        }
-
-        /*! @brief Return @c true if log messages are being tracked.
-         @return @c true if log messages are being tracked. */
-        bool
-        getWatchForLogMessages
-            (void)
-            const
-        {
-            return _watchForLogMessages;
-        }
-
-        /*! @brief Return @c true if Registry search messages are being tracked.
-         @return @c true if Registry search messages are being tracked. */
-        bool
-        getWatchForRegistrySearchMessages
-            (void)
-            const
-        {
-            return _watchForRegistrySearchMessages;
-        }
-
-        /*! @brief Return @c true if status messages are being tracked.
-         @return @c true if status messages are being tracked. */
-        bool
-        getWatchForStatusMessages
-            (void)
-            const
-        {
-            return _watchForStatusMessages;
-        }
-#endif//0
 
         /*! @brief Called when the component has been resized. */
         void
         resized
             (void)
             override;
-
-#if 0
-    /*! @brief Set the whether tracking is enabled.
-         @param[in] newValue  @c true if message tracking is enabled and @c false if message tracking is disabled. */
-        void
-        setEnableTracking
-            (const bool newValue)
-        {
-            _enableTracking = newValue;
-        }
-
-        /*! @brief Set the regular expression 'exclude' filter.
-         @param[in] newFilter The regular expression 'exclude' filter.
-         @param[in] caseInsensitive @c true if the regular expression is case-insensitive. */
-        void
-        setExcludeFilter
-            (CRef(juce::String) newFilter,
-             const bool         caseInsensitive);
-
-        /*! @brief Set the regular expression 'include' filter.
-         @param[in] newFilter The regular expression 'include' filter.
-         @param[in] caseInsensitive @c true if the regular expression is case-insensitive. */
-        void
-        setIncludeFilter
-            (CRef(juce::String) newFilter,
-             const bool         caseInsensitive);
-
-        /*! @brief Set if log messages are tracked.
-         @param[in] newValue  @c true if log messages are tracked. */
-        void
-        setWatchForLogMessages
-            (const bool newValue)
-        {
-            _watchForLogMessages = newValue;
-        }
-
-        /*! @brief Set if Registry search messages are tracked.
-         @param[in] newValue  @c true if Registry search messages are tracked. */
-        void
-        setWatchForRegistrySearchMessages
-            (const bool newValue)
-        {
-            _watchForRegistrySearchMessages = newValue;
-        }
-
-        /*! @brief Set if status messages are tracked.
-         @param[in] newValue  @c true if status messages are tracked. */
-        void
-        setWatchForStatusMessages
-            (const bool newValue)
-        {
-            _watchForStatusMessages = newValue;
-        }
-#endif//0
 
     protected :
         // Protected methods.
@@ -273,56 +136,26 @@ class DisplayMainComponent final : public juce::Component
     private :
         // Private fields.
 
-#if 0
-    /*! @brief @c true if tracking is enabled. */
-        std::atomic<bool>   _enableTracking{true};
-
-        /*! @brief The 'exclude' regular expression. */
-        std::regex  _excludeFilter;
-
-        /*! @brief @c true if the 'exclude' filter is active. */
-        std::atomic<bool>   _excludeFilterActive{false};
-
-        /*! @brief @c true if the 'exclude' filter is case-insensitive. */
-        std::atomic<bool>   _excludeFilterCaseInsensitive{false};
-
-        /*! @brief @c true if the regular expression dialog window is open. */
-        bool    _filterDialogIsOpen{false};
-
-        /*! @brief The 'include' regular expression. */
-        std::regex  _includeFilter;
-
-        /*! @brief @c true if the 'include' filter is active. */
-        std::atomic<bool>   _includeFilterActive{false};
-
-        /*! @brief @c true if the 'include' filter is case-insensitive. */
-        std::atomic<bool>   _includeFilterCaseInsensitive{false};
-#endif//0
+        /*! @brief If @c false, the Registry has not yet been searched for. */
+        bool    _askedAboutRegistry{false};
 
         /*! @brief The menu bar for the component. */
         std::unique_ptr<DisplayMenuBar> _menuBar;
 
-#if 0
-        /*! @brief The 'exclude' regular expression as a string. */
-        juce::String    _rawExcludeFilter;
-
-        /*! @brief The 'include' regular expression as a string. */
-        juce::String    _rawIncludeFilter;
-#endif//0
+        /*! @brief A message box that is used for alerts. */
+        juce::ScopedMessageBox  _messageBox;
 
         /*! @brief The collected messages. */
         Ptr(juce::TextEditor)   _textArea;
 
-#if 0
-    /*! @brief @c true if tracking of log messages is enabled. */
-        std::atomic<bool>   _watchForLogMessages{true};
+        /*! @brief The owning application. */
+        Ptr(DisplayApplication) _theApp;
 
-        /*! @brief @c true if tracking of Registry search messages is enabled. */
-        std::atomic<bool>   _watchForRegistrySearchMessages{true};
+        /*! @brief A lambda function to handle cleaup after an error. */
+        nImO::SimpleLambda  _theCleaner;
 
-        /*! @brief @c true if tracking of status messages is enabled. */
-        std::atomic<bool>   _watchForStatusMessages{true};
-#endif//0
+        /*! @brief A lambda function to handle launching the Registry. */
+        nImO::BoolLambda    _theLauncher;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DisplayMainComponent)
 

@@ -154,7 +154,7 @@ class SliderApplication final : public juce::JUCEApplication
         /*! @brief The receiver for Registry search messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
 
-        /*! @brief THe context that manages asynchronous activities. */
+        /*! @brief The context that manages asynchronous activities. */
         std::shared_ptr<nImO::SourceContext>    _sourceContext;
 
         /*! @brief The receiver for status messages. */

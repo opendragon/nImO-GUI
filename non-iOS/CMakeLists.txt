@@ -221,6 +221,8 @@ endif()
 
 set(DONT_SET_USING_JUCE_NAMESPACE)
 
+set(THIS_SHARED_DIR ${PROJECT_SOURCE_DIR}/../Common)
+
 add_subdirectory(Chart)
 add_subdirectory(Display)
 add_subdirectory(Manager)

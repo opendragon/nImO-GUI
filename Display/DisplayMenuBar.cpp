@@ -124,7 +124,7 @@ DisplayMenuBar::getMenuForIndex
                          []
                          (void)
                             {
-                                reinterpret_cast<DisplayApplication *>(JUCEApplication::getInstance())->systemRequestedQuit();
+                                JUCEApplication::getInstance()->systemRequestedQuit();
                             });
             break;
 

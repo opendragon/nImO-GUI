@@ -136,6 +136,12 @@ class WatcherFilterComponent final : public juce::Component,
     public :
         // Public fields.
 
+        /*! @brief The preferred height for the component. */
+        static constexpr int    kPreferredHeight{120};
+
+        /*! @brief The preferred width for the component. */
+        static constexpr int    kPreferredWidth{500};
+
     protected :
         // Protected fields.
 

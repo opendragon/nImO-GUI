@@ -151,7 +151,7 @@ std::cerr << "** Unimplemented **\n";
             }
             nImO::SetBreakHandler(cleanup);
             ourContext->setChannelLimits(nImO::kUnlimitedChannels, 0);
-            if (optionValues._autolaunch)
+            if (optionValues._autoLaunch)
             {
                 ourContext->findAndLaunchTheRegistry();
             }
@@ -232,8 +232,8 @@ std::cerr << "** Unimplemented **\n";
                                     if (nImO::gKeepRunning)
                                     {
                                         ourContext->report("Waiting for messages."s);
-                                        std::cout << longName << " ready.\n";
-                                        std::cout.flush();
+//                                        std::cout << longName << " ready.\n";
+//                                        std::cout.flush();
                                     }
                                     for ( ; nImO::gKeepRunning && (0 == exitCode); )
                                     {

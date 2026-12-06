@@ -101,6 +101,35 @@ class DisplayApplication final : public juce::JUCEApplication
             (void)
             override;
 
+        /*! @brief Return the application context.
+         @return The application context. */
+        inline Ptr(nImO::SinkContext)
+        getContext
+            (void)
+        {
+            return _ourContext.get();
+        }
+
+        /*! @brief Return the name of the associated node.
+         @return The associated node name. */
+        inline std::string
+        getNodeName
+            (void)
+            const
+        {
+            return _nodeName;
+        }
+
+        /*! @brief Return the name of the embedded service.
+         @return The embedded service name. */
+        inline std::string
+        getServiceName
+            (void)
+            const
+        {
+            return _serviceName;
+        }
+
         /*! @brief Set up the internal state of this application.
          @param[in] commandLine The command line used to invoke this application. */
         void
@@ -130,6 +159,11 @@ class DisplayApplication final : public juce::JUCEApplication
     private :
         // Private methods.
 
+        /*! @brief Set up the active context and connect to the Registry. */
+        void
+        setUpContextAndRegistry
+            (void);
+
         /*! @brief Clean up any asynchronous activities that is still active. */
         void
         stopActivity
@@ -144,25 +178,18 @@ class DisplayApplication final : public juce::JUCEApplication
     private :
         // Private fields.
 
-#if 0
-    /*! @brief The receiver for log messages. */
-        std::shared_ptr<nImO::ReceiveFromMulticast> _logReceiver;
-#endif//0
-
         /*! @brief The main window of this application. */
         std::unique_ptr<DisplayMainWindow> _mainWindow;
 
-#if 0
-    /*! @brief The receiver for Registry search messages. */
-        std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
+        /*! @brief The name of this service node. */
+        std::string _nodeName;
 
-        /*! @brief THe context that manages asynchronous activities. */
-        std::shared_ptr<nImO::SinkContext>  _sinkContext;
+        /*! @brief The context that manages asynchronous activities. */
+        std::shared_ptr<nImO::SinkContext>  _ourContext;
 
-        /*! @brief The receiver for status messages. */
-        std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;
+        /*! @brief The name of the embedded service. */
+        std::string _serviceName{"Display"s};
 
-#endif//0
         /*! @brief The thread that handles received messages. */
         std::unique_ptr<DisplayThread>  _displayThread;
 

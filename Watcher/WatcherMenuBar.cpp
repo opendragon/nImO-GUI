@@ -124,7 +124,7 @@ WatcherMenuBar::getMenuForIndex
                          []
                          (void)
                             {
-                                reinterpret_cast<WatcherApplication *>(JUCEApplication::getInstance())->systemRequestedQuit();
+                                JUCEApplication::getInstance()->systemRequestedQuit();
                             });
             break;
 

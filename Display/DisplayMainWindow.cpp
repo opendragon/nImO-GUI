@@ -37,6 +37,7 @@
 //--------------------------------------------------------------------------------------------------
 
 #include <JuceHeader.h>
+#include <Contexts/nImOsearchContext.h>
 
 #include "DisplayMainWindow.h"
 #include "DisplayMainComponent.h"
@@ -80,9 +81,12 @@
 #endif // defined(__APPLE__)
 
 DisplayMainWindow::DisplayMainWindow
-    (CRef(juce::String) name) :
+    (CRef(juce::String)         name,
+     Ptr(DisplayApplication)    theApp,
+     CRef(nImO::SimpleLambda)   cleanUpFunctor,
+     CRef(nImO::BoolLambda)     launchFunctor) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
-        _theMainComponent{new DisplayMainComponent}
+        _theApp{theApp}, _theMainComponent{new DisplayMainComponent{_theApp, cleanUpFunctor, launchFunctor}}
 {
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
@@ -99,6 +103,7 @@ DisplayMainWindow::DisplayMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
+    _theMainComponent->checkForRegistry();
 } // DisplayMainWindow::DisplayMainWindow
 
 DisplayMainWindow::~DisplayMainWindow

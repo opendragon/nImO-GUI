@@ -38,7 +38,8 @@
 
 #include "DisplayMainComponent.h"
 
-//!!#include "DisplayFilterComponent.h"
+#include "CheckRegistryComponent.h"
+#include "DisplayApplication.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -79,8 +80,11 @@
 #endif // defined(__APPLE__)
 
 DisplayMainComponent::DisplayMainComponent
-    (void) :
-        inherited{}, _menuBar{std::make_unique<DisplayMenuBar>(this)}, _textArea{new juce::TextEditor}
+    (Ptr(DisplayApplication)    theApp,
+     CRef(nImO::SimpleLambda)   cleanUpFunctor,
+     CRef(nImO::BoolLambda)     launchFunctor) :
+        inherited{}, _menuBar{std::make_unique<DisplayMenuBar>(this)}, _textArea{new juce::TextEditor}, _theApp{theApp},
+        _theCleaner{cleanUpFunctor}, _theLauncher{launchFunctor}
 {
     _textArea->setMultiLine(true, false);
     _textArea->setJustification(juce::Justification::topLeft);
@@ -172,6 +176,69 @@ DisplayMainComponent::checkFilterValidity
     return result;
 } // DisplayMainComponent::checkFilterValidity
 #endif//0
+
+void
+DisplayMainComponent::checkForRegistry
+    (void)
+{
+    if (! _askedAboutRegistry)
+    {
+        _askedAboutRegistry = true;
+        // _theApp is available... can reference context, et cetera
+        // First, a quick check for the registry
+
+
+
+        // Check for the Registry - if not found, ask if it should be launched or if we should quit.
+        juce::DialogWindow::LaunchOptions   options;
+        auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
+
+        panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
+        options.dialogTitle = "Searching for Registry";
+        options.componentToCentreAround = this;
+        options.content.setOwned(panel.release());
+        options.useNativeTitleBar = false;
+        options.resizable = false;
+        options.launchAsync();
+
+#if 0
+        nImO::DisableWaitForRegistry(true);
+        std::string thisService{"Display"s};
+
+        auto        statusConnection{ourContext->getStatusInfo()};
+
+        ourContext->setTag(thisService + "-"s + ourContext->getRegistryName());
+        nImO::ServiceContext::addStandardHandlers(ourContext, false); // false means WAIT!
+        if (ourContext->findTheRegistry())
+        {
+            ourContext->report("Registry already running."s);
+            std::cerr << "Registry already running.\n";
+        }
+#endif//0
+        // If not found, display the form that asks whether to launch or quit [CheckRegistryComponent]
+        // If launch requested, do a findAndLaunchTheRegistry - if it fails, report it and quit
+#if 0
+        if (_autoLaunchRegistry)
+        {
+            if (! _theContext->findAndLaunchTheRegistry(nImO::kDoCerrStringCallback))
+            {
+                _messageBox = juce::AlertWindow::showScopedAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::WarningIcon).
+                                                                            withTitle("No Registry found").
+                                                                            withMessage("The Registry could not be located.\nThe application must exit.").
+                                                                            withButton("OK"),
+                                                                 []
+                                                                 (const int)
+                                                                 {
+                                                                    JUCEApplication::getInstance()->systemRequestedQuit();
+                                                                 });
+            }
+        }
+        else
+        {
+        }
+#endif//0
+    }
+} // DisplayMainComponent::checkForRegistry
 
 void
 DisplayMainComponent::clearTextArea
