@@ -111,71 +111,15 @@ void
 DisplayMainComponent::addLine
     (CPtr(char) aLine)
 {
-//!!    bool    okToAdd;
+    const juce::MessageManagerLock  mml{juce::Thread::getCurrentThread()};
 
-#if 0
-    if (_includeFilterActive)
+    if (mml.lockWasGained())
     {
-        okToAdd = std::regex_match(aLine, _includeFilter);
-    }
-    else
-    {
-        okToAdd = true;
-    }
-    if (okToAdd && _excludeFilterActive)
-    {
-        okToAdd = (! std::regex_match(aLine, _excludeFilter));
-    }
-#endif//0
-//!!    if (okToAdd)
-    {
-        // first check if aLine can be used.
-        const juce::MessageManagerLock  mml{juce::Thread::getCurrentThread()};
-
-        if (mml.lockWasGained())
-        {
-            _textArea->insertTextAtCaret(aLine);
-            _textArea->insertTextAtCaret("\n");
-            _textArea->moveCaretToEnd();
-        }
+        _textArea->insertTextAtCaret(aLine);
+        _textArea->insertTextAtCaret("\n");
+        _textArea->moveCaretToEnd();
     }
 } // DisplayMainComponent::addLine
-
-#if 0
-bool
-DisplayMainComponent::checkFilterValidity
-    (CRef(juce::String) toBeChecked,
-     const bool         caseInsensitive)
-{
-    auto    result{false};
-
-    if (toBeChecked.isEmpty())
-    {
-        result = true;
-    }
-    else
-    {
-        std::regex  testPattern;
-
-        try
-        {
-            auto    flags{std::regex_constants::ECMAScript};
-
-            if (caseInsensitive)
-            {
-                flags |= std::regex_constants::icase;
-            }
-            testPattern.assign(toBeChecked.toRawUTF8(), flags);
-            result = true;
-        }
-        catch (...)
-        {
-            result = false;
-        }
-    }
-    return result;
-} // DisplayMainComponent::checkFilterValidity
-#endif//0
 
 void
 DisplayMainComponent::checkForRegistry
@@ -247,25 +191,6 @@ DisplayMainComponent::clearTextArea
     _textArea->clear();
 } // DisplayMainComponent::clearTextArea
 
-#if 0
-void
-DisplayMainComponent::collectFilter
-    (const bool forInclude)
-{
-    _filterDialogIsOpen = true;
-    juce::DialogWindow::LaunchOptions   options;
-    auto                                panel{std::make_unique<DisplayFilterComponent>(this, forInclude)};
-
-    panel->setSize(500, 120);
-    options.dialogTitle = (forInclude ? "Text inclusion filter" : "Text exclusion filter");
-    options.componentToCentreAround = this;
-    options.content.setOwned(panel.release());
-    options.useNativeTitleBar = false;
-    options.resizable = false;
-    options.launchAsync();
-} // DisplayMainComponent::collectFilter
-#endif//0
-
 void
 DisplayMainComponent::doAbout
     (void)
@@ -283,72 +208,6 @@ DisplayMainComponent::resized
     _textArea->setSize(getWidth(), getHeight() - MENU_BAR_HEIGHT_);
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
 } // DisplayMainComponent::resized
-
-#if 0
-void
-DisplayMainComponent::setExcludeFilter
-    (CRef(juce::String) newFilter,
-     const bool         caseInsensitive)
-{
-    if (newFilter.isEmpty())
-    {
-        _rawExcludeFilter.clear();
-        _excludeFilterCaseInsensitive = caseInsensitive;
-        _excludeFilterActive = false;
-    }
-    else
-    {
-        auto    flags{std::regex_constants::ECMAScript};
-
-        if (caseInsensitive)
-        {
-            flags |= std::regex_constants::icase;
-        }
-        try
-        {
-            _excludeFilter.assign(newFilter.toRawUTF8(), flags);
-            _rawExcludeFilter = newFilter;
-            _excludeFilterCaseInsensitive = caseInsensitive;
-            _excludeFilterActive = true;
-        }
-        catch (...)
-        {
-        }
-    }
-} // DisplayMainComponent::setExcludeFilter
-
-void
-DisplayMainComponent::setIncludeFilter
-    (CRef(juce::String) newFilter,
-     const bool         caseInsensitive)
-{
-    if (newFilter.isEmpty())
-    {
-        _rawIncludeFilter.clear();
-        _includeFilterCaseInsensitive = caseInsensitive;
-        _includeFilterActive = false;
-    }
-    else
-    {
-        auto    flags{std::regex_constants::ECMAScript};
-
-        if (caseInsensitive)
-        {
-            flags |= std::regex_constants::icase;
-        }
-        try
-        {
-            _includeFilter.assign(newFilter.toRawUTF8(), flags);
-            _includeFilterActive = true;
-            _includeFilterCaseInsensitive = caseInsensitive;
-            _rawIncludeFilter = newFilter;
-        }
-        catch (...)
-        {
-        }
-    }
-} // DisplayMainComponent::setIncludeFilter
-#endif//0
 
 #if defined(__APPLE__)
 # pragma mark Global functions

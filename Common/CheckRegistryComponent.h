@@ -54,9 +54,6 @@
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
-// Forward declarations.
-//class WatcherMainComponent;
-
 /*! @brief A class to provide a GUI component to manage launching the Registry. */
 class CheckRegistryComponent final : public juce::Component,
                                     public juce::TextButton::Listener

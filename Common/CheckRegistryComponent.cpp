@@ -114,25 +114,22 @@ void
 CheckRegistryComponent::buttonClicked
     (Ptr(juce::Button)  button)
 {
-    auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
-
     if (&_launchButton == button)
     {
         _doLaunch = true;
-        if (nullptr != containingDialog)
-        {
-            containingDialog->exitModalState();
-        }
     }
     else
     {
         if (&_quitButton == button)
         {
-            if (nullptr != containingDialog)
-            {
-                containingDialog->exitModalState();
-            }
+            _doLaunch = false;
         }
+    }
+    auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
+
+    if (nullptr != containingDialog)
+    {
+        containingDialog->exitModalState();
     }
 } // CheckRegistryComponent::buttonClicked
 

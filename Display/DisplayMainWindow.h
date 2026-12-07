@@ -108,36 +108,6 @@ class DisplayMainWindow final : public juce::DocumentWindow
             (void)
             override;
 
-#if 0
-        /*! @brief Return whether tracking is enabled.
-         @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
-        bool
-        getEnableTracking
-            (void)
-            const;
-
-        /*! @brief Return @c true if log messages are being tracked.
-         @return @c true if log messages are being tracked. */
-        bool
-        getWatchForLogMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if Registry search messages are being tracked.
-         @return @c true if Registry search messages are being tracked. */
-        bool
-        getWatchForRegistrySearchMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if status messages are being tracked.
-         @return @c true if status messages are being tracked. */
-        bool
-        getWatchForStatusMessages
-            (void)
-            const;
-#endif//0
-    
     protected :
         // Protected methods.
 

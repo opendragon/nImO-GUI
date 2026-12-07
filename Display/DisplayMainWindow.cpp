@@ -129,40 +129,6 @@ DisplayMainWindow::closeButtonPressed
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
 } // DisplayMainWindow::closeButtonPressed
 
-#if 0
-bool
-DisplayMainWindow::getEnableTracking
-    (void)
-    const
-{
-    return _theMainComponent->getEnableTracking();
-} // DisplayMainWindow::getEnableTracking
-
-bool
-DisplayMainWindow::getWatchForLogMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForLogMessages();
-} // DisplayMainWindow::getWatchForLogMessages
-
-bool
-DisplayMainWindow::getWatchForRegistrySearchMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForRegistrySearchMessages();
-} // DisplayMainWindow::getWatchForRegistrySearchMessages
-
-bool
-DisplayMainWindow::getWatchForStatusMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForStatusMessages();
-} // DisplayMainWindow::getWatchForStatusMessages
-#endif//0
-
 #if defined(__APPLE__)
 # pragma mark Global functions
 #endif // defined(__APPLE__)

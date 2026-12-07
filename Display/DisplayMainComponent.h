@@ -95,7 +95,7 @@ class DisplayMainComponent final : public juce::Component
             (void)
             override;
 
-    /*! @brief Add a line of text to the text area.
+        /*! @brief Add a line of text to the text area.
          @param[in] aLine The text to add. */
         void
         addLine

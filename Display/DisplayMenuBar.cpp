@@ -129,46 +129,6 @@ DisplayMenuBar::getMenuForIndex
             break;
 
         case kTopLevelMenuItemOptions :
-#if 0
-            menu.addItem(_owner->getEnableTracking() ? "Disable tracking" : "Enable tracking", true, false,
-                         [this]
-                         (void)
-                            {
-                                _owner->setEnableTracking(! _owner->getEnableTracking());
-                            });
-            menu.addItem("Watch for log messages", true, _owner->getWatchForLogMessages(),
-                         [this]
-                         (void)
-                            {
-                                _owner->setWatchForLogMessages(! _owner->getWatchForLogMessages());
-                            });
-            menu.addItem("Watch for Registry search messages", true, _owner->getWatchForRegistrySearchMessages(),
-                         [this]
-                         (void)
-                            {
-                                _owner->setWatchForRegistrySearchMessages(! _owner->getWatchForRegistrySearchMessages());
-                            });
-            menu.addItem("Watch for status messages", true, _owner->getWatchForStatusMessages(),
-                         [this]
-                         (void)
-                            {
-                                _owner->setWatchForStatusMessages(! _owner->getWatchForStatusMessages());
-                            });
-            menu.addSeparator();
-            menu.addItem("Exclude filter ...", ! _owner->getFilterDialogIsOpen(), false,
-                         [this]
-                         (void)
-                            {
-                                _owner->collectFilter(false);
-                            });
-            menu.addItem("Include filter ...", ! _owner->getFilterDialogIsOpen(), false,
-                         [this]
-                         (void)
-                            {
-                                _owner->collectFilter(true);
-                            });
-            menu.addSeparator();
-#endif//0
             menu.addItem("Clear text area", true, false,
                          [this]
                          (void)
