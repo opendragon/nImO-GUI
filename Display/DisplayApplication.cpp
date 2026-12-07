@@ -90,6 +90,8 @@ DisplayApplication::DisplayApplication
     (void) :
         inherited{}
 {
+    ODL_ENTER(); //####
+    ODL_EXIT_P(this); //####
 } // DisplayApplication::DisplayApplication
 
 #if defined(__APPLE__)
@@ -100,13 +102,17 @@ void
 DisplayApplication::anotherInstanceStarted
     (CRef(juce::String) commandLine)
 {
+    ODL_OBJENTER(); //####
     NIMO_UNUSED_VAR_(commandLine);
+    ODL_OBJEXIT(); //####
 } // DisplayApplication::anotherInstanceStarted
 
 const juce::String
 DisplayApplication::getApplicationName
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_S(ProjectInfo::projectName); //####
     return ProjectInfo::projectName;
 } // DisplayApplication::getApplicationName
 
@@ -114,6 +120,8 @@ const juce::String
 DisplayApplication::getApplicationVersion
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_S(ProjectInfo::versionString); //####
     return ProjectInfo::versionString;
 } // DisplayApplication::getApplicationVersion
 
@@ -122,6 +130,7 @@ DisplayApplication::initialise
     (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
+    ODL_OBJENTER(); //####
     auto            appNameAsString{std::string{getApplicationName().toRawUTF8()}};
     auto            appNameLength{appNameAsString.size()};
     const auto      params{JUCEApplication::getCommandLineParameterArray()};
@@ -192,16 +201,7 @@ optionValues._logging = true;
 
             nImO::SetBreakHandler(cleanup);
             _ourContext->setChannelLimits(1, 0);
-
-#if 0
-            //nImO::Connection    registryConnection;
-            nImO::DisableWaitForRegistry(true); // true enables 'one-shot'
-
-            nImO::AddInputOutputHandlers(_ourContext, argumentList, true, _theCleaner); // true is dontWait
-            nImO::EnableWaitForRegistry();
-            // End of code to be moved; _ourContext should probably be part of DisplayMainComponent or DisplayThread, not DisplayMainWindow
-#endif//0
-            _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), this, cleanup,
+            _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), this, _ourContext, cleanup,
                                                     [this]
                                                     (const bool doLaunch)
                                                     {
@@ -439,12 +439,15 @@ optionValues._logging = true;
         }
         shutdown();
     }
+    ODL_OBJEXIT(); //####
 } // DisplayApplication::initialise
 
 bool
 DisplayApplication::moreThanOneInstanceAllowed
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(true); //####
     return true;
 } // DisplayApplication::moreThanOneInstanceAllowed
 
@@ -452,34 +455,42 @@ void
 DisplayApplication::setUpContextAndRegistry
     (void)
 {
+    ODL_OBJENTER(); //####
     _ourContext->report("setUpContextAndRegistry");
+    ODL_OBJEXIT(); //####
 }
 
 void
 DisplayApplication::shutdown
     (void)
 {
+    ODL_OBJENTER(); //####
     stopActivity();
     _mainWindow = nullptr;
+    ODL_OBJEXIT(); //####
 } // DisplayApplication::shutdown
 
 void
 DisplayApplication::stopActivity
     (void)
 {
+    ODL_OBJENTER(); //####
     nImO::gKeepRunning = false;
     gReceiveQueue.stop();
 //!!    _logReceiver->stop();
 //!!    _registrySearchReceiver->stop();
 //!!    _statusReceiver->stop();
+    ODL_OBJEXIT(); //####
 } // DisplayApplication::stopActivity
 
 void
 DisplayApplication::systemRequestedQuit
     (void)
 {
+    ODL_OBJENTER(); //####
     stopActivity();
     quit();
+    ODL_OBJEXIT(); //####
 } // DisplayApplication::systemRequestedQuit
 
 #if defined(__APPLE__)

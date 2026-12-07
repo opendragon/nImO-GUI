@@ -100,9 +100,9 @@ DisplayThread::DisplayThread
 DisplayThread::~DisplayThread
     (void)
 {
-    ODL_ENTER(); //####
+    ODL_OBJENTER(); //####
     stopThread(2000);
-    ODL_EXIT(); //####
+    ODL_OBJEXIT(); //####
 } // DisplayThread::~DisplayThread
 
 #if defined(__APPLE__)
@@ -113,7 +113,7 @@ void
 DisplayThread::run
     (void)
 {
-    ODL_ENTER(); //####
+    ODL_OBJENTER(); //####
 #if 0
     for ( ; nImO::gKeepRunning && (! gDisplayThreadStop) && (! threadShouldExit()); )
     {
@@ -324,7 +324,7 @@ DisplayThread::run
     }
 #endif//0
     sleep(100);
-    ODL_EXIT(); //####
+    ODL_OBJEXIT(); //####
 } // DisplayThread::run
 
 #if defined(__APPLE__)

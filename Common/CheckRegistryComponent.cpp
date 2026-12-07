@@ -39,7 +39,6 @@
 #include "CheckRegistryComponent.h"
 
 #include <Contexts/nImOsearchContext.h>
-//#include "WatcherMainComponent.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -87,6 +86,7 @@ CheckRegistryComponent::CheckRegistryComponent
         _launchButton{"Launch", "Launch the Registry"}, _launchFunction{launchFunction},
         _quitButton{"Quit", "Leave the application"}, _tipWindow{this}
 {
+    ODL_ENTER(); //####
     _launchButton.addListener(this);
     _launchButton.changeWidthToFitText(BUTTON_HEIGHT_);
     _launchButton.setTooltip("Launch the Registry and return");
@@ -98,12 +98,15 @@ CheckRegistryComponent::CheckRegistryComponent
     addAndMakeVisible(&_launchButton);
     addAndMakeVisible(&_quitButton);
     addAndMakeVisible(&_explainLabel);
+    ODL_EXIT_P(this); //####
 } // CheckRegistryComponent::CheckRegistryComponent
 
 CheckRegistryComponent::~CheckRegistryComponent
     (void)
 {
+    ODL_OBJENTER(); //####
     _launchFunction(_doLaunch);
+    ODL_OBJEXIT(); //####
 } // CheckRegistryComponent::~CheckRegistryComponent
 
 #if defined(__APPLE__)
@@ -114,6 +117,7 @@ void
 CheckRegistryComponent::buttonClicked
     (Ptr(juce::Button)  button)
 {
+    ODL_OBJENTER(); //####
     if (&_launchButton == button)
     {
         _doLaunch = true;
@@ -131,12 +135,14 @@ CheckRegistryComponent::buttonClicked
     {
         containingDialog->exitModalState();
     }
+    ODL_OBJEXIT(); //####
 } // CheckRegistryComponent::buttonClicked
 
 void
 CheckRegistryComponent::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     auto    launchWidth{_launchButton.getWidth()};
     auto    quitWidth{_quitButton.getWidth()};
     auto    remainingWidth{getWidth() - (launchWidth + quitWidth)};
@@ -149,6 +155,7 @@ CheckRegistryComponent::resized
     _explainLabel.setBounds(margin, topMargin, labelWidth, BUTTON_HEIGHT_);
     _launchButton.setTopLeftPosition(horizGap, _explainLabel.getBottom() + vertGap);
     _quitButton.setTopLeftPosition(_launchButton.getRight() + horizGap, _launchButton.getY());
+    ODL_OBJEXIT(); //####
 } // CheckRegistryComponent::resized
 
 #if defined(__APPLE__)

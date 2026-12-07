@@ -40,7 +40,7 @@
 # define DisplayMainWindow_H_   /* Header guard */
 
 # include <JuceHeader.h>
-# include <nImOcommon.h>
+# include <Contexts/nImOserviceContext.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -83,11 +83,13 @@ class DisplayMainWindow final : public juce::DocumentWindow
         /*! @brief The constructor.
          @param[in] name The name of the window.
          @param[in] theApp The owning application.
+         @param[in] theContext The active context.
          @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
          @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainWindow
             (CRef(juce::String)         name,
              Ptr(DisplayApplication)    theApp,
+             nImO::SpServiceContext     theContext,
              CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
              CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
 

@@ -37,7 +37,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include <JuceHeader.h>
-#include <Contexts/nImOsearchContext.h>
 
 #include "DisplayMainWindow.h"
 #include "DisplayMainComponent.h"
@@ -83,11 +82,13 @@
 DisplayMainWindow::DisplayMainWindow
     (CRef(juce::String)         name,
      Ptr(DisplayApplication)    theApp,
+     nImO::SpServiceContext     theContext,
      CRef(nImO::SimpleLambda)   cleanUpFunctor,
      CRef(nImO::BoolLambda)     launchFunctor) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
-        _theApp{theApp}, _theMainComponent{new DisplayMainComponent{_theApp, cleanUpFunctor, launchFunctor}}
+        _theApp{theApp}, _theMainComponent{new DisplayMainComponent{_theApp, theContext, cleanUpFunctor, launchFunctor}}
 {
+    ODL_ENTER(); //####
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
     auto    width{mainDisplay.getWidth()};
@@ -104,11 +105,14 @@ DisplayMainWindow::DisplayMainWindow
     setDropShadowEnabled(true);
     setVisible(true);
     _theMainComponent->checkForRegistry();
+    ODL_EXIT_P(this); //####
 } // DisplayMainWindow::DisplayMainWindow
 
 DisplayMainWindow::~DisplayMainWindow
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
 } // DisplayMainWindow::~DisplayMainWindow
 
 #if defined(__APPLE__)
@@ -119,14 +123,19 @@ void
 DisplayMainWindow::addLine
     (CPtr(char) aLine)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
     _theMainComponent->addLine(aLine);
+    ODL_OBJEXIT(); //####
 } // DisplayMainWindow::addLine
 
 void
 DisplayMainWindow::closeButtonPressed
     (void)
 {
+    ODL_OBJENTER(); //####
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
+    ODL_OBJEXIT(); //####
 } // DisplayMainWindow::closeButtonPressed
 
 #if defined(__APPLE__)

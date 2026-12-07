@@ -40,7 +40,7 @@
 # define DisplayMainComponent_H_   /* Header guard */
 
 # include <JuceHeader.h>
-# include <nImOcommon.h>
+# include <Contexts/nImOserviceContext.h>
 # include <regex>
 # include "DisplayMenuBar.h"
 
@@ -83,10 +83,12 @@ class DisplayMainComponent final : public juce::Component
 
         /*! @brief The constructor.
          @param[in] theApp The owning application.
+         @param[in] theContext The active context.
          @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
          @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainComponent
             (Ptr(DisplayApplication)    theApp,
+             nImO::SpServiceContext     theContext,
              CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
              CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
 
@@ -153,6 +155,9 @@ class DisplayMainComponent final : public juce::Component
 
         /*! @brief A lambda function to handle cleaup after an error. */
         nImO::SimpleLambda  _theCleaner;
+
+        /*! @brief The active context. */
+        nImO::SpServiceContext     _theContext;
 
         /*! @brief A lambda function to handle launching the Registry. */
         nImO::BoolLambda    _theLauncher;

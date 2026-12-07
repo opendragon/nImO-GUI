@@ -81,11 +81,13 @@
 
 DisplayMainComponent::DisplayMainComponent
     (Ptr(DisplayApplication)    theApp,
+     nImO::SpServiceContext     theContext,
      CRef(nImO::SimpleLambda)   cleanUpFunctor,
      CRef(nImO::BoolLambda)     launchFunctor) :
         inherited{}, _menuBar{std::make_unique<DisplayMenuBar>(this)}, _textArea{new juce::TextEditor}, _theApp{theApp},
-        _theCleaner{cleanUpFunctor}, _theLauncher{launchFunctor}
+        _theCleaner{cleanUpFunctor}, _theContext{theContext}, _theLauncher{launchFunctor}
 {
+    ODL_ENTER(); //####
     _textArea->setMultiLine(true, false);
     _textArea->setJustification(juce::Justification::topLeft);
     _textArea->setScrollbarsShown(true);
@@ -96,11 +98,14 @@ DisplayMainComponent::DisplayMainComponent
     _textArea->setReadOnly(true);
     addAndMakeVisible(_menuBar.get());
     addAndMakeVisible(_textArea);
+    ODL_EXIT_P(this); //####
 } // DisplayMainComponent::DisplayMainComponent
 
 DisplayMainComponent::~DisplayMainComponent
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::~DisplayMainComponent
 
 #if defined(__APPLE__)
@@ -111,6 +116,8 @@ void
 DisplayMainComponent::addLine
     (CPtr(char) aLine)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
     const juce::MessageManagerLock  mml{juce::Thread::getCurrentThread()};
 
     if (mml.lockWasGained())
@@ -119,31 +126,42 @@ DisplayMainComponent::addLine
         _textArea->insertTextAtCaret("\n");
         _textArea->moveCaretToEnd();
     }
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::addLine
 
 void
 DisplayMainComponent::checkForRegistry
     (void)
 {
+    ODL_OBJENTER(); //####
     if (! _askedAboutRegistry)
     {
         _askedAboutRegistry = true;
         // _theApp is available... can reference context, et cetera
         // First, a quick check for the registry
+        nImO::DisableWaitForRegistry(true); // true enables 'one-shot'
+        nImO::Connection    registryConnection;
 
+        nImO::ServiceContext::addStandardHandlers(_theContext, false);
+        if (_theContext->findTheRegistry(registryConnection))
+        {
+            // We found it, quickly, so do normal 'stuff'.
+_theContext->report("found it");
+            nImO::EnableWaitForRegistry();
+        }
+        else
+        {
+            juce::DialogWindow::LaunchOptions   options;
+            auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
 
-
-        // Check for the Registry - if not found, ask if it should be launched or if we should quit.
-        juce::DialogWindow::LaunchOptions   options;
-        auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
-
-        panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
-        options.dialogTitle = "Searching for Registry";
-        options.componentToCentreAround = this;
-        options.content.setOwned(panel.release());
-        options.useNativeTitleBar = false;
-        options.resizable = false;
-        options.launchAsync();
+            panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
+            options.dialogTitle = "Searching for Registry";
+            options.componentToCentreAround = this;
+            options.content.setOwned(panel.release());
+            options.useNativeTitleBar = false;
+            options.resizable = false;
+            options.launchAsync();
+        }
 
 #if 0
         nImO::DisableWaitForRegistry(true);
@@ -182,31 +200,38 @@ DisplayMainComponent::checkForRegistry
         }
 #endif//0
     }
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::checkForRegistry
 
 void
 DisplayMainComponent::clearTextArea
     (void)
 {
+    ODL_OBJENTER(); //####
     _textArea->clear();
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::clearTextArea
 
 void
 DisplayMainComponent::doAbout
     (void)
 {
+    ODL_OBJENTER(); //####
     juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
                                  withTitle("Display").withMessage("This application displays received messages.").
                                  withButton("OK"), nullptr);
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::doAbout
 
 void
 DisplayMainComponent::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     _menuBar->setSize(getWidth(), MENU_BAR_HEIGHT_);
     _textArea->setSize(getWidth(), getHeight() - MENU_BAR_HEIGHT_);
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
+    ODL_OBJEXIT(); //####
 } // DisplayMainComponent::resized
 
 #if defined(__APPLE__)

@@ -88,7 +88,9 @@ DisplayMenuBar::DisplayMenuBar
     (Ptr(DisplayMainComponent)  owner) :
         inherited1{"DisplayMenuBar"}, inherited2{}, _menuBar{new MenuBarComponent{this}}, _owner{owner}
 {
+    ODL_ENTER(); //####
     addAndMakeVisible(_menuBar.get());
+    ODL_EXIT_P(this); //####
 } // DisplayMenuBar::DisplayMenuBar
 
 #if defined(__APPLE__)
@@ -99,6 +101,8 @@ juce::StringArray
 DisplayMenuBar::getMenuBarNames
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
     return { "File", "Options" };
 } // DisplayMenuBar::getMenuBarNames
 
@@ -108,6 +112,7 @@ DisplayMenuBar::getMenuForIndex
      CRef(juce::String) menuName)
 {
     NIMO_UNUSED_VAR_(menuName);
+    ODL_OBJENTER(); //####
     auto                    menu{juce::PopupMenu()};
     juce::PopupMenu::Item   anItem;
 
@@ -141,6 +146,7 @@ DisplayMenuBar::getMenuForIndex
             break;
 
     }
+    ODL_OBJEXIT(); //####
     return menu;
 } // DisplayMenuBar::getMenuForIndex
 
@@ -151,21 +157,27 @@ DisplayMenuBar::menuItemSelected
 {
     NIMO_UNUSED_VAR_(menuItemID);
     NIMO_UNUSED_VAR_(topLevelMenuIndex);
+    ODL_OBJENTER(); //####
     // Do nothing - the associated actions will do the work.
+    ODL_OBJEXIT(); //####
 } // DisplayMenuBar::menuItemSelected
 
 void
 DisplayMenuBar::paint
     (Ref(juce::Graphics)    graphics)
 {
+    ODL_OBJENTER(); //####
     graphics.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+    ODL_OBJEXIT(); //####
 } // DisplayMenuBar::paint
 
 void
 DisplayMenuBar::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     _menuBar->setBounds(0, 0, getWidth(), MENU_BAR_HEIGHT_);
+    ODL_OBJEXIT(); //####
 } // DisplayMenuBar::resized
 
 #if defined(__APPLE__)
