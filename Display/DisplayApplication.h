@@ -41,7 +41,7 @@
 
 # include <JuceHeader.h>
 # include <Contexts/nImOsinkContext.h>
-# include <nImOreceiveFromMulticast.h>
+# include <nImOserviceOptions.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -72,6 +72,8 @@ class DisplayApplication final : public juce::JUCEApplication
 
         /*! @brief The class that this class is derived from. */
         using inherited = juce::JUCEApplication;
+
+        friend class DisplaySetUpCallback;
 
     public:
         // Public methods.
@@ -159,10 +161,20 @@ class DisplayApplication final : public juce::JUCEApplication
     private :
         // Private methods.
 
-        /*! @brief Set up the active context and connect to the Registry. */
+        /*! @brief Complete the set up of the operating conditions.
+         @param[in] theBase The base name for the input channel.
+         @param[in] theInType The type of values for the input channel.
+         @return @c true if everything was set up. */
+        bool
+        finishSetUp
+            (CRef(std::string)  theBase,
+             CRef(std::string)  theInType);
+
+        /*! @brief Set up the active context and connect to the Registry.
+         @param[in] theOptions The options specified when launched.   */
         void
         setUpContextAndRegistry
-            (void);
+            (/*!!const nImO::ServiceOptions theOptions*/);
 
         /*! @brief Clean up any asynchronous activities that is still active. */
         void
@@ -178,6 +190,21 @@ class DisplayApplication final : public juce::JUCEApplication
     private :
         // Private fields.
 
+        /*! @brief The number of command-line arguments. */
+        int _argc{0};
+
+        /*! @brief An array of command-line arguments. */
+        Handle(char)    _argv{nullptr};
+
+        /*! @brief The thread that handles received messages. */
+        std::unique_ptr<DisplayThread>  _displayThread;
+
+        /*! @brief The name of the input channel. */
+        std::string _inChannelPath;
+
+        /*! @brief @c true if the input channel is valid. */
+        bool    _inValid{false};
+
         /*! @brief The main window of this application. */
         std::unique_ptr<DisplayMainWindow> _mainWindow;
 
@@ -190,12 +217,9 @@ class DisplayApplication final : public juce::JUCEApplication
         /*! @brief The name of the embedded service. */
         std::string _serviceName{"Display"s};
 
-        /*! @brief The thread that handles received messages. */
-        std::unique_ptr<DisplayThread>  _displayThread;
+        /*! @brief The connection to the Registry. */
+        nImO::SpRegistryProxy   _theProxy;
 
 }; // DisplayApplication
-
-/*! @brief The shared queue for incoming messages. */
-extern nImO::ReceiveQueue   gReceiveQueue;
 
 #endif // not defined(DisplayApplication_H_)

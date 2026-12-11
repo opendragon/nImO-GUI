@@ -93,6 +93,7 @@ WatcherThread::WatcherThread
         inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
 {
     ODL_ENTER(); //####
+    ODL_S1s(name.toStdString()); //####
     ODL_P2(&theQueue, theWindow); //####
     ODL_EXIT_P(this); //####
 } // WatcherThread::WatcherThread

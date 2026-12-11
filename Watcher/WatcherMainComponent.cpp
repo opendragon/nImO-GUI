@@ -82,6 +82,7 @@ WatcherMainComponent::WatcherMainComponent
     (void) :
         inherited{}, _menuBar{std::make_unique<WatcherMenuBar>(this)}, _textArea{new juce::TextEditor}
 {
+    ODL_ENTER(); //####
     _textArea->setMultiLine(true, false);
     _textArea->setJustification(juce::Justification::topLeft);
     _textArea->setScrollbarsShown(true);
@@ -92,11 +93,14 @@ WatcherMainComponent::WatcherMainComponent
     _textArea->setReadOnly(true);
     addAndMakeVisible(_menuBar.get());
     addAndMakeVisible(_textArea);
+    ODL_EXIT_P(this); //####
 } // WatcherMainComponent::WatcherMainComponent
 
 WatcherMainComponent::~WatcherMainComponent
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::~WatcherMainComponent
 
 #if defined(__APPLE__)
@@ -107,6 +111,8 @@ void
 WatcherMainComponent::addLine
     (CPtr(char) aLine)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
     bool    okToAdd;
 
     if (_includeFilterActive)
@@ -133,6 +139,7 @@ WatcherMainComponent::addLine
             _textArea->moveCaretToEnd();
         }
     }
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::addLine
 
 bool
@@ -140,6 +147,9 @@ WatcherMainComponent::checkFilterValidity
     (CRef(juce::String) toBeChecked,
      const bool         caseInsensitive)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1s(toBeChecked.toStdString()); //####
+    ODL_B1(caseInsensitive); //####
     auto    result{false};
 
     if (toBeChecked.isEmpty())
@@ -166,6 +176,7 @@ WatcherMainComponent::checkFilterValidity
             result = false;
         }
     }
+    ODL_OBJEXIT_B(result); //####
     return result;
 } // WatcherMainComponent::checkFilterValidity
 
@@ -173,13 +184,17 @@ void
 WatcherMainComponent::clearTextArea
     (void)
 {
+    ODL_OBJENTER(); //####
     _textArea->clear();
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::clearTextArea
 
 void
 WatcherMainComponent::collectFilter
     (const bool forInclude)
 {
+    ODL_OBJENTER(); //####
+    ODL_B1(forInclude); //####
     _filterDialogIsOpen = true;
     juce::DialogWindow::LaunchOptions   options;
     auto                                panel{std::make_unique<WatcherFilterComponent>(this, forInclude)};
@@ -191,24 +206,29 @@ WatcherMainComponent::collectFilter
     options.useNativeTitleBar = false;
     options.resizable = false;
     options.launchAsync();
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::collectFilter
 
 void
 WatcherMainComponent::doAbout
     (void)
 {
-    juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
+    ODL_OBJENTER(); //####
+   juce::AlertWindow::showAsync(juce::MessageBoxOptions().withIconType(juce::MessageBoxIconType::InfoIcon).
                                  withTitle("Watcher").withMessage("This application displays various nImO messages.").
                                  withButton("OK"), nullptr);
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::doAbout
 
 void
 WatcherMainComponent::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     _menuBar->setSize(getWidth(), MENU_BAR_HEIGHT_);
     _textArea->setSize(getWidth(), getHeight() - MENU_BAR_HEIGHT_);
     _textArea->setTopLeftPosition(0, MENU_BAR_HEIGHT_);
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::resized
 
 void
@@ -216,6 +236,9 @@ WatcherMainComponent::setExcludeFilter
     (CRef(juce::String) newFilter,
      const bool         caseInsensitive)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1s(newFilter.toStdString()); //####
+    ODL_B1(caseInsensitive); //####
     if (newFilter.isEmpty())
     {
         _rawExcludeFilter.clear();
@@ -241,6 +264,7 @@ WatcherMainComponent::setExcludeFilter
         {
         }
     }
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::setExcludeFilter
 
 void
@@ -248,6 +272,9 @@ WatcherMainComponent::setIncludeFilter
     (CRef(juce::String) newFilter,
      const bool         caseInsensitive)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1s(newFilter.toStdString()); //####
+    ODL_B1(caseInsensitive); //####
     if (newFilter.isEmpty())
     {
         _rawIncludeFilter.clear();
@@ -273,6 +300,7 @@ WatcherMainComponent::setIncludeFilter
         {
         }
     }
+    ODL_OBJEXIT(); //####
 } // WatcherMainComponent::setIncludeFilter
 
 #if defined(__APPLE__)

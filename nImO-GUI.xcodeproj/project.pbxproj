@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
+		F612A35430C8088400479849 /* MeasurableLabel.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = MeasurableLabel.cpp; sourceTree = "<group>"; };
 		F6619A7D30C485B5002C2D45 /* MeasurableLabel.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MeasurableLabel.h; sourceTree = "<group>"; };
 		F6619A7E30C48A58002C2D45 /* CheckRegistryComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = CheckRegistryComponent.h; sourceTree = "<group>"; };
 		F6619A7F30C48AA0002C2D45 /* CheckRegistryComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = CheckRegistryComponent.cpp; sourceTree = "<group>"; };
@@ -96,6 +97,7 @@
 			children = (
 				F6619A7F30C48AA0002C2D45 /* CheckRegistryComponent.cpp */,
 				F6619A7E30C48A58002C2D45 /* CheckRegistryComponent.h */,
+				F612A35430C8088400479849 /* MeasurableLabel.cpp */,
 				F6619A7D30C485B5002C2D45 /* MeasurableLabel.h */,
 			);
 			path = Common;

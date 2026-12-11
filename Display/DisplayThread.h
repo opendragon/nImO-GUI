@@ -40,7 +40,7 @@
 # define DisplayThread_H_ /* Header guard */
 
 # include <JuceHeader.h>
-# include <nImOreceiveQueue.h>
+# include <nImOcallbackWithVoid.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -76,12 +76,10 @@ class DisplayThread final : public juce::Thread
 
         /*! @brief The constructor.
          @param[in] name The name of the thread.
-         @param[in] theQueue The queue to hold messages received by this thread.
-         @param[in] theWindow The window where the messages are to be displayed. */
+         @param[in] doIt The core of the run function. */
         DisplayThread
-            (CRef(juce::String)         name,
-             Ref(nImO::ReceiveQueue)    theQueue,
-             Ptr(DisplayMainWindow)     theWindow);
+            (CRef(juce::String)             name,
+             Ptr(nImO::CallbackWithVoid)    doIt = nullptr);
 
         /*! @brief The destructor. */
         ~DisplayThread
@@ -109,11 +107,8 @@ class DisplayThread final : public juce::Thread
     private :
         // Private fields.
 
-        /*! @brief The sequence of received messages. */
-        Ref(nImO::ReceiveQueue) _receiveQueue;
-
-        /*! @brief The window where the messages will be displayed. */
-        Ptr(DisplayMainWindow)  _theWindow;
+        /*! @brief The core of the run loop function. */
+        Ptr(nImO::CallbackWithVoid) _doIt;
 
 };
 

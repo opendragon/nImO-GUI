@@ -140,9 +140,9 @@ ChartApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto        workingLength{aParamAsString.size()};
-            Ptr(char)  newArg{new char[workingLength + 1]};
+            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto    workingLength{aParamAsString.size()};
+            auto    newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;

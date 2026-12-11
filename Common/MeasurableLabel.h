@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a GUI window to continuously display information from nImO.
+//  Contains:   The class declaration for a JUCE label that returns its preferred width.
 //
 //  Written by: Norman Jaffe
 //
@@ -48,7 +48,7 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a label that can return it's preferred width. */
+ @brief The class declaration for a JUCE label that returns it's preferred width. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
@@ -73,19 +73,13 @@ class MeasurableLabel final : public juce::Label
          @param[in] labelText The text contents of the label. */
         MeasurableLabel
             (CRef(juce::String) componentName,
-             CRef(juce::String) labelText) :
-                juce::Label{componentName, labelText}
-        {
-        }
+             CRef(juce::String) labelText);
 
         /*! Returns the preferred width of a string of text for a label.
          @return The preferred width of a string. */
         float
         getTextWidth
-            (void)
-        {
-            return juce::TextLayout::getStringWidth(getFont(), getText());
-        }
+            (void);
 
     protected :
         // Protected methods.

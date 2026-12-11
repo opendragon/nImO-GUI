@@ -42,6 +42,7 @@
 #include "WatcherThread.h"
 #include "WatcherMainWindow.h"
 
+#include <nImOcallbackWithVoid.h>
 #include <nImOmainSupport.h>
 #include <nImOstandardOptions.h>
 
@@ -67,6 +68,70 @@
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
 
+/*! @brief A class to provide values that are used to handling callbacks that stop the input queue. */
+class WatcherStopInputCallback final : public nImO::CallbackWithVoid
+{
+
+    public :
+        // Public type definitions.
+
+    protected :
+        // Protected type definitions.
+
+    private :
+        // Private type definitions.
+
+        /*! @brief The class that this class is derived from. */
+        using inherited = CallbackWithVoid;
+
+    public :
+        // Public methods.
+
+        /*! @brief The constructor. */
+        inline WatcherStopInputCallback
+            (void) :
+                inherited{}
+        {
+        }
+
+    protected :
+        // Protected methods.
+
+    private :
+        // Private methods.
+
+        /*! @brief Process the callback.
+         @return @c true on success. */
+        bool
+        operator()
+            (void)
+            override;
+
+    public :
+        // Public fields.
+
+    protected :
+        // Protected fields.
+
+    private :
+        // Private fields.
+
+}; // WatcherStopInputCallback
+
+bool
+WatcherStopInputCallback::operator()
+    (void)
+{
+    ODL_OBJENTER(); //####
+    bool    result{true};
+
+    gReceiveQueue.stop();
+    gWatcherThreadStop = true;
+    ODL_B1(gWatcherThreadStop); //####
+    ODL_OBJEXIT_B(result); //####
+    return result;
+} // WatcherStopInputCallback::operator()
+
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
@@ -89,6 +154,8 @@ WatcherApplication::WatcherApplication
     (void) :
         inherited{}
 {
+    ODL_ENTER(); //####
+    ODL_EXIT_P(this); //####
 } // WatcherApplication::WatcherApplication
 
 #if defined(__APPLE__)
@@ -100,12 +167,17 @@ WatcherApplication::anotherInstanceStarted
     (CRef(juce::String) commandLine)
 {
     NIMO_UNUSED_VAR_(commandLine);
+    ODL_OBJENTER(); //####
+    ODL_S1s(commandLine.toStdString()); //####
+    ODL_OBJEXIT(); //####
 } // WatcherApplication::anotherInstanceStarted
 
 const juce::String
 WatcherApplication::getApplicationName
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_S(ProjectInfo::projectName); //####
     return ProjectInfo::projectName;
 } // WatcherApplication::getApplicationName
 
@@ -113,6 +185,8 @@ const juce::String
 WatcherApplication::getApplicationVersion
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_S(ProjectInfo::versionString); //####
     return ProjectInfo::versionString;
 } // WatcherApplication::getApplicationVersion
 
@@ -139,9 +213,9 @@ WatcherApplication::initialise
 
         if (0 < aParamLength)
         {
-            auto        aParamAsString{std::string{aParam.toRawUTF8()}};
-            auto        workingLength{aParamAsString.size()};
-            Ptr(char)   newArg{new char[workingLength + 1]};
+            auto    aParamAsString{std::string{aParam.toRawUTF8()}};
+            auto    workingLength{aParamAsString.size()};
+            auto    newArg{new char[workingLength + 1]};
 
             strcpy(newArg, aParamAsString.c_str());
             argv[ii + 1] = newArg;
@@ -159,7 +233,8 @@ WatcherApplication::initialise
     ODL_INIT(progName.c_str(), kODLoggingOptionIncludeProcessID | //####
              kODLoggingOptionIncludeThreadID | kODLoggingOptionEnableThreadSupport | //####
              kODLoggingOptionWriteToStderr); //####
-    ODL_ENTER(); //####
+    ODL_OBJENTER(); //####
+    ODL_S1s(commandLine.toStdString()); //####
     nImO::Initialize();
     nImO::ReportVersions();
     if (nImO::ProcessStandardOptions(argc, argv, argumentList, "Watch nImO"s, "Watcher"s, 2026, nImO::kCopyrightName, optionValues, nullptr,
@@ -168,14 +243,10 @@ WatcherApplication::initialise
         nImO::LoadConfiguration(optionValues._configFilePath);
         try
         {
+            auto    cleanUp{new WatcherStopInputCallback};
+
             nImO::SetSignalHandlers(nImO::CatchSignal);
-            nImO::SetBreakHandler([]
-                                  (void)
-                                    {
-                                        gReceiveQueue.stop();
-                                        gWatcherThreadStop = true;
-                                        ODL_B1(gWatcherThreadStop); //####
-                                    });
+            nImO::SetBreakHandler(cleanUp);
             _searchContext.reset(new nImO::SearchContext{"watcher"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_searchContext->getLoggingInfo()};
@@ -208,12 +279,15 @@ WatcherApplication::initialise
     {
         shutdown();
     }
+    ODL_OBJEXIT(); //####
 } // WatcherApplication::initialise
 
 bool
 WatcherApplication::moreThanOneInstanceAllowed
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(true); //####
     return true;
 } // WatcherApplication::moreThanOneInstanceAllowed
 
@@ -221,27 +295,33 @@ void
 WatcherApplication::shutdown
     (void)
 {
+    ODL_OBJENTER(); //####
     stopActivity();
     _mainWindow = nullptr;
+    ODL_OBJEXIT(); //####
 } // WatcherApplication::shutdown
 
 void
 WatcherApplication::stopActivity
     (void)
 {
+    ODL_OBJENTER(); //####
     nImO::gKeepRunning = false;
     gReceiveQueue.stop();
     _logReceiver->stop();
     _registrySearchReceiver->stop();
     _statusReceiver->stop();
+    ODL_OBJEXIT(); //####
 } // WatcherApplication::stopActivity
 
 void
 WatcherApplication::systemRequestedQuit
     (void)
 {
+    ODL_OBJENTER(); //####
     stopActivity();
     quit();
+    ODL_OBJEXIT(); //####
 } // WatcherApplication::systemRequestedQuit
 
 #if defined(__APPLE__)

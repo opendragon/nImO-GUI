@@ -88,7 +88,10 @@ WatcherMenuBar::WatcherMenuBar
     (Ptr(WatcherMainComponent)  owner) :
         inherited1{"WatcherMenuBar"}, inherited2{}, _menuBar{new MenuBarComponent{this}}, _owner{owner}
 {
+    ODL_ENTER(); //####
+    ODL_P1(owner); //####
     addAndMakeVisible(_menuBar.get());
+    ODL_EXIT_P(this); //####
 } // WatcherMenuBar::WatcherMenuBar
 
 #if defined(__APPLE__)
@@ -99,6 +102,8 @@ juce::StringArray
 WatcherMenuBar::getMenuBarNames
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
     return { "File", "Options" };
 } // WatcherMenuBar::getMenuBarNames
 
@@ -108,6 +113,9 @@ WatcherMenuBar::getMenuForIndex
      CRef(juce::String) menuName)
 {
     NIMO_UNUSED_VAR_(menuName);
+    ODL_OBJENTER(); //####
+    ODL_I1(topLevelMenuIndex); //####
+    ODL_S1s(menuName.toStdString()); //####
     auto                    menu{juce::PopupMenu()};
     juce::PopupMenu::Item   anItem;
 
@@ -179,6 +187,7 @@ WatcherMenuBar::getMenuForIndex
             break;
 
     }
+    ODL_OBJEXIT(); //####
     return menu;
 } // WatcherMenuBar::getMenuForIndex
 
@@ -189,6 +198,9 @@ WatcherMenuBar::menuItemSelected
 {
     NIMO_UNUSED_VAR_(menuItemID);
     NIMO_UNUSED_VAR_(topLevelMenuIndex);
+    ODL_OBJENTER(); //####
+    ODL_I2(menuItemID, topLevelMenuIndex); //####
+    ODL_OBJEXIT(); //####
     // Do nothing - the associated actions will do the work.
 } // WatcherMenuBar::menuItemSelected
 
@@ -196,14 +208,19 @@ void
 WatcherMenuBar::paint
     (Ref(juce::Graphics)    graphics)
 {
+    ODL_OBJENTER(); //####
+    ODL_P1(&graphics); //####
     graphics.fillAll(getLookAndFeel().findColour(juce::ResizableWindow::backgroundColourId));
+    ODL_OBJEXIT(); //####
 } // WatcherMenuBar::paint
 
 void
 WatcherMenuBar::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     _menuBar->setBounds(0, 0, getWidth(), MENU_BAR_HEIGHT_);
+    ODL_OBJEXIT(); //####
 } // WatcherMenuBar::resized
 
 #if defined(__APPLE__)

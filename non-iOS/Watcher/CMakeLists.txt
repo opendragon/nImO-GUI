@@ -63,6 +63,7 @@ juce_add_gui_app(${THIS_TARGET}
 juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
+                ${THIS_SHARED_DIR}/MeasurableLabel.cpp
                 ${THIS_SOURCE_DIR}/WatcherApplication.cpp
                 ${THIS_SOURCE_DIR}/WatcherFilterComponent.cpp
                 ${THIS_SOURCE_DIR}/WatcherMain.cpp

@@ -40,7 +40,7 @@
 
 #include <Contexts/nImOsearchContext.h>
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #define BUTTON_HEIGHT_  25
@@ -81,12 +81,13 @@
 #endif // defined(__APPLE__)
 
 CheckRegistryComponent::CheckRegistryComponent
-    (nImO::BoolLambda   launchFunction) :
+    (/*!!const nImO::BoolLambda launchFunction*/) :
         inherited{}, _explainLabel{"ExplainLabel", "The Registry was not found. Launch it?"},
-        _launchButton{"Launch", "Launch the Registry"}, _launchFunction{launchFunction},
+        _launchButton{"Launch", "Launch the Registry"}, //!!_launchFunction{launchFunction},
         _quitButton{"Quit", "Leave the application"}, _tipWindow{this}
 {
     ODL_ENTER(); //####
+//!!    ODL_P1(launchFunction); //####
     _launchButton.addListener(this);
     _launchButton.changeWidthToFitText(BUTTON_HEIGHT_);
     _launchButton.setTooltip("Launch the Registry and return");
@@ -105,7 +106,14 @@ CheckRegistryComponent::~CheckRegistryComponent
     (void)
 {
     ODL_OBJENTER(); //####
-    _launchFunction(_doLaunch);
+    if (_doLaunch)
+    {
+        //!!    _launchFunction();
+    }
+    else
+    {
+        juce::JUCEApplication::getInstance()->systemRequestedQuit();
+    }
     ODL_OBJEXIT(); //####
 } // CheckRegistryComponent::~CheckRegistryComponent
 

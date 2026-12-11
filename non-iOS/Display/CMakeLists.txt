@@ -70,6 +70,7 @@ target_sources(${THIS_TARGET} PRIVATE
                 ${THIS_SOURCE_DIR}/DisplayMainWindow.cpp
                 ${THIS_SOURCE_DIR}/DisplayMenuBar.cpp
                 ${THIS_SOURCE_DIR}/DisplayThread.cpp
+                ${THIS_SHARED_DIR}/MeasurableLabel.cpp
                 ${VERS_RESOURCE})
 
 target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR} ${THIS_SHARED_DIR})

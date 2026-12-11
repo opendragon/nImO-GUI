@@ -41,7 +41,7 @@
 #include "DisplayMainWindow.h"
 #include "DisplayMainComponent.h"
 
-//#include <odlEnable.h>
+#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -80,15 +80,17 @@
 #endif // defined(__APPLE__)
 
 DisplayMainWindow::DisplayMainWindow
-    (CRef(juce::String)         name,
-     Ptr(DisplayApplication)    theApp,
-     nImO::SpServiceContext     theContext,
-     CRef(nImO::SimpleLambda)   cleanUpFunctor,
-     CRef(nImO::BoolLambda)     launchFunctor) :
+    (CRef(juce::String)             name,
+     nImO::SpServiceContext         theContext,
+     Ptr(nImO::CallbackWithVoid)    setUpFunctor/*!!,
+     const nImO::BoolLambda launchFunctor*/) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
-        _theApp{theApp}, _theMainComponent{new DisplayMainComponent{_theApp, theContext, cleanUpFunctor, launchFunctor}}
+        _theMainComponent{new DisplayMainComponent{theContext, setUpFunctor/*!!, launchFunctor*/}}
 {
     ODL_ENTER(); //####
+    ODL_S1s(name.toStdString()); //####
+    ODL_P2(theContext.get(), setUpFunctor); //####
+//!!    ODL_P3(theContext.get(), &launchFunctor, &setUpFunctor); //####
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
     auto    width{mainDisplay.getWidth()};
@@ -104,7 +106,6 @@ DisplayMainWindow::DisplayMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
-    _theMainComponent->checkForRegistry();
     ODL_EXIT_P(this); //####
 } // DisplayMainWindow::DisplayMainWindow
 

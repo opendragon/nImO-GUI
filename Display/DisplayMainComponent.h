@@ -82,15 +82,13 @@ class DisplayMainComponent final : public juce::Component
         // Public methods.
 
         /*! @brief The constructor.
-         @param[in] theApp The owning application.
          @param[in] theContext The active context.
-         @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
+         @param[in] setUpFunctor A lambda function to handle normal setup.
          @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainComponent
-            (Ptr(DisplayApplication)    theApp,
-             nImO::SpServiceContext     theContext,
-             CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
-             CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
+            (nImO::SpServiceContext         theContext,
+             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr/*!!,
+             const nImO::BoolLambda launchFunctor = nImO::kDoNothingBoolCallback,*/);
 
         /*! @brief The destructor. */
         ~DisplayMainComponent
@@ -150,17 +148,14 @@ class DisplayMainComponent final : public juce::Component
         /*! @brief The collected messages. */
         Ptr(juce::TextEditor)   _textArea;
 
-        /*! @brief The owning application. */
-        Ptr(DisplayApplication) _theApp;
-
-        /*! @brief A lambda function to handle cleaup after an error. */
-        nImO::SimpleLambda  _theCleaner;
-
         /*! @brief The active context. */
         nImO::SpServiceContext     _theContext;
 
         /*! @brief A lambda function to handle launching the Registry. */
-        nImO::BoolLambda    _theLauncher;
+//!!        nImO::BoolLambda    _theLauncher;
+
+        /*! @brief A lambda function to handle normal setup. */
+        Ptr(nImO::CallbackWithVoid) _theSetter;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DisplayMainComponent)
 

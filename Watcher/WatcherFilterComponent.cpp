@@ -89,6 +89,9 @@ WatcherFilterComponent::WatcherFilterComponent
         _owner{owner}, _regExpLabel{"RegLabel", "Regular Expression:"}, _regExpValue{"RegValue"},
         _resetButton{"Reset", "Undo the changes"}, _tipWindow{this}
 {
+    ODL_ENTER(); //####
+    ODL_P1(owner); //####
+    ODL_B1(forInclude); //####
     _cancelButton.addListener(this);
     _cancelButton.changeWidthToFitText(BUTTON_HEIGHT_);
     _cancelButton.setTooltip("Stop editing the regular expression and return");
@@ -130,18 +133,21 @@ WatcherFilterComponent::WatcherFilterComponent
         _ignoreCaseButton.setToggleState(_initialIgnoreCase, juce::NotificationType::dontSendNotification);
     }
     _regExpValue.setText(_initialFilterValue, false);
-    juce::Timer::callAfterDelay(300,
+    juce::Timer::callAfterDelay(100,
                                 [this]
                                 {
                                     _regExpValue.grabKeyboardFocus();
                                 });
     updateButtons();
+    ODL_EXIT_P(this); //####
 } // WatcherFilterComponent::WatcherFilterComponent
 
 WatcherFilterComponent::~WatcherFilterComponent
     (void)
 {
+    ODL_OBJENTER(); //####
     _owner->clearFilterDialogIsOpen();
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::~WatcherFilterComponent
 
 #if defined(__APPLE__)
@@ -152,6 +158,8 @@ void
 WatcherFilterComponent::buttonClicked
     (Ptr(juce::Button)  button)
 {
+    ODL_OBJENTER(); //####
+    ODL_P1(button); //####
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
 
     if (&_okButton == button)
@@ -199,12 +207,14 @@ WatcherFilterComponent::buttonClicked
             }
         }
     }
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::buttonClicked
 
 void
 WatcherFilterComponent::resized
     (void)
 {
+    ODL_OBJENTER(); //####
     auto    cancelWidth{_cancelButton.getWidth()};
     auto    clearWidth{_clearButton.getWidth()};
     auto    okWidth{_okButton.getWidth()};
@@ -224,6 +234,7 @@ WatcherFilterComponent::resized
     _clearButton.setTopLeftPosition(_okButton.getRight() + horizGap, _okButton.getY());
     _resetButton.setTopLeftPosition(_clearButton.getRight() + horizGap, _okButton.getY());
     _cancelButton.setTopLeftPosition(_resetButton.getRight() + horizGap, _okButton.getY());
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::resized
 
 void
@@ -231,12 +242,15 @@ WatcherFilterComponent::textEditorEscapeKeyPressed
     (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
+    ODL_OBJENTER(); //####
+    ODL_P1(&editor); //####
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
 
     if (nullptr != containingDialog)
     {
         containingDialog->exitModalState();
     }
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::textEditorEscapeKeyPressed
 
 void
@@ -244,6 +258,8 @@ WatcherFilterComponent::textEditorReturnKeyPressed
     (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
+    ODL_OBJENTER(); //####
+    ODL_P1(&editor); //####
     auto    containingDialog{reinterpret_cast<juce::DialogWindow *>(getTopLevelComponent())};
 
     if (nullptr != containingDialog)
@@ -261,6 +277,7 @@ WatcherFilterComponent::textEditorReturnKeyPressed
             containingDialog->exitModalState();
         }
     }
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::textEditorReturnKeyPressed
 
 void
@@ -268,17 +285,22 @@ WatcherFilterComponent::textEditorTextChanged
     (Ref(juce::TextEditor)  editor)
 {
     NIMO_UNUSED_VAR_(editor);
+    ODL_OBJENTER(); //####
+    ODL_P1(&editor); //####
     updateButtons();
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::textEditorTextChanged
 
 void
 WatcherFilterComponent::updateButtons
     (void)
 {
+    ODL_OBJENTER(); //####
     _valid = _owner->checkFilterValidity(_regExpValue.getText(), _ignoreCaseButton.getToggleState());
     _clearButton.setEnabled(! _regExpValue.isEmpty());
     _okButton.setEnabled(_valid);
     _resetButton.setEnabled(! _initialFilterValue.isEmpty());
+    ODL_OBJEXIT(); //####
 } // WatcherFilterComponent::updateButtons
 
 #if defined(__APPLE__)

@@ -84,14 +84,13 @@ class DisplayMainWindow final : public juce::DocumentWindow
          @param[in] name The name of the window.
          @param[in] theApp The owning application.
          @param[in] theContext The active context.
-         @param[in] cleanUpFunctor A lambda function to handle cleaup after an error.
+         @param[in] setUpFunctor A lambda function to handle normal setup.
          @param[in] launchFunctor A lambda function to handle launching the Registry. */
         DisplayMainWindow
-            (CRef(juce::String)         name,
-             Ptr(DisplayApplication)    theApp,
-             nImO::SpServiceContext     theContext,
-             CRef(nImO::SimpleLambda)   cleanUpFunctor = [](void){},
-             CRef(nImO::BoolLambda)     launchFunctor = [](const bool){});
+            (CRef(juce::String)             name,
+             nImO::SpServiceContext         theContext,
+             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr/*!!,
+             const nImO::BoolLambda launchFunctor = nImO::kDoNothingBoolCallback*/);
 
         /*! @brief The destructor. */
         ~DisplayMainWindow
@@ -124,9 +123,6 @@ class DisplayMainWindow final : public juce::DocumentWindow
 
     private :
         // Private fields.
-
-        /*! @brief The owning application. */
-        Ptr(DisplayApplication) _theApp;
 
         /*! @brief The main component of the window. */
         Ptr(DisplayMainComponent)   _theMainComponent;

@@ -84,6 +84,8 @@ WatcherMainWindow::WatcherMainWindow
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
         _theMainComponent{new WatcherMainComponent}
 {
+    ODL_ENTER(); //####
+    ODL_S1s(name.toStdString()); //####
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
     auto    width{mainDisplay.getWidth()};
@@ -99,11 +101,14 @@ WatcherMainWindow::WatcherMainWindow
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
+    ODL_EXIT_P(this); //####
 } // WatcherMainWindow::WatcherMainWindow
 
 WatcherMainWindow::~WatcherMainWindow
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
 } // WatcherMainWindow::~WatcherMainWindow
 
 #if defined(__APPLE__)
@@ -114,14 +119,19 @@ void
 WatcherMainWindow::addLine
     (CPtr(char) aLine)
 {
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
     _theMainComponent->addLine(aLine);
+    ODL_OBJEXIT(); //####
 } // WatcherMainWindow::addLine
 
 void
 WatcherMainWindow::closeButtonPressed
     (void)
 {
+    ODL_OBJENTER(); //####
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
+    ODL_OBJEXIT(); //####
 } // WatcherMainWindow::closeButtonPressed
 
 bool
@@ -129,6 +139,8 @@ WatcherMainWindow::getEnableTracking
     (void)
     const
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(_theMainComponent->getEnableTracking()); //####
     return _theMainComponent->getEnableTracking();
 } // WatcherMainWindow::getEnableTracking
 
@@ -137,6 +149,8 @@ WatcherMainWindow::getWatchForLogMessages
     (void)
     const
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(_theMainComponent->getWatchForLogMessages()); //####
     return _theMainComponent->getWatchForLogMessages();
 } // WatcherMainWindow::getWatchForLogMessages
 
@@ -145,6 +159,8 @@ WatcherMainWindow::getWatchForRegistrySearchMessages
     (void)
     const
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(_theMainComponent->getWatchForRegistrySearchMessages()); //####
     return _theMainComponent->getWatchForRegistrySearchMessages();
 } // WatcherMainWindow::getWatchForRegistrySearchMessages
 
@@ -153,6 +169,8 @@ WatcherMainWindow::getWatchForStatusMessages
     (void)
     const
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT_B(_theMainComponent->getWatchForStatusMessages()); //####
     return _theMainComponent->getWatchForStatusMessages();
 } // WatcherMainWindow::getWatchForStatusMessages
 

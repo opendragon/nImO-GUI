@@ -76,7 +76,7 @@ class CheckRegistryComponent final : public juce::Component,
         /*! @brief The constructor.
          @param[in] launchFunction The function to invoke when 'launch' has been selected. */
         CheckRegistryComponent
-            (nImO::BoolLambda   launchFunction = [](const bool){});
+            (/*!!const nImO::BoolLambda launchFunction = nImO::kDoNothingBoolCallback*/);
 
         /*! @brief The destructor. */
         ~CheckRegistryComponent
@@ -127,13 +127,10 @@ class CheckRegistryComponent final : public juce::Component,
         juce::TextButton    _launchButton;
 
         /*! @brief The function to execute when 'launch' is requested. */
-        nImO::BoolLambda    _launchFunction;
+//!!        nImO::BoolLambda    _launchFunction;
 
         /*! @brief The 'Quit' button. */
         juce::TextButton    _quitButton;
-
-        /*! @brief The active context of the application. */
-        Ptr(nImO::SearchContext)    _theContext;
 
         /*! @brief The tooltip window for the component. */
         juce::TooltipWindow _tipWindow;
