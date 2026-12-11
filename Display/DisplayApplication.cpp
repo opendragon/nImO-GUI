@@ -96,16 +96,14 @@ class DisplayRunCallback final : public nImO::CallbackWithVoid
          @param[in] nodeName The name of the active node.
          @param[in] theProxy The connection to the Registry.
          @param[in] waitForConnections Delay the main loop until there is a connection if @c true.
-         @param[in] inChannelPath The path for the input channel.
-         @param[in] inValid @c true if the input channel is valid. */
+         @param[in] inChannelPath The path for the input channel. */
         DisplayRunCallback
             (std::shared_ptr<nImO::SinkContext> context,
              Ptr(DisplayMainWindow)             mainWindow,
              CRef(std::string)                  nodeName,
              nImO::SpRegistryProxy              theProxy,
              const bool                         waitForConnections,
-             CRef(std::string)                  inChannelPath,
-             const bool                         inValid);
+             CRef(std::string)                  inChannelPath);
 
     protected :
         // Protected methods.
@@ -135,9 +133,6 @@ class DisplayRunCallback final : public nImO::CallbackWithVoid
         /*! @brief The path for the input channerl. */
         std::string _inChannelPath;
 
-        /*! @brief @c true if the input channel is valid. */
-        bool    _inValid;
-
         /*! @brief The main window of the application. */
         Ptr(DisplayMainWindow)  _mainWindow;
 
@@ -158,16 +153,14 @@ DisplayRunCallback::DisplayRunCallback
      CRef(std::string)                  nodeName,
      nImO::SpRegistryProxy              theProxy,
      const bool                         waitForConnections,
-     CRef(std::string)                  inChannelPath,
-     const bool                         inValid) :
-    inherited{}, _context{context}, _inChannelPath{inChannelPath}, _inValid{inValid},
+     CRef(std::string)                  inChannelPath) :
+    inherited{}, _context{context}, _inChannelPath{inChannelPath},
     _mainWindow{mainWindow}, _nodeName{nodeName}, _theProxy{theProxy},
     _waitForConnections{waitForConnections}
 {
     ODL_ENTER(); //####
     ODL_P2(context.get(), theProxy.get()); //####
     ODL_S2s(nodeName, inChannelPath); //####
-    ODL_B2(waitForConnections, inValid); //####
     ODL_EXIT_P(this); //####
 }; // DisplayRunCallback::DisplayRunCallback
 
@@ -217,55 +210,14 @@ _mainWindow->addLine("got something");
             }
         }
     }
+#if 0
     int exitCode{0};
 
-    if (! nImO::gPendingStop)
-    {
-        bool    alreadyReported{false};
-
-        nImO::gKeepRunning = true; // So that the call to 'removeConnection' won't fail...
-        nImO::CloseConnection(_context, _nodeName, _theProxy, _inChannelPath, false, alreadyReported);
-    }
-    nImO::BoolOrFailure localStatusWithBool;
-
-    if (_inValid)
-    {
-        nImO::gKeepRunning = true; // So that the call to 'removeChannel' won't fail...
-        localStatusWithBool = _theProxy->removeChannel(_nodeName, _inChannelPath);
-        if (localStatusWithBool.first.first)
-        {
-            if (! localStatusWithBool.second)
-            {
-                _context->report(_inChannelPath + " already unregistered."s);
-                exitCode = 1;
-            }
-        }
-        else
-        {
-            _context->report(_inChannelPath + " could not be removed: " + localStatusWithBool.first.second);
-            exitCode = 1;
-        }
-    }
-    if (! nImO::gPendingStop)
-    {
-        nImO::gKeepRunning = true; // So that the call to 'removeNode' won't fail...
-        localStatusWithBool = _theProxy->removeNode(_nodeName);
-        if (localStatusWithBool.first.first)
-        {
-            if (! localStatusWithBool.second)
-            {
-                _context->report(_nodeName + " already unregistered."s);
-                exitCode = 1;
-            }
-        }
-        else
-        {
-            _context->report(_nodeName + " could not be removed: " + localStatusWithBool.first.second);
-            exitCode = 1;
-        }
-    }
     ODL_OBJEXIT_B(0 == exitCode); //####
     return (0 == exitCode);
+#else
+    return true;
+#endif
 } // DisplayRunCallback::operator()
 
 /*! @brief A class to provide values that are used to handling callbacks that completes the application set up. */
@@ -397,6 +349,58 @@ DisplayApplication::anotherInstanceStarted
     ODL_S1s(commandLine.toStdString()); //####
     ODL_OBJEXIT(); //####
 } // DisplayApplication::anotherInstanceStarted
+
+void
+DisplayApplication::cleanUp
+    (void)
+{
+    ODL_OBJENTER(); //####
+    if (_theProxy)
+    {
+        if (! nImO::gPendingStop)
+        {
+            bool    alreadyReported{false};
+
+            nImO::gKeepRunning = true; // So that the call to 'removeConnection' won't fail...
+            nImO::CloseConnection(_ourContext, _nodeName, _theProxy, _inChannelPath, false, alreadyReported);
+        }
+        nImO::BoolOrFailure localStatusWithBool;
+
+        if (_inValid)
+        {
+            nImO::gKeepRunning = true; // So that the call to 'removeChannel' won't fail...
+            localStatusWithBool = _theProxy->removeChannel(_nodeName, _inChannelPath);
+            if (localStatusWithBool.first.first)
+            {
+                if (! localStatusWithBool.second)
+                {
+                    _ourContext->report(_inChannelPath + " already unregistered."s);
+                }
+            }
+            else
+            {
+                _ourContext->report(_inChannelPath + " could not be removed: " + localStatusWithBool.first.second);
+            }
+        }
+        if (! nImO::gPendingStop)
+        {
+            nImO::gKeepRunning = true; // So that the call to 'removeNode' won't fail...
+            localStatusWithBool = _theProxy->removeNode(_nodeName);
+            if (localStatusWithBool.first.first)
+            {
+                if (! localStatusWithBool.second)
+                {
+                    _ourContext->report(_nodeName + " already unregistered."s);
+                }
+            }
+            else
+            {
+                _ourContext->report(_nodeName + " could not be removed: " + localStatusWithBool.first.second);
+            }
+        }
+    }
+    ODL_OBJEXIT(); //####
+} // DisplayApplication::cleanUp
 
 bool
 DisplayApplication::finishSetUp
@@ -675,10 +679,6 @@ DisplayApplication::shutdown
 {
     ODL_OBJENTER(); //####
     stopActivity();
-
-// a lot more here!!!
-
-
     _mainWindow = nullptr;
     ODL_OBJEXIT(); //####
 } // DisplayApplication::shutdown
@@ -689,10 +689,7 @@ DisplayApplication::stopActivity
 {
     ODL_OBJENTER(); //####
     nImO::gKeepRunning = false;
-//!!    gReceiveQueue.stop();
-//!!    _logReceiver->stop();
-//!!    _registrySearchReceiver->stop();
-//!!    _statusReceiver->stop();
+    cleanUp();
     ODL_OBJEXIT(); //####
 } // DisplayApplication::stopActivity
 

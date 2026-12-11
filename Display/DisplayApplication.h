@@ -161,6 +161,11 @@ class DisplayApplication final : public juce::JUCEApplication
     private :
         // Private methods.
 
+        /*! @brief Release channels and nodes for this application. */
+        void
+        cleanUp
+            (void);
+
         /*! @brief Complete the set up of the operating conditions.
          @param[in] theBase The base name for the input channel.
          @param[in] theInType The type of values for the input channel.
