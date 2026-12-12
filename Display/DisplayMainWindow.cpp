@@ -82,15 +82,14 @@
 DisplayMainWindow::DisplayMainWindow
     (CRef(juce::String)             name,
      nImO::SpServiceContext         theContext,
-     Ptr(nImO::CallbackWithVoid)    setUpFunctor/*!!,
-     const nImO::BoolLambda launchFunctor*/) :
+     Ptr(nImO::CallbackWithVoid)    setUpFunctor,
+     Ptr(nImO::CallbackWithVoid)    launchFunctor) :
         inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
-        _theMainComponent{new DisplayMainComponent{theContext, setUpFunctor/*!!, launchFunctor*/}}
+        _theMainComponent{new DisplayMainComponent{theContext, setUpFunctor, launchFunctor}}
 {
     ODL_ENTER(); //####
     ODL_S1s(name.toStdString()); //####
-    ODL_P2(theContext.get(), setUpFunctor); //####
-//!!    ODL_P3(theContext.get(), &launchFunctor, &setUpFunctor); //####
+    ODL_P3(theContext.get(), setUpFunctor, launchFunctor); //####
     auto    mainDisplay{getParentMonitorArea()};
     auto    height{mainDisplay.getHeight()};
     auto    width{mainDisplay.getWidth()};
@@ -126,7 +125,10 @@ DisplayMainWindow::addLine
 {
     ODL_OBJENTER(); //####
     ODL_S1(aLine); //####
-    _theMainComponent->addLine(aLine);
+    if (nullptr != _theMainComponent)
+    {
+        _theMainComponent->addLine(aLine);
+    }
     ODL_OBJEXIT(); //####
 } // DisplayMainWindow::addLine
 

@@ -39,9 +39,10 @@
 #if (! defined(CheckRegistryComponent_H_))
 # define CheckRegistryComponent_H_   /* Header guard */
 
-# include <JuceHeader.h>
-# include "MeasurableLabel.h"
 # include <Contexts/nImOsearchContext.h>
+# include <JuceHeader.h>
+# include <nImOcallbackWithVoid.h>
+# include "MeasurableLabel.h"
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -76,7 +77,7 @@ class CheckRegistryComponent final : public juce::Component,
         /*! @brief The constructor.
          @param[in] launchFunction The function to invoke when 'launch' has been selected. */
         CheckRegistryComponent
-            (/*!!const nImO::BoolLambda launchFunction = nImO::kDoNothingBoolCallback*/);
+            (Ptr(nImO::CallbackWithVoid)    launchFunctor = nullptr);
 
         /*! @brief The destructor. */
         ~CheckRegistryComponent
@@ -127,7 +128,7 @@ class CheckRegistryComponent final : public juce::Component,
         juce::TextButton    _launchButton;
 
         /*! @brief The function to execute when 'launch' is requested. */
-//!!        nImO::BoolLambda    _launchFunction;
+        Ptr(nImO::CallbackWithVoid) _launchFunction;
 
         /*! @brief The 'Quit' button. */
         juce::TextButton    _quitButton;

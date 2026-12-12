@@ -39,8 +39,8 @@
 #if (! defined(DisplayMainComponent_H_))
 # define DisplayMainComponent_H_   /* Header guard */
 
-# include <JuceHeader.h>
 # include <Contexts/nImOserviceContext.h>
+# include <JuceHeader.h>
 # include <regex>
 # include "DisplayMenuBar.h"
 
@@ -83,12 +83,12 @@ class DisplayMainComponent final : public juce::Component
 
         /*! @brief The constructor.
          @param[in] theContext The active context.
-         @param[in] setUpFunctor A lambda function to handle normal setup.
-         @param[in] launchFunctor A lambda function to handle launching the Registry. */
+         @param[in] setUpFunctor A function to handle normal setup.
+         @param[in] launchFunctor A function to handle launching the Registry. */
         DisplayMainComponent
             (nImO::SpServiceContext         theContext,
-             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr/*!!,
-             const nImO::BoolLambda launchFunctor = nImO::kDoNothingBoolCallback,*/);
+             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr,
+             Ptr(nImO::CallbackWithVoid)    launchFunctor = nullptr);
 
         /*! @brief The destructor. */
         ~DisplayMainComponent
@@ -149,12 +149,12 @@ class DisplayMainComponent final : public juce::Component
         Ptr(juce::TextEditor)   _textArea;
 
         /*! @brief The active context. */
-        nImO::SpServiceContext     _theContext;
+        nImO::SpServiceContext  _theContext;
 
-        /*! @brief A lambda function to handle launching the Registry. */
-//!!        nImO::BoolLambda    _theLauncher;
+        /*! @brief A function to handle launching the Registry. */
+        Ptr(nImO::CallbackWithVoid) _theLauncher;
 
-        /*! @brief A lambda function to handle normal setup. */
+        /*! @brief A function to handle normal setup. */
         Ptr(nImO::CallbackWithVoid) _theSetter;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(DisplayMainComponent)

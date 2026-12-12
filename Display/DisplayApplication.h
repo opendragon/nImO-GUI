@@ -39,8 +39,8 @@
 #if (! defined(DisplayApplication_H_))
 # define DisplayApplication_H_   /* Header guard */
 
-# include <JuceHeader.h>
 # include <Contexts/nImOsinkContext.h>
+# include <JuceHeader.h>
 # include <nImOserviceOptions.h>
 
 # if defined(__APPLE__)
@@ -81,6 +81,12 @@ class DisplayApplication final : public juce::JUCEApplication
         /*! @brief The constructor. */
         DisplayApplication
             (void);
+
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (CPtr(char) aLine);
 
         /*! @brief Called when another copy of this application has been started.
          @param[in] commandLine The command line used to invoke the other copy of this application. */

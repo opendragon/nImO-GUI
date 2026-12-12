@@ -37,7 +37,6 @@
 		F6769D7530C086430017EC7E /* DisplayThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = DisplayThread.h; sourceTree = "<group>"; };
 		F6769D7630C086430017EC7E /* DisplayThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = DisplayThread.cpp; sourceTree = "<group>"; };
 		F6769D7730C086430017EC7E /* Info-App.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Info-App.plist"; sourceTree = "<group>"; };
-		F6769D7830C086430017EC7E /* nImOdisplayMain.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = nImOdisplayMain.cpp; sourceTree = "<group>"; };
 		F6769D7930C086430017EC7E /* resource.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = resource.h; sourceTree = "<group>"; };
 		F6769D7C30C086430017EC7E /* CMakeLists.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = CMakeLists.txt; sourceTree = "<group>"; };
 		F6769D7D30C086430017EC7E /* iOS.cmake */ = {isa = PBXFileReference; lastKnownFileType = text; path = iOS.cmake; sourceTree = "<group>"; };
@@ -139,7 +138,6 @@
 				F6769D7530C086430017EC7E /* DisplayThread.h */,
 				F6769D7630C086430017EC7E /* DisplayThread.cpp */,
 				F6769D7730C086430017EC7E /* Info-App.plist */,
-				F6769D7830C086430017EC7E /* nImOdisplayMain.cpp */,
 				F6769D7930C086430017EC7E /* resource.h */,
 			);
 			path = Display;

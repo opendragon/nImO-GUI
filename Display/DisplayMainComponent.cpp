@@ -81,15 +81,13 @@
 
 DisplayMainComponent::DisplayMainComponent
     (nImO::SpServiceContext         theContext,
-     Ptr(nImO::CallbackWithVoid)    setUpFunctor/*!!,
-     const nImO::BoolLambda launchFunctor,
-     const nImO::VoidLambda setUpFunctor*/) :
+     Ptr(nImO::CallbackWithVoid)    setUpFunctor,
+     Ptr(nImO::CallbackWithVoid)    launchFunctor) :
         inherited{}, _menuBar{std::make_unique<DisplayMenuBar>(this)}, _textArea{new juce::TextEditor},
-        _theContext{theContext}, _theSetter{setUpFunctor}//!!, _theLauncher{launchFunctor}
+        _theContext{theContext}, _theLauncher{launchFunctor}, _theSetter{setUpFunctor}
 {
     ODL_ENTER(); //####
-    ODL_P2(theContext.get(), setUpFunctor); //####
-//!!    ODL_P3(theContext.get(), &launchFunctor, &setUpFunctor); //####
+    ODL_P3(theContext.get(), setUpFunctor, launchFunctor); //####
     _textArea->setMultiLine(true, false);
     _textArea->setJustification(juce::Justification::topLeft);
     _textArea->setScrollbarsShown(true);
@@ -131,7 +129,10 @@ DisplayMainComponent::addLine
 
     if (mml.lockWasGained())
     {
-        _textArea->insertTextAtCaret(aLine);
+        if (nullptr != aLine)
+        {
+            _textArea->insertTextAtCaret(aLine);
+        }
         _textArea->insertTextAtCaret("\n");
         _textArea->moveCaretToEnd();
     }
@@ -162,7 +163,7 @@ DisplayMainComponent::checkForRegistry
         {
             addLine("*** Registry not found ***");
             juce::DialogWindow::LaunchOptions   options;
-            auto                                panel{std::make_unique<CheckRegistryComponent>(/*!!_theLauncher*/)};
+            auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
 
             panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
             options.dialogTitle = "Searching for Registry";

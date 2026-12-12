@@ -44,10 +44,10 @@
 #include "DisplayMainWindow.h"
 
 #include <Containers/nImOstringBuffer.h>
-#include <nImOstopInputCallback.h>
 #include <nImOchannelName.h>
 #include <nImOmainSupport.h>
 #include <nImOserviceOptions.h>
+#include <nImOstopInputCallback.h>
 
 #include <odlEnable.h>
 #include <odlInclude.h>
@@ -210,14 +210,7 @@ _mainWindow->addLine("got something");
             }
         }
     }
-#if 0
-    int exitCode{0};
-
-    ODL_OBJEXIT_B(0 == exitCode); //####
-    return (0 == exitCode);
-#else
     return true;
-#endif
 } // DisplayRunCallback::operator()
 
 /*! @brief A class to provide values that are used to handling callbacks that completes the application set up. */
@@ -235,6 +228,8 @@ class DisplaySetUpCallback final : public nImO::CallbackWithVoid
 
         /*! @brief The class that this class is derived from. */
         using inherited = CallbackWithVoid;
+
+        friend class DisplayLaunchCallback;
 
     public :
         // Public methods.
@@ -312,6 +307,120 @@ DisplaySetUpCallback::operator()
     return okSoFar;
 } // DisplaySetUpCallback::operator()
 
+/*! @brief A class to provide values that are used to handling callbacks that launches the Registry. */
+class DisplayLaunchCallback final : public nImO::CallbackWithVoid
+{
+
+    public :
+        // Public type definitions.
+
+    protected :
+        // Protected type definitions.
+
+    private :
+        // Private type definitions.
+
+        /*! @brief The class that this class is derived from. */
+        using inherited = CallbackWithVoid;
+
+    public :
+        // Public methods.
+
+        /*! @brief The constructor.
+         @param[in] theApp The owning application.
+         @param[in] context The active context.
+         @param[in] setter The function to complete the setup. */
+        DisplayLaunchCallback
+            (Ptr(DisplayApplication)            theApp,
+             std::shared_ptr<nImO::SinkContext> context,
+             Ptr(DisplaySetUpCallback)          setter = nullptr);
+
+    protected :
+        // Protected methods.
+
+    private :
+        // Private methods.
+
+        /*! @brief Process the callback.
+         @return @c true on success. */
+        bool
+        operator()
+            (void)
+            override;
+
+    public :
+        // Public fields.
+
+    protected :
+        // Protected fields.
+
+    private :
+        // Private fields.
+
+        /*! @brief The active context. */
+        std::shared_ptr<nImO::SinkContext>  _context;
+
+        /*! @brief The function to complete the setup. */
+        Ptr(DisplaySetUpCallback)   _setter;
+
+        /*! @brief The owning application. */
+        Ptr(DisplayApplication) _theApp;
+
+}; // DisplayLaunchCallback
+
+DisplayLaunchCallback::DisplayLaunchCallback
+    (Ptr(DisplayApplication)            theApp,
+     std::shared_ptr<nImO::SinkContext> context,
+     Ptr(DisplaySetUpCallback)          setter) :
+    inherited{}, _context{context}, _setter{setter}, _theApp{theApp}
+{
+    ODL_ENTER(); //####
+    ODL_P3(theApp, context.get(), setter); //####
+    ODL_EXIT_P(this); //####
+} // DisplayLaunchCallback::DisplayLaunchCallback
+
+bool
+DisplayLaunchCallback::operator()
+    (void)
+{
+    ODL_OBJENTER(); //####
+    bool    okSoFar;
+
+    if (_context->findAndLaunchTheRegistry())
+    {
+        _theApp->addLine("*** Registry launched ***");
+        nImO::EnableWaitForRegistry();
+        _context->report("<<launched?>>");
+        if (nullptr == _setter)
+        {
+            okSoFar = true;
+        }
+        else
+        {
+            _context->report("delaying");
+            _context->sleepForSeconds(_context->getRegistryTimeoutSeconds());
+            _context->report("delayed");
+            if ((*_setter)())
+            {
+                _theApp->addLine("*** Registry found ***");
+                okSoFar = true;
+            }
+            else
+            {
+                _context->report("Problem during setup.");
+                okSoFar = false;
+            }
+        }
+    }
+    else
+    {
+        _context->report("Failure to launch the Registry");
+        okSoFar = false;
+    }
+    ODL_OBJEXIT_B(okSoFar);
+    return okSoFar;
+} // DisplayLaunchCallback::operator()
+
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
 #endif // defined(__APPLE__)
@@ -339,6 +448,19 @@ DisplayApplication::DisplayApplication
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
+
+void
+DisplayApplication::addLine
+    (CPtr(char) aLine)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
+    if (nullptr != _mainWindow)
+    {
+        _mainWindow->addLine(aLine);
+    }
+    ODL_OBJEXIT(); //####
+} // DisplayApplication::addLine
 
 void
 DisplayApplication::anotherInstanceStarted
@@ -586,32 +708,10 @@ optionValues._logging = true;//!!!
             nImO::SetBreakHandler(cleanup);
             _ourContext->setChannelLimits(1, 0);
             nImO::AddInputOutputHandlers(_ourContext, argumentList, true, cleanup);
-            _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), _ourContext,
-                                                    new DisplaySetUpCallback{this, optionValues._base, optionValues._inType}
-                                                    /*!!,
-                                                    [this, optionValues]
-                                                    (const bool doLaunch)
-                                                    {
-                                                        if (doLaunch)
-                                                        {
-                                                            setUpContextAndRegistry(optionValues);
-                                                        }
-                                                        else
-                                                        {
-                                                            systemRequestedQuit();
-                                                        }
-                                                    },
+            auto    setUpCallback{new DisplaySetUpCallback{this, optionValues._base, optionValues._inType}};
+            auto    launchCallback{new DisplayLaunchCallback{this, _ourContext, setUpCallback}};
 
-
-
-thesetter =                                                    [this, optionValues]
-                                                    (void)
-                                                    {
-                                                        finishSetUp(optionValues);
-                                                    }*/
-
-
-                                                    });
+            _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), _ourContext, setUpCallback, launchCallback});
             // create thread but don't start
             //                        if (0 == exitCode)
             //                        {
@@ -619,24 +719,6 @@ thesetter =                                                    [this, optionValu
             //                                                                    new DisplayRunCallback{_ourContext, _mainWindow.get(), _nodeName, _theProxy,
 //                                                                                                        optionValues._waitForConnections, _inChannelPath, _inValid}});
             //                        }
-//            juce::Timer::callAfterDelay(100,
-//                                        [this]
-//                                        {
-                // connect thread via finishSetUp
-//                if (finishSetUp(optionValues))
-                //{
-                    //_theMainComponent->checkForRegistry(/* pass a function to start the thread and another to quit*/);
-                //                            _displayThread->startThread();
-
-                //}
-//                {
-//                    if (_ourContext)
-//                    {
-//                        _ourContext->report("Exiting."s);
-//                    }
-//                    shutdown();
-//                }
-//                                        });
         }
         catch (CRef(std::string) fault)
         {

@@ -81,13 +81,13 @@
 #endif // defined(__APPLE__)
 
 CheckRegistryComponent::CheckRegistryComponent
-    (/*!!const nImO::BoolLambda launchFunction*/) :
+    (Ptr(nImO::CallbackWithVoid)    launchFunction) :
         inherited{}, _explainLabel{"ExplainLabel", "The Registry was not found. Launch it?"},
-        _launchButton{"Launch", "Launch the Registry"}, //!!_launchFunction{launchFunction},
+        _launchButton{"Launch", "Launch the Registry"}, _launchFunction{launchFunction},
         _quitButton{"Quit", "Leave the application"}, _tipWindow{this}
 {
     ODL_ENTER(); //####
-//!!    ODL_P1(launchFunction); //####
+    ODL_P1(launchFunction); //####
     _launchButton.addListener(this);
     _launchButton.changeWidthToFitText(BUTTON_HEIGHT_);
     _launchButton.setTooltip("Launch the Registry and return");
@@ -108,7 +108,13 @@ CheckRegistryComponent::~CheckRegistryComponent
     ODL_OBJENTER(); //####
     if (_doLaunch)
     {
-        //!!    _launchFunction();
+        if (nullptr != _launchFunction)
+        {
+            if (! (*_launchFunction)())
+            {
+                juce::JUCEApplication::getInstance()->systemRequestedQuit();
+            }
+        }
     }
     else
     {

@@ -39,8 +39,8 @@
 #if (! defined(DisplayMainWindow_H_))
 # define DisplayMainWindow_H_   /* Header guard */
 
-# include <JuceHeader.h>
 # include <Contexts/nImOserviceContext.h>
+# include <JuceHeader.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -84,20 +84,20 @@ class DisplayMainWindow final : public juce::DocumentWindow
          @param[in] name The name of the window.
          @param[in] theApp The owning application.
          @param[in] theContext The active context.
-         @param[in] setUpFunctor A lambda function to handle normal setup.
-         @param[in] launchFunctor A lambda function to handle launching the Registry. */
+         @param[in] setUpFunctor A function to handle normal setup.
+         @param[in] launchFunctor A function to handle launching the Registry. */
         DisplayMainWindow
             (CRef(juce::String)             name,
              nImO::SpServiceContext         theContext,
-             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr/*!!,
-             const nImO::BoolLambda launchFunctor = nImO::kDoNothingBoolCallback*/);
+             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr,
+             Ptr(nImO::CallbackWithVoid)    launchFunctor = nullptr);
 
         /*! @brief The destructor. */
         ~DisplayMainWindow
             (void)
             override;
 
-    /*! @brief Add a line of text to the window.
+        /*! @brief Add a line of text to the window.
          @param[in] aLine The text to add. */
         void
         addLine
