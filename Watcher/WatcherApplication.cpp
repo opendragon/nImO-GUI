@@ -36,12 +36,11 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#include <JuceHeader.h>
-
 #include "WatcherApplication.h"
 #include "WatcherThread.h"
 #include "WatcherMainWindow.h"
 
+#include <JuceHeader.h>
 #include <nImOcallbackWithVoid.h>
 #include <nImOmainSupport.h>
 #include <nImOstandardOptions.h>
@@ -262,7 +261,14 @@ WatcherApplication::initialise
         }
         catch (CRef(std::string) fault)
         {
+            ODL_S1s(fault); //####
             std::cerr << "Exception: " << fault << "\n";
+            exitCode = -1;
+        }
+        catch (CRef(std::exception) except)
+        {
+            ODL_S1(except.what()); //####
+            std::cerr << "Exception: " << except.what() << '\n';
             exitCode = -1;
         }
         catch (...)

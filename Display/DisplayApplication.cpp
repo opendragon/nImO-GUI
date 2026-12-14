@@ -36,16 +36,16 @@
 //
 //--------------------------------------------------------------------------------------------------
 
-#include <JuceHeader.h>
-
 #include "DisplayApplication.h"
 
 #include "DisplayThread.h"
 #include "DisplayMainWindow.h"
 
 #include <Containers/nImOstringBuffer.h>
+#include <JuceHeader.h>
 #include <nImOchannelName.h>
 #include <nImOmainSupport.h>
+#include <nImOregistryCommands.h>
 #include <nImOserviceOptions.h>
 #include <nImOstopInputCallback.h>
 
@@ -70,6 +70,9 @@
 #if defined(__APPLE__)
 # pragma mark Private structures, constants and variables
 #endif // defined(__APPLE__)
+
+/*! @brief The shared queue for incoming messages. */
+static nImO::ReceiveQueue   gReceiveQueue;
 
 /*! @brief A class to provide values that are used to handling callbacks that perform a run loop. */
 class DisplayRunCallback final : public nImO::CallbackWithVoid
@@ -154,9 +157,9 @@ DisplayRunCallback::DisplayRunCallback
      nImO::SpRegistryProxy              theProxy,
      const bool                         waitForConnections,
      CRef(std::string)                  inChannelPath) :
-    inherited{}, _context{context}, _inChannelPath{inChannelPath},
-    _mainWindow{mainWindow}, _nodeName{nodeName}, _theProxy{theProxy},
-    _waitForConnections{waitForConnections}
+        inherited{}, _context{context}, _inChannelPath{inChannelPath},
+        _mainWindow{mainWindow}, _nodeName{nodeName}, _theProxy{theProxy},
+        _waitForConnections{waitForConnections}
 {
     ODL_ENTER(); //####
     ODL_P2(context.get(), theProxy.get()); //####
@@ -204,7 +207,7 @@ DisplayRunCallback::operator()
                 auto    valString{buff.getString()};
 
 //std::cout << valString << "\n";
-                _context->report("got something");//!!
+//                _context->report("got something");
 _mainWindow->addLine("got something");
 
             }
@@ -236,12 +239,14 @@ class DisplaySetUpCallback final : public nImO::CallbackWithVoid
 
         /*! @brief The constructor.
          @param[in] theApp The owning application.
+         @param[in] context The active context.
          @param[in] theBase The base name for the input channel.
          @param[in] theInType The type of values for the input channel. */
         DisplaySetUpCallback
-            (Ptr(DisplayApplication)    theApp,
-             CRef(std::string)          theBase,
-             CRef(std::string)          theInType);
+            (Ptr(DisplayApplication)            theApp,
+             std::shared_ptr<nImO::SinkContext> context,
+             CRef(std::string)                  theBase,
+             CRef(std::string)                  theInType);
 
     protected :
         // Protected methods.
@@ -265,6 +270,9 @@ class DisplaySetUpCallback final : public nImO::CallbackWithVoid
     private :
         // Private fields.
 
+        /*! @brief The active context. */
+        std::shared_ptr<nImO::SinkContext>  _context;
+
         /*! @brief The owning application. */
         Ptr(DisplayApplication) _theApp;
 
@@ -277,13 +285,14 @@ class DisplaySetUpCallback final : public nImO::CallbackWithVoid
 }; // DisplaySetUpCallback
 
 DisplaySetUpCallback::DisplaySetUpCallback
-    (Ptr(DisplayApplication)    theApp,
-     CRef(std::string)          theBase,
-     CRef(std::string)          theInType) :
-    inherited{}, _theApp{theApp}, _theBase{theBase}, _theInType{theInType}
+    (Ptr(DisplayApplication)            theApp,
+     std::shared_ptr<nImO::SinkContext> context,
+     CRef(std::string)                  theBase,
+     CRef(std::string)                  theInType) :
+        inherited{}, _context{context}, _theApp{theApp}, _theBase{theBase}, _theInType{theInType}
 {
     ODL_ENTER(); //####
-    ODL_P1(theApp); //####
+    ODL_P2(theApp, context.get()); //####
     ODL_S2s(theBase, theInType); //####
     ODL_EXIT_P(this); //####
 } // DisplaySetUpCallback::DisplaySetUpCallback
@@ -293,15 +302,23 @@ DisplaySetUpCallback::operator()
     (void)
 {
     ODL_OBJENTER(); //####
-    bool    okSoFar;
+    bool    okSoFar{false};
 
-    if (_theApp->finishSetUp(_theBase, _theInType))
+    try
     {
-        okSoFar = true;
+        if (_theApp->finishSetUp(_theBase, _theInType))
+        {
+            okSoFar = true;
+        }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        okSoFar = false;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+    }
+    catch (...)
+    {
+        _context->report("!!! Exception !!!"s);
     }
     ODL_OBJEXIT_B(okSoFar);
     return okSoFar;
@@ -372,7 +389,7 @@ DisplayLaunchCallback::DisplayLaunchCallback
     (Ptr(DisplayApplication)            theApp,
      std::shared_ptr<nImO::SinkContext> context,
      Ptr(DisplaySetUpCallback)          setter) :
-    inherited{}, _context{context}, _setter{setter}, _theApp{theApp}
+        inherited{}, _context{context}, _setter{setter}, _theApp{theApp}
 {
     ODL_ENTER(); //####
     ODL_P3(theApp, context.get(), setter); //####
@@ -384,42 +401,142 @@ DisplayLaunchCallback::operator()
     (void)
 {
     ODL_OBJENTER(); //####
-    bool    okSoFar;
+    bool    okSoFar{false};
 
-    if (_context->findAndLaunchTheRegistry())
+    try
     {
-        _theApp->addLine("*** Registry launched ***");
-        nImO::EnableWaitForRegistry();
-        _context->report("<<launched?>>");
-        if (nullptr == _setter)
+        if (_context->findAndLaunchTheRegistry())
         {
-            okSoFar = true;
-        }
-        else
-        {
-            _context->report("delaying");
-            _context->sleepForSeconds(_context->getRegistryTimeoutSeconds());
-            _context->report("delayed");
-            if ((*_setter)())
+            _theApp->addLine("*** Registry launched ***");
+            nImO::EnableWaitForRegistry();
+            if (nullptr == _setter)
             {
-                _theApp->addLine("*** Registry found ***");
                 okSoFar = true;
             }
             else
             {
-                _context->report("Problem during setup.");
-                okSoFar = false;
+                // Watch for the signal from the Registry that it's active.
+                for ( ; nImO::gKeepRunning; )
+                {
+                    boost::this_thread::yield();
+                    if (gReceiveQueue.hasMessage())
+                    {
+                        auto    nextData{gReceiveQueue.getNextMessage()};
+
+                        if (auto asMap{nextData->_receivedMessage->asMap()}; nullptr == asMap)
+                        {
+                            // 'old' style or a status message
+                            if (auto asArray{nextData->_receivedMessage->asArray()}; nullptr == asArray)
+                            {
+                                if (auto asString{nextData->_receivedMessage->asString()}; nullptr != asString)
+                                {
+                                    auto    mess{asString->getValue()};
+
+                                    if (nImO::kRegistryActiveStatus == mess)
+                                    {
+                                        break;
+
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if (nImO::gKeepRunning)
+                {
+                    if ((*_setter)())
+                    {
+                        _theApp->addLine("*** Registry found ***");
+                        okSoFar = true;
+                    }
+                    else
+                    {
+                        _context->report("Problem during setup.");
+                    }
+                }
             }
         }
+        else
+        {
+            _context->report("Failure to launch the Registry");
+        }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        _context->report("Failure to launch the Registry");
-        okSoFar = false;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+    }
+    catch (...)
+    {
+        _context->report("!!! Exception !!!"s);
     }
     ODL_OBJEXIT_B(okSoFar);
     return okSoFar;
 } // DisplayLaunchCallback::operator()
+
+/*! @brief A class to provide values that are used to handling callbacks that stop the input queue. */
+class DisplayStopInputCallback final : public nImO::StopInputCallback
+{
+
+    public :
+        // Public type definitions.
+
+    protected :
+        // Protected type definitions.
+
+    private :
+        // Private type definitions.
+
+        /*! @brief The class that this class is derived from. */
+        using inherited = nImO::StopInputCallback;
+
+    public :
+        // Public methods.
+
+        /*! @brief The constructor.
+         @param[in] context The owning context. */
+        inline DisplayStopInputCallback
+            (Ptr(nImO::InputOutputContext)  context) :
+                inherited{context}
+        {
+        }
+
+    protected :
+        // Protected methods.
+
+    private :
+        // Private methods.
+
+        /*! @brief Process the callback.
+         @return @c true on success. */
+        bool
+        operator()
+            (void)
+            override;
+
+    public :
+        // Public fields.
+
+    protected :
+        // Protected fields.
+
+    private :
+        // Private fields.
+
+}; // DisplayStopInputCallback
+
+bool
+DisplayStopInputCallback::operator()
+    (void)
+{
+    ODL_OBJENTER(); //####
+    bool    result{true};
+
+    gReceiveQueue.stop();
+    inherited::operator()();
+    ODL_OBJEXIT_B(result); //####
+    return result;
+} // DisplayStopInputCallback::operator()
 
 #if defined(__APPLE__)
 # pragma mark Global constants and variables
@@ -534,87 +651,101 @@ DisplayApplication::finishSetUp
     int                 exitCode{0};
     nImO::Connection    registryConnection;
 
-    if (_ourContext->findTheRegistry(registryConnection))
+    try
     {
-        _theProxy = nImO::RegistryProxy::create(_ourContext, registryConnection);
-        auto    statusWithBool{_theProxy->isNodePresent(_nodeName)};
-
-        if (statusWithBool.first.first)
+        if (_ourContext->findTheRegistry(registryConnection))
         {
-            if (statusWithBool.second)
-            {
-                _ourContext->report(_nodeName + " already running."s);
-                exitCode = 1;
-            }
-            else
-            {
-                statusWithBool = _theProxy->addNode(_nodeName, _argc, _argv, nImO::ServiceType::OutputService,
-                                                    _ourContext->getCommandConnection());
-                if (statusWithBool.first.first)
-                {
-                    if (statusWithBool.second)
-                    {
-                        auto    basePath{theBase};
+            _theProxy = nImO::RegistryProxy::create(_ourContext, registryConnection);
+            auto    statusWithBool{_theProxy->isNodePresent(_nodeName)};
 
-                        if (! basePath.empty())
+            if (statusWithBool.first.first)
+            {
+                if (statusWithBool.second)
+                {
+                    _ourContext->report(_nodeName + " already running."s);
+                    exitCode = 1;
+                }
+                else
+                {
+                    statusWithBool = _theProxy->addNode(_nodeName, _argc, _argv, nImO::ServiceType::OutputService,
+                                                        _ourContext->getCommandConnection());
+                    if (statusWithBool.first.first)
+                    {
+                        if (statusWithBool.second)
                         {
-                            if ('/' != basePath[0])
+                            auto    basePath{theBase};
+
+                            if (! basePath.empty())
                             {
-                                basePath = "/"s + basePath;
-                            }
-                        }
-                        if (nImO::ChannelName::generatePath(basePath, nImO::ChannelName::ChannelType::Input, 1, 1, _inChannelPath))
-                        {
-                            statusWithBool = _theProxy->addChannel(_nodeName, _inChannelPath, false, theInType,
-                                                                   nImO::TransportType::kAny);
-                            if (statusWithBool.first.first)
-                            {
-                                if (statusWithBool.second)
+                                if ('/' != basePath[0])
                                 {
-                                    _ourContext->addInputChannel(_inChannelPath);
-                                    _inValid = true;
+                                    basePath = "/"s + basePath;
+                                }
+                            }
+                            if (nImO::ChannelName::generatePath(basePath, nImO::ChannelName::ChannelType::Input, 1, 1, _inChannelPath))
+                            {
+                                statusWithBool = _theProxy->addChannel(_nodeName, _inChannelPath, false, theInType,
+                                                                       nImO::TransportType::kAny);
+                                if (statusWithBool.first.first)
+                                {
+                                    if (statusWithBool.second)
+                                    {
+                                        _ourContext->addInputChannel(_inChannelPath);
+                                        _inValid = true;
+                                    }
+                                    else
+                                    {
+                                        _ourContext->report(_inChannelPath + " already registered."s);
+                                        exitCode = 1;
+                                    }
                                 }
                                 else
                                 {
-                                    _ourContext->report(_inChannelPath + " already registered."s);
+                                    _ourContext->report(_inChannelPath + " could not be added: " + statusWithBool.first.second);
                                     exitCode = 1;
                                 }
                             }
                             else
                             {
-                                _ourContext->report(_inChannelPath + " could not be added: " + statusWithBool.first.second);
+                                _ourContext->report(basePath + " invalid");
                                 exitCode = 1;
                             }
                         }
                         else
                         {
-                            _ourContext->report(basePath + " invalid");
+                            _ourContext->report(_nodeName + " already registered."s);
                             exitCode = 1;
                         }
                     }
                     else
                     {
-                        _ourContext->report(_nodeName + " already registered."s);
+                        _ourContext->report(_nodeName + " could not be added: " + statusWithBool.first.second);
                         exitCode = 1;
                     }
                 }
-                else
-                {
-                    _ourContext->report(_nodeName + " could not be added: " + statusWithBool.first.second);
-                    exitCode = 1;
-                }
+            }
+            else
+            {
+                _ourContext->report(_nodeName + ": " + statusWithBool.first.second);
+                exitCode = 1;
             }
         }
         else
         {
-            _ourContext->report(_nodeName + ": " + statusWithBool.first.second);
-            exitCode = 1;
+            _ourContext->report("Registry not found."s);
+            exitCode = 2;
         }
     }
-    else
+    catch (CRef(std::exception) except)
     {
-        _ourContext->report("Registry not found."s);
-        exitCode = 2;
+        ODL_S1(except.what()); //####
+        std::cerr << "Exception: " << except.what() << '\n';
+        exitCode = -1;
+    }
+    catch (...)
+    {
+        _ourContext->report("!!! Exception !!!"s);
+        exitCode = -1;
     }
     ODL_OBJEXIT_B(0 == exitCode); //####
     return (0 == exitCode);
@@ -703,14 +834,16 @@ DisplayApplication::initialise
                                                 ! optionValues._suppressStandardSuffix);
 optionValues._logging = true;//!!!
             _ourContext = std::make_shared<nImO::SinkContext>(_argc, _argv, _serviceName, optionValues._logging, _nodeName);
-            auto    cleanup{new nImO::StopInputCallback{_ourContext.get()}};
+            auto    cleanup{new DisplayStopInputCallback{_ourContext.get()}};
 
             nImO::SetBreakHandler(cleanup);
             _ourContext->setChannelLimits(1, 0);
             nImO::AddInputOutputHandlers(_ourContext, argumentList, true, cleanup);
-            auto    setUpCallback{new DisplaySetUpCallback{this, optionValues._base, optionValues._inType}};
+            auto    setUpCallback{new DisplaySetUpCallback{this, _ourContext, optionValues._base, optionValues._inType}};
             auto    launchCallback{new DisplayLaunchCallback{this, _ourContext, setUpCallback}};
+            auto    statusConnection{_ourContext->getStatusInfo()};
 
+            _statusReceiver.reset(new nImO::ReceiveFromMulticast{_ourContext->getService(), statusConnection, gReceiveQueue});
             _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), _ourContext, setUpCallback, launchCallback});
             // create thread but don't start
             //                        if (0 == exitCode)
@@ -722,11 +855,23 @@ optionValues._logging = true;//!!!
         }
         catch (CRef(std::string) fault)
         {
+            ODL_S1s(fault); //####
             std::cerr << "Exception: " << fault << "\n";
+            throw;
+            
+        }
+        catch (CRef(std::exception) except)
+        {
+            ODL_S1(except.what()); //####
+            std::cerr << "Exception: " << except.what() << '\n';
+            throw;
+
         }
         catch (...)
         {
             ODL_LOG("Exception caught"); //####
+            throw;
+
         }
     }
     ODL_OBJEXIT(); //####
@@ -771,6 +916,7 @@ DisplayApplication::stopActivity
 {
     ODL_OBJENTER(); //####
     nImO::gKeepRunning = false;
+    _statusReceiver->stop();
     cleanUp();
     ODL_OBJEXIT(); //####
 } // DisplayApplication::stopActivity

@@ -39,8 +39,8 @@
 #if (! defined(WatcherApplication_H_))
 # define WatcherApplication_H_   /* Header guard */
 
-# include <JuceHeader.h>
 # include <Contexts/nImOsearchContext.h>
+# include <JuceHeader.h>
 # include <nImOreceiveFromMulticast.h>
 
 # if defined(__APPLE__)

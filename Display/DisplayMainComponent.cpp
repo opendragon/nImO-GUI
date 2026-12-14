@@ -150,28 +150,44 @@ DisplayMainComponent::checkForRegistry
         // First, a quick check for the registry
         nImO::DisableWaitForRegistry(true); // true enables 'one-shot'
         nImO::ServiceContext::addStandardHandlers(_theContext, false);
-        if (_theContext->findTheRegistry())
+        try
         {
-            // We found it, quickly, so do normal 'stuff'.
-            addLine("*** Registry found ***");
-            if (nullptr != _theSetter)
+            if (_theContext->findTheRegistry())
             {
-                (*_theSetter)();
+                // We found it, quickly, so do normal 'stuff'.
+                addLine("*** Registry found ***");
+                if (nullptr != _theSetter)
+                {
+                    (*_theSetter)();
+                }
+            }
+            else
+            {
+                addLine("*** Registry not found ***");
+                juce::DialogWindow::LaunchOptions   options;
+                auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
+
+                panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
+                options.dialogTitle = "Searching for Registry";
+                options.componentToCentreAround = this;
+                options.content.setOwned(panel.release());
+                options.useNativeTitleBar = false;
+                options.resizable = false;
+                options.launchAsync();
             }
         }
-        else
+        catch (CRef(std::exception) except)
         {
-            addLine("*** Registry not found ***");
-            juce::DialogWindow::LaunchOptions   options;
-            auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
+            ODL_S1(except.what()); //####
+            std::cerr << "Exception: " << except.what() << '\n';
+            throw;
 
-            panel->setSize(CheckRegistryComponent::kPreferredWidth, CheckRegistryComponent::kPreferredHeight);
-            options.dialogTitle = "Searching for Registry";
-            options.componentToCentreAround = this;
-            options.content.setOwned(panel.release());
-            options.useNativeTitleBar = false;
-            options.resizable = false;
-            options.launchAsync();
+        }
+        catch (...)
+        {
+            addLine("!!! Exception !!!");
+            throw;
+
         }
     }
     ODL_OBJEXIT(); //####

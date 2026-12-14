@@ -41,6 +41,7 @@
 
 # include <Contexts/nImOsinkContext.h>
 # include <JuceHeader.h>
+# include <nImOreceiveFromMulticast.h>
 # include <nImOserviceOptions.h>
 
 # if defined(__APPLE__)
@@ -227,6 +228,9 @@ class DisplayApplication final : public juce::JUCEApplication
 
         /*! @brief The name of the embedded service. */
         std::string _serviceName{"Display"s};
+
+        /*! @brief The receiver for status messages. */
+        std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;
 
         /*! @brief The connection to the Registry. */
         nImO::SpRegistryProxy   _theProxy;
