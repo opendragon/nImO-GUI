@@ -246,6 +246,10 @@ WatcherApplication::initialise
 
             nImO::SetSignalHandlers(nImO::CatchSignal);
             nImO::SetBreakHandler(cleanUp);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             _searchContext.reset(new nImO::SearchContext{"watcher"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_searchContext->getLoggingInfo()};

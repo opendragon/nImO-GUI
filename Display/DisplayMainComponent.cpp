@@ -111,7 +111,6 @@ DisplayMainComponent::~DisplayMainComponent
     (void)
 {
     ODL_OBJENTER(); //####
-    // disconnect?!?!?!
     ODL_OBJEXIT(); //####
 } // DisplayMainComponent::~DisplayMainComponent
 
@@ -129,12 +128,33 @@ DisplayMainComponent::addLine
 
     if (mml.lockWasGained())
     {
+        if (_somethingSeen)
+        {
+            _textArea->insertTextAtCaret("\n");
+        }
+        _textArea->moveCaretToEnd();
         if (nullptr != aLine)
         {
             _textArea->insertTextAtCaret(aLine);
         }
+        _somethingSeen = true;
+    }
+    ODL_OBJEXIT(); //####
+} // DisplayMainComponent::addLine
+
+void
+DisplayMainComponent::addLine
+    (const std::string &    aLine)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(aLine); //####
+    const juce::MessageManagerLock  mml{juce::Thread::getCurrentThread()};
+
+    if (mml.lockWasGained())
+    {
         _textArea->insertTextAtCaret("\n");
         _textArea->moveCaretToEnd();
+        _textArea->insertTextAtCaret(aLine);
     }
     ODL_OBJEXIT(); //####
 } // DisplayMainComponent::addLine
@@ -155,7 +175,7 @@ DisplayMainComponent::checkForRegistry
             if (_theContext->findTheRegistry())
             {
                 // We found it, quickly, so do normal 'stuff'.
-                addLine("*** Registry found ***");
+                addLine("*** Registry found ***"s);
                 if (nullptr != _theSetter)
                 {
                     (*_theSetter)();
@@ -163,7 +183,7 @@ DisplayMainComponent::checkForRegistry
             }
             else
             {
-                addLine("*** Registry not found ***");
+                addLine("*** Registry not found ***"s);
                 juce::DialogWindow::LaunchOptions   options;
                 auto                                panel{std::make_unique<CheckRegistryComponent>(_theLauncher)};
 

@@ -178,6 +178,10 @@ SliderApplication::initialise
                                         gSliderThreadStop = true;
                                         ODL_B1(gSliderThreadStop); //####
                                     });
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             _sourceContext.reset(new nImO::SourceContext{"Slider"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_sourceContext->getLoggingInfo()};

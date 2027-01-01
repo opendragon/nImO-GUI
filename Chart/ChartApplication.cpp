@@ -178,6 +178,10 @@ ChartApplication::initialise
                                         gChartThreadStop = true;
                                         ODL_B1(gChartThreadStop); //####
                                     });
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             _sinkContext.reset(new nImO::SinkContext{"Chart"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_sinkContext->getLoggingInfo()};

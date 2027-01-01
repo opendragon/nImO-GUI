@@ -177,6 +177,10 @@ ManagerApplication::initialise
                                         gManagerThreadStop = true;
                                         ODL_B1(gManagerThreadStop); //####
                                     });
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             _searchContext.reset(new nImO::SearchContext{"Manager"s, optionValues._logging});
             ODL_P1(_searchContext.get()); //####
             auto    loggingConnection{_searchContext->getLoggingInfo()};

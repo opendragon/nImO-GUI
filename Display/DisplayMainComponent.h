@@ -101,6 +101,12 @@ class DisplayMainComponent final : public juce::Component
         addLine
             (CPtr(char) aLine);
 
+        /*! @brief Add a line of text to the text area.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (const std::string &    aLine);
+
         void
         checkForRegistry
             (void);
@@ -144,6 +150,9 @@ class DisplayMainComponent final : public juce::Component
 
         /*! @brief A message box that is used for alerts. */
         juce::ScopedMessageBox  _messageBox;
+
+        /*! @brief @c true if there has been output already. */
+        bool    _somethingSeen{false};
 
         /*! @brief The collected messages. */
         Ptr(juce::TextEditor)   _textArea;

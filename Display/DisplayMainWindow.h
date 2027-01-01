@@ -103,6 +103,12 @@ class DisplayMainWindow final : public juce::DocumentWindow
         addLine
             (CPtr(char) aLine);
 
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (const std::string &    aLine);
+
         /*! @brief The 'close' button has been pressed. */
         void
         closeButtonPressed

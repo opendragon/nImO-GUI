@@ -133,6 +133,19 @@ DisplayMainWindow::addLine
 } // DisplayMainWindow::addLine
 
 void
+DisplayMainWindow::addLine
+    (const std::string &    aLine)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(aLine); //####
+    if (nullptr != _theMainComponent)
+    {
+        _theMainComponent->addLine(aLine);
+    }
+    ODL_OBJEXIT(); //####
+} // DisplayMainWindow::addLine
+
+void
 DisplayMainWindow::closeButtonPressed
     (void)
 {

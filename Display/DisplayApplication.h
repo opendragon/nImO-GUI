@@ -89,6 +89,12 @@ class DisplayApplication final : public juce::JUCEApplication
         addLine
             (CPtr(char) aLine);
 
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (const std::string &    aLine);
+
         /*! @brief Called when another copy of this application has been started.
          @param[in] commandLine The command line used to invoke the other copy of this application. */
         void
@@ -181,12 +187,6 @@ class DisplayApplication final : public juce::JUCEApplication
         finishSetUp
             (CRef(std::string)  theBase,
              CRef(std::string)  theInType);
-
-        /*! @brief Set up the active context and connect to the Registry.
-         @param[in] theOptions The options specified when launched.   */
-        void
-        setUpContextAndRegistry
-            (/*!!const nImO::ServiceOptions theOptions*/);
 
         /*! @brief Clean up any asynchronous activities that is still active. */
         void

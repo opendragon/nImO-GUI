@@ -102,6 +102,10 @@ DisplayThread::~DisplayThread
 {
     ODL_OBJENTER(); //####
     stopThread(2000);
+    auto    callback{_doIt}; // in case it's referred to before the delete operation completes.
+
+    _doIt = nullptr;
+    delete callback;
     ODL_OBJEXIT(); //####
 } // DisplayThread::~DisplayThread
 

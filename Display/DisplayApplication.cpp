@@ -108,6 +108,11 @@ class DisplayRunCallback final : public nImO::CallbackWithVoid
              const bool                         waitForConnections,
              CRef(std::string)                  inChannelPath);
 
+        /*! @brief The destructor. */
+        ~DisplayRunCallback
+            (void)
+            override;
+
     protected :
         // Protected methods.
 
@@ -165,7 +170,14 @@ DisplayRunCallback::DisplayRunCallback
     ODL_P2(context.get(), theProxy.get()); //####
     ODL_S2s(nodeName, inChannelPath); //####
     ODL_EXIT_P(this); //####
-}; // DisplayRunCallback::DisplayRunCallback
+} // DisplayRunCallback::DisplayRunCallback
+
+DisplayRunCallback::~DisplayRunCallback
+    (void)
+{
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
+} // DisplayRunCallback::~DisplayRunCallback
 
 bool
 DisplayRunCallback::operator()
@@ -206,13 +218,11 @@ DisplayRunCallback::operator()
                 contents->printToStringBuffer(buff);
                 auto    valString{buff.getString()};
 
-//std::cout << valString << "\n";
-//                _context->report("got something");
-_mainWindow->addLine("got something");
-
+                _mainWindow->addLine(valString);
             }
         }
     }
+    ODL_OBJEXIT_B(true); //####
     return true;
 } // DisplayRunCallback::operator()
 
@@ -247,6 +257,11 @@ class DisplaySetUpCallback final : public nImO::CallbackWithVoid
              std::shared_ptr<nImO::SinkContext> context,
              CRef(std::string)                  theBase,
              CRef(std::string)                  theInType);
+
+        /*! @brief The destructor. */
+        ~DisplaySetUpCallback
+            (void)
+            override;
 
     protected :
         // Protected methods.
@@ -296,6 +311,13 @@ DisplaySetUpCallback::DisplaySetUpCallback
     ODL_S2s(theBase, theInType); //####
     ODL_EXIT_P(this); //####
 } // DisplaySetUpCallback::DisplaySetUpCallback
+
+DisplaySetUpCallback::~DisplaySetUpCallback
+    (void)
+{
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
+} // DisplaySetUpCallback::~DisplaySetUpCallback
 
 bool
 DisplaySetUpCallback::operator()
@@ -352,6 +374,11 @@ class DisplayLaunchCallback final : public nImO::CallbackWithVoid
              std::shared_ptr<nImO::SinkContext> context,
              Ptr(DisplaySetUpCallback)          setter = nullptr);
 
+        /*! @brief The destructor. */
+        ~DisplayLaunchCallback
+            (void)
+            override;
+
     protected :
         // Protected methods.
 
@@ -396,6 +423,13 @@ DisplayLaunchCallback::DisplayLaunchCallback
     ODL_EXIT_P(this); //####
 } // DisplayLaunchCallback::DisplayLaunchCallback
 
+DisplayLaunchCallback::~DisplayLaunchCallback
+    (void)
+{
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
+} // DisplayLaunchCallback::~DisplayLaunchCallback
+
 bool
 DisplayLaunchCallback::operator()
     (void)
@@ -407,7 +441,7 @@ DisplayLaunchCallback::operator()
     {
         if (_context->findAndLaunchTheRegistry())
         {
-            _theApp->addLine("*** Registry launched ***");
+            _theApp->addLine("*** Registry launched ***"s);
             nImO::EnableWaitForRegistry();
             if (nullptr == _setter)
             {
@@ -446,19 +480,19 @@ DisplayLaunchCallback::operator()
                 {
                     if ((*_setter)())
                     {
-                        _theApp->addLine("*** Registry found ***");
+                        _theApp->addLine("*** Registry found ***"s);
                         okSoFar = true;
                     }
                     else
                     {
-                        _context->report("Problem during setup.");
+                        _context->report("Problem during setup."s);
                     }
                 }
             }
         }
         else
         {
-            _context->report("Failure to launch the Registry");
+            _context->report("Failure to launch the Registry."s);
         }
     }
     catch (CRef(std::exception) except)
@@ -580,6 +614,19 @@ DisplayApplication::addLine
 } // DisplayApplication::addLine
 
 void
+DisplayApplication::addLine
+    (const std::string &    aLine)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(aLine); //####
+    if (nullptr != _mainWindow)
+    {
+        _mainWindow->addLine(aLine);
+    }
+    ODL_OBJEXIT(); //####
+} // DisplayApplication::addLine
+
+void
 DisplayApplication::anotherInstanceStarted
     (CRef(juce::String) commandLine)
 {
@@ -618,7 +665,7 @@ DisplayApplication::cleanUp
             }
             else
             {
-                _ourContext->report(_inChannelPath + " could not be removed: " + localStatusWithBool.first.second);
+                _ourContext->report(_inChannelPath + " could not be removed: "s + localStatusWithBool.first.second);
             }
         }
         if (! nImO::gPendingStop)
@@ -634,7 +681,7 @@ DisplayApplication::cleanUp
             }
             else
             {
-                _ourContext->report(_nodeName + " could not be removed: " + localStatusWithBool.first.second);
+                _ourContext->report(_nodeName + " could not be removed: "s + localStatusWithBool.first.second);
             }
         }
     }
@@ -692,6 +739,10 @@ DisplayApplication::finishSetUp
                                     {
                                         _ourContext->addInputChannel(_inChannelPath);
                                         _inValid = true;
+                                        if (! _displayThread->startThread())
+                                        {
+                                            _ourContext->report("Thread could not be started."s);
+                                        }
                                     }
                                     else
                                     {
@@ -701,13 +752,13 @@ DisplayApplication::finishSetUp
                                 }
                                 else
                                 {
-                                    _ourContext->report(_inChannelPath + " could not be added: " + statusWithBool.first.second);
+                                    _ourContext->report(_inChannelPath + " could not be added: "s + statusWithBool.first.second);
                                     exitCode = 1;
                                 }
                             }
                             else
                             {
-                                _ourContext->report(basePath + " invalid");
+                                _ourContext->report(basePath + " invalid."s);
                                 exitCode = 1;
                             }
                         }
@@ -719,14 +770,14 @@ DisplayApplication::finishSetUp
                     }
                     else
                     {
-                        _ourContext->report(_nodeName + " could not be added: " + statusWithBool.first.second);
+                        _ourContext->report(_nodeName + " could not be added: "s + statusWithBool.first.second);
                         exitCode = 1;
                     }
                 }
             }
             else
             {
-                _ourContext->report(_nodeName + ": " + statusWithBool.first.second);
+                _ourContext->report(_nodeName + ": "s + statusWithBool.first.second);
                 exitCode = 1;
             }
         }
@@ -830,9 +881,12 @@ DisplayApplication::initialise
             {
                 nImO::SetSignalHandlers(nImO::CatchSignal);
             }
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             _nodeName = nImO::ConstructNodeName(optionValues._node, optionValues._randomNodeName, _serviceName, optionValues._tag,
                                                 ! optionValues._suppressStandardSuffix);
-optionValues._logging = true;//!!!
             _ourContext = std::make_shared<nImO::SinkContext>(_argc, _argv, _serviceName, optionValues._logging, _nodeName);
             auto    cleanup{new DisplayStopInputCallback{_ourContext.get()}};
 
@@ -846,12 +900,8 @@ optionValues._logging = true;//!!!
             _statusReceiver.reset(new nImO::ReceiveFromMulticast{_ourContext->getService(), statusConnection, gReceiveQueue});
             _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), _ourContext, setUpCallback, launchCallback});
             // create thread but don't start
-            //                        if (0 == exitCode)
-            //                        {
-            //                            _displayThread.reset(new DisplayThread{"Display",
-            //                                                                    new DisplayRunCallback{_ourContext, _mainWindow.get(), _nodeName, _theProxy,
-//                                                                                                        optionValues._waitForConnections, _inChannelPath, _inValid}});
-            //                        }
+            _displayThread.reset(new DisplayThread{"Display", new DisplayRunCallback{_ourContext, _mainWindow.get(), _nodeName, _theProxy,
+                                                                                    optionValues._waitForConnections, _inChannelPath}});//, _inValid}});
         }
         catch (CRef(std::string) fault)
         {
@@ -885,20 +935,6 @@ DisplayApplication::moreThanOneInstanceAllowed
     ODL_OBJEXIT_B(true); //####
     return true;
 } // DisplayApplication::moreThanOneInstanceAllowed
-
-void
-DisplayApplication::setUpContextAndRegistry
-    (/*!!const nImO::ServiceOptions theOptions*/)
-{
-    ODL_OBJENTER(); //####
-    _ourContext->report("setUpContextAndRegistry");
-
-// even more happens here!
-
-
-//!!    finishSetUp(theOptions);
-    ODL_OBJEXIT(); //####
-} // DisplayApplication::setUpContextAndRegistry
 
 void
 DisplayApplication::shutdown

@@ -125,6 +125,10 @@ std::cerr << "** Unimplemented **\n";
 
 #if 0
             nImO::SetSignalHandlers(nImO::CatchSignal);
+            if (nImO::ForceLogging())
+            {
+                optionValues._logging = true;
+            }
             nImO::SearchContext ourContext{"manage"s, optionValues._logging};
             auto                loggingConnection{ourContext.getLoggingInfo()};
             auto                registrySearchConnection{ourContext.getRegistrySearchInfo()};
