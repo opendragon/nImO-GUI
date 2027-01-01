@@ -532,8 +532,8 @@ DisplayStopInputCallback::operator()
     ODL_OBJENTER(); //####
     bool    result{true};
 
-    gReceiveQueue.stop();
     inherited::operator()();
+    juce::JUCEApplication::getInstance()->systemRequestedQuit();
     ODL_OBJEXIT_B(result); //####
     return result;
 } // DisplayStopInputCallback::operator()
@@ -917,6 +917,7 @@ DisplayApplication::stopActivity
     ODL_OBJENTER(); //####
     nImO::gKeepRunning = false;
     _statusReceiver->stop();
+    gReceiveQueue.stop();
     cleanUp();
     ODL_OBJEXIT(); //####
 } // DisplayApplication::stopActivity
