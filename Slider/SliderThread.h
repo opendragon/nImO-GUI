@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a thread to transfer SIGNAL data to a strip chart in a window.
+//  Contains:   The class declaration for a thread to transfer SIGNAL data to a window.
 //
 //  Written by: Norman Jaffe
 //
@@ -40,7 +40,7 @@
 # define SliderThread_H_ /* Header guard */
 
 # include <JuceHeader.h>
-# include <nImOreceiveQueue.h>
+# include <nImOcallbackWithVoid.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -48,13 +48,10 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a thread to transfer SIGNAL data to a strip chart in a window. */
+ @brief The class declaration for a thread to transfer data to a window. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
-
-// Forward declarations.
-class SliderMainWindow;
 
 /*! @brief A class to monitor the receive queue for the application. */
 class SliderThread final : public juce::Thread
@@ -76,12 +73,10 @@ class SliderThread final : public juce::Thread
 
         /*! @brief The constructor.
          @param[in] name The name of the thread.
-         @param[in] theQueue The queue to hold messages received by this thread.
-         @param[in] theWindow The window where the messages are to be displayed. */
+         @param[in] doIt The core of the run function. */
         SliderThread
-            (CRef(juce::String)         name,
-             Ref(nImO::ReceiveQueue)    theQueue,
-             Ptr(SliderMainWindow)      theWindow);
+            (CRef(juce::String)             name,
+             Ptr(nImO::CallbackWithVoid)    doIt = nullptr);
 
         /*! @brief The destructor. */
         ~SliderThread
@@ -109,11 +104,8 @@ class SliderThread final : public juce::Thread
     private :
         // Private fields.
 
-        /*! @brief The sequence of received messages. */
-        Ref(nImO::ReceiveQueue) _receiveQueue;
-
-        /*! @brief The window where the messages will be displayed. */
-        Ptr(SliderMainWindow)   _theWindow;
+        /*! @brief The core of the run loop function. */
+        Ptr(nImO::CallbackWithVoid) _doIt;
 
 };
 

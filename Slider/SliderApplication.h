@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a JUCE application to generate SIGNAL data from via a slider.
+//  Contains:   The class declaration for a JUCE GUI application to send SIGNAL data to a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -39,9 +39,10 @@
 #if (! defined(SliderApplication_H_))
 # define SliderApplication_H_   /* Header guard */
 
-# include <JuceHeader.h>
 # include <Contexts/nImOsourceContext.h>
+# include <JuceHeader.h>
 # include <nImOreceiveFromMulticast.h>
+# include <nImOserviceOptions.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -49,7 +50,7 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a JUCE application to generate SIGNAL data from via a slider. */
+ @brief The class declaration for a JUCE GUI application to send SIGNAL data to a channel. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
@@ -58,7 +59,7 @@
 class SliderMainWindow;
 class SliderThread;
 
-/*! @brief A class for a JUCE application to display SIGNAL data as a strip chart. */
+/*! @brief A class for a JUCE GUI application to send SIGNAL data to a channel. */
 class SliderApplication final : public juce::JUCEApplication
 {
     public :
@@ -73,12 +74,26 @@ class SliderApplication final : public juce::JUCEApplication
         /*! @brief The class that this class is derived from. */
         using inherited = juce::JUCEApplication;
 
+        friend class SliderSetUpCallback;
+
     public:
         // Public methods.
 
         /*! @brief The constructor. */
         SliderApplication
             (void);
+
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (CPtr(char) aLine);
+
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (const std::string &    aLine);
 
         /*! @brief Called when another copy of this application has been started.
          @param[in] commandLine The command line used to invoke the other copy of this application. */
@@ -100,6 +115,35 @@ class SliderApplication final : public juce::JUCEApplication
         getApplicationVersion
             (void)
             override;
+
+        /*! @brief Return the application context.
+         @return The application context. */
+        inline Ptr(nImO::SourceContext)
+        getContext
+            (void)
+        {
+            return _ourContext.get();
+        }
+
+        /*! @brief Return the name of the associated node.
+         @return The associated node name. */
+        inline std::string
+        getNodeName
+            (void)
+            const
+        {
+            return _nodeName;
+        }
+
+        /*! @brief Return the name of the embedded service.
+         @return The embedded service name. */
+        inline std::string
+        getServiceName
+            (void)
+            const
+        {
+            return _serviceName;
+        }
 
         /*! @brief Set up the internal state of this application.
          @param[in] commandLine The command line used to invoke this application. */
@@ -130,6 +174,18 @@ class SliderApplication final : public juce::JUCEApplication
     private :
         // Private methods.
 
+        /*! @brief Release channels and nodes for this application. */
+        void
+        cleanUp
+            (void);
+
+        /*! @brief Complete the set up of the operating conditions.
+         @param[in] theBase The base name for the output channel.
+         @return @c true if everything was set up. */
+        bool
+        finishSetUp
+            (CRef(std::string)  theBase);
+
         /*! @brief Clean up any asynchronous activities that is still active. */
         void
         stopActivity
@@ -144,29 +200,39 @@ class SliderApplication final : public juce::JUCEApplication
     private :
         // Private fields.
 
-#if 0
-    /*! @brief The receiver for log messages. */
-        std::shared_ptr<nImO::ReceiveFromMulticast> _logReceiver;
+        /*! @brief The number of command-line arguments. */
+        int _argc{0};
+
+        /*! @brief An array of command-line arguments. */
+        Handle(char)    _argv{nullptr};
+
+        /*! @brief The thread that handles received messages. */
+        std::unique_ptr<SliderThread>  _sliderThread;
+
+        /*! @brief The name of the output channel. */
+        std::string _outChannelPath;
+
+        /*! @brief @c true if the output channel is valid. */
+        bool    _outValid{false};
 
         /*! @brief The main window of this application. */
         std::unique_ptr<SliderMainWindow> _mainWindow;
 
-        /*! @brief The receiver for Registry search messages. */
-        std::shared_ptr<nImO::ReceiveFromMulticast> _registrySearchReceiver;
+        /*! @brief The name of this service node. */
+        std::string _nodeName;
 
         /*! @brief The context that manages asynchronous activities. */
-        std::shared_ptr<nImO::SourceContext>    _sourceContext;
+        std::shared_ptr<nImO::SourceContext>    _ourContext;
+
+        /*! @brief The name of the embedded service. */
+        std::string _serviceName{"Slider"s};
 
         /*! @brief The receiver for status messages. */
         std::shared_ptr<nImO::ReceiveFromMulticast> _statusReceiver;
 
-#endif//0
-        /*! @brief The thread that handles received messages. */
-        std::unique_ptr<SliderThread>  _chartThread;
+        /*! @brief The connection to the Registry. */
+        nImO::SpRegistryProxy   _theProxy;
 
 }; // SliderApplication
-
-/*! @brief The shared queue for incoming messages. */
-extern nImO::ReceiveQueue   gReceiveQueue;
 
 #endif // not defined(SliderApplication_H_)

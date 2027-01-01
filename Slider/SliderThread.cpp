@@ -37,14 +37,6 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "SliderThread.h"
-#include "SliderMainWindow.h"
-
-#include <BasicTypes/nImOinteger.h>
-#include <BasicTypes/nImOstring.h>
-#include <Containers/nImOarray.h>
-#include <Containers/nImOmap.h>
-#include <Containers/nImOstringBuffer.h>
-#include <nImOmainSupport.h>
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -55,7 +47,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief The class definition for a thread to transfer SIGNAL data to a strip chart in a window. */
+ @brief The class definition for a thread to transfer data to a window. */
 #if defined(__APPLE__)
 # pragma clang diagnostic pop
 #endif // defined(__APPLE__)
@@ -87,22 +79,26 @@ std::atomic_bool    gSliderThreadStop;
 #endif // defined(__APPLE__)
 
 SliderThread::SliderThread
-    (CRef(juce::String)         name,
-     Ref(nImO::ReceiveQueue)    theQueue,
-     Ptr(SliderMainWindow)      theWindow) :
-        inherited{name}, _receiveQueue{theQueue}, _theWindow{theWindow}
+    (CRef(juce::String)             name,
+     Ptr(nImO::CallbackWithVoid)    doIt) :
+        inherited{name}, _doIt{doIt}
 {
     ODL_ENTER(); //####
-    ODL_P2(&theQueue, theWindow); //####
+    ODL_S1s(name.toStdString()); //####
+    ODL_P1(doIt); //####
     ODL_EXIT_P(this); //####
 } // SliderThread::SliderThread
 
 SliderThread::~SliderThread
     (void)
 {
-    ODL_ENTER(); //####
+    ODL_OBJENTER(); //####
     stopThread(2000);
-    ODL_EXIT(); //####
+    auto    callback{_doIt}; // in case it's referred to before the delete operation completes.
+
+    _doIt = nullptr;
+    delete callback;
+    ODL_OBJEXIT(); //####
 } // SliderThread::~SliderThread
 
 #if defined(__APPLE__)
@@ -113,218 +109,13 @@ void
 SliderThread::run
     (void)
 {
-    ODL_ENTER(); //####
-#if 0
-    for ( ; nImO::gKeepRunning && (! gSliderThreadStop) && (! threadShouldExit()); )
+    ODL_OBJENTER(); //####
+    if (nullptr != _doIt)
     {
-        if (_receiveQueue.hasMessage())
-        {
-            auto        nextData{_receiveQueue.getNextMessage()};
-            std::string sourceTag;
-            bool        processThisMessage;
-
-            if (_theWindow->getEnableTracking())
-            {
-                switch (nextData->_tag)
-                {
-                    case nImO::kMessageFromLog :
-                        sourceTag = "%L% "s;
-                        processThisMessage = _theWindow->getWatchForLogMessages();
-                        break;
-
-                    case nImO::kMessageFromRegistrySearch :
-                        sourceTag = "%R% "s;
-                        processThisMessage = _theWindow->getWatchForRegistrySearchMessages();
-                        break;
-
-                    case nImO::kMessageFromStatus :
-                        sourceTag = "%S% "s;
-                        processThisMessage = _theWindow->getWatchForStatusMessages();
-                        break;
-
-                    default :
-                        processThisMessage = false;
-                        break;
-
-                }
-            }
-            else
-            {
-                processThisMessage = false;
-            }
-            if (nImO::gKeepRunning && processThisMessage && (! gSliderThreadStop) && (! threadShouldExit()))
-            {
-                time_t              rawTime;
-                std::string         nowAsString;
-                BAIP::address_v4    sender{nextData->_receivedAddress};
-                char                timeBuffer[80];
-                auto                addressString{"["s + sender.to_string() + "]"s};
-                nImO::StringBuffer  aLine;
-                nImO::StringBuffer  bLine;
-
-                time(&rawTime);
-                strftime(timeBuffer, sizeof(timeBuffer), "@%F/%T ", localtime(&rawTime));
-                if (auto asMap{nextData->_receivedMessage->asMap()}; nullptr == asMap)
-                {
-                    // 'old' style or a status message
-                    if (auto asArray{nextData->_receivedMessage->asArray()}; nullptr == asArray)
-                    {
-                        aLine.addString(addressString);
-                        aLine.addString(sourceTag);
-                        aLine.addString(timeBuffer);
-                        if (auto asString{nextData->_receivedMessage->asString()}; nullptr == asString)
-                        {
-                            nextData->_receivedMessage->printToStringBuffer(bLine);
-                            aLine.addBuffer(bLine);
-                            bLine.reset();
-                        }
-                        else
-                        {
-                            aLine.addString(asString->getValue());
-                        }
-                        _theWindow->addLine(aLine.getString().c_str());
-                    }
-                    else
-                    {
-                        for (size_t ii{0}, numElements{asArray->size()}; ii < numElements; ++ii)
-                        {
-                            auto    element{asArray->at(ii)};
-
-                            aLine.addString(addressString);
-                            aLine.addString(sourceTag);
-                            aLine.addString(timeBuffer);
-                            if (auto asString{element->asString()}; nullptr == asString)
-                            {
-                                element->printToStringBuffer(bLine);
-                                aLine.addBuffer(bLine);
-                                bLine.reset();
-                            }
-                            else
-                            {
-                                aLine.addString(asString->getValue());
-                            }
-                            _theWindow->addLine(aLine.getString().c_str());
-                            aLine.reset();
-                        }
-                    }
-                }
-                else
-                {
-                    auto            commandPortKey{std::make_shared<nImO::String>(nImO::kCommandPortKey)};
-                    auto            computerNameKey{std::make_shared<nImO::String>(nImO::kComputerNameKey)};
-                    auto            tagKey{std::make_shared<nImO::String>(nImO::kTagKey)};
-                    auto            messageKey{std::make_shared<nImO::String>(nImO::kMessageKey)};
-                    // Get the computer name
-                    nImO::SpValue   theComputerName;
-                    nImO::SpValue   theCommandPort;
-                    nImO::SpValue   theTag;
-
-                    if (auto anIterator{asMap->find(computerNameKey)}; anIterator == asMap->end())
-                    {
-                        theComputerName = nullptr;
-                    }
-                    else
-                    {
-                        theComputerName = anIterator->second;
-                    }
-                    // Get the command port
-                    if (auto anIterator{asMap->find(commandPortKey)}; anIterator == asMap->end())
-                    {
-                        theCommandPort = nullptr;
-                    }
-                    else
-                    {
-                        theCommandPort = anIterator->second;
-                    }
-                    // Get the tag
-                    if (auto anIterator{asMap->find(tagKey)}; anIterator == asMap->end())
-                    {
-                        theTag = nullptr;
-                    }
-                    else
-                    {
-                        theTag = anIterator->second;
-                    }
-                    // Get the message
-                    if (auto anIterator{asMap->find(messageKey)}; anIterator != asMap->end())
-                    {
-                        auto        theMessage{anIterator->second};
-                        std::string tagText;
-                        std::string computerNameText;
-                        std::string commandPortText;
-
-                        if (theTag)
-                        {
-                            if (auto asString{theTag->asString()}; nullptr != asString)
-                            {
-                                tagText = "#"s + asString->getValue();
-                            }
-                        }
-                        if (theComputerName)
-                        {
-                            if (auto asString{theComputerName->asString()}; nullptr != asString)
-                            {
-                                computerNameText = asString->getValue();
-                            }
-                        }
-                        if (theCommandPort)
-                        {
-                            if (auto asInteger{theCommandPort->asInteger()}; nullptr != asInteger)
-                            {
-                                commandPortText = "-"s + std::to_string(asInteger->getIntegerValue());
-                            }
-                        }
-                        auto    prefix{addressString + sourceTag + computerNameText + tagText + commandPortText + timeBuffer};
-
-                        if (auto asArray{theMessage->asArray()}; nullptr == asArray)
-                        {
-                            aLine.addString(prefix);
-                            if (auto asString{theMessage->asString()}; nullptr == asString)
-                            {
-                                theMessage->printToStringBuffer(bLine);
-                                aLine.addBuffer(bLine);
-                                bLine.reset();
-                            }
-                            else
-                            {
-                                aLine.addString(asString->getValue());
-                            }
-                            _theWindow->addLine(aLine.getString().c_str());
-                        }
-                        else
-                        {
-                            for (size_t ii{0}, numElements{asArray->size()}; ii < numElements; ++ii)
-                            {
-                                auto    element{asArray->at(ii)};
-
-                                aLine.addString(prefix);
-                                if (auto asString{element->asString()}; nullptr == asString)
-                                {
-                                    element->printToStringBuffer(bLine);
-                                    aLine.addBuffer(bLine);
-                                    bLine.reset();
-                                }
-                                else
-                                {
-                                    aLine.addString(asString->getValue());
-                                }
-                                _theWindow->addLine(aLine.getString().c_str());
-                                aLine.reset();
-                            }
-                        }
-                    }
-                }
-                nextData.reset();
-            }
-        }
-        else
-        {
-            yield();
-        }
+        (*_doIt)();
     }
-#endif//0
     sleep(100);
-    ODL_EXIT(); //####
+    ODL_OBJEXIT(); //####
 } // SliderThread::run
 
 #if defined(__APPLE__)

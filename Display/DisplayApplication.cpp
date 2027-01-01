@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class definition for a JUCE application to display data from a channel.
+//  Contains:   The class definition for a JUCE GUI application to display data from a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -49,7 +49,7 @@
 #include <nImOserviceOptions.h>
 #include <nImOstopInputCallback.h>
 
-#include <odlEnable.h>
+//#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)
@@ -58,7 +58,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief The class definition for a JUCE application to display data from a channel. */
+ @brief The class definition for a JUCE GUI application to display data from a channel. */
 #if defined(__APPLE__)
 # pragma clang diagnostic pop
 #endif // defined(__APPLE__)
@@ -901,7 +901,7 @@ DisplayApplication::initialise
             _mainWindow.reset(new DisplayMainWindow{appNameAsString.c_str(), _ourContext, setUpCallback, launchCallback});
             // create thread but don't start
             _displayThread.reset(new DisplayThread{"Display", new DisplayRunCallback{_ourContext, _mainWindow.get(), _nodeName, _theProxy,
-                                                                                    optionValues._waitForConnections, _inChannelPath}});//, _inValid}});
+                                                                                    optionValues._waitForConnections, _inChannelPath}});
         }
         catch (CRef(std::string) fault)
         {

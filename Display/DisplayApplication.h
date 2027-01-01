@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a JUCE application to display data from a channel.
+//  Contains:   The class declaration for a JUCE GUI application to display data from a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -50,7 +50,7 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a JUCE application to display data from a channel. */
+ @brief The class declaration for a JUCE GUI application to display data from a channel. */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
@@ -59,7 +59,7 @@
 class DisplayMainWindow;
 class DisplayThread;
 
-/*! @brief A class for a JUCE application to display data from a channel. */
+/*! @brief A class for a JUCE GUI application to display data from a channel. */
 class DisplayApplication final : public juce::JUCEApplication
 {
     public :

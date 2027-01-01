@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   A utility application to display data from a channel.
+//  Contains:   A JUCE GUI application to display data from a channel.
 //
 //  Written by: Norman Jaffe
 //

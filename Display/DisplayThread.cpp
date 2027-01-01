@@ -37,16 +37,8 @@
 //--------------------------------------------------------------------------------------------------
 
 #include "DisplayThread.h"
-#include "DisplayMainWindow.h"
 
-#include <BasicTypes/nImOinteger.h>
-#include <BasicTypes/nImOstring.h>
-#include <Containers/nImOarray.h>
-#include <Containers/nImOmap.h>
-#include <Containers/nImOstringBuffer.h>
-#include <nImOmainSupport.h>
-
-#include <odlEnable.h>
+//#include <odlEnable.h>
 #include <odlInclude.h>
 
 #if defined(__APPLE__)

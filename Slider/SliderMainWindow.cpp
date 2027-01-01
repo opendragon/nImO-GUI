@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class definition for a GUI window to display SIGNAL data as a strip chart.
+//  Contains:   The class definition for a GUI window to send SIGNAL data to a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -39,7 +39,7 @@
 #include <JuceHeader.h>
 
 #include "SliderMainWindow.h"
-//!!#include "SliderMainComponent.h"
+#include "SliderMainComponent.h"
 
 //#include <odlEnable.h>
 #include <odlInclude.h>
@@ -50,7 +50,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief The class definition for a GUI window to display SIGNAL data as a strip chart. */
+ @brief The class definition for a GUI window to send SIGNAL data to a channel. */
 #if defined(__APPLE__)
 # pragma clang diagnostic pop
 #endif // defined(__APPLE__)
@@ -80,83 +80,79 @@
 #endif // defined(__APPLE__)
 
 SliderMainWindow::SliderMainWindow
-    (CRef(juce::String) name) :
-        inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons}/*!!,
-        _theMainComponent{new SliderMainComponent}*/
+    (CRef(juce::String)             name,
+     nImO::SpServiceContext         theContext,
+     Ptr(nImO::CallbackWithVoid)    setUpFunctor,
+     Ptr(nImO::CallbackWithVoid)    launchFunctor) :
+        inherited{name, juce::Desktop::getInstance().getDefaultLookAndFeel().findColour(inherited::backgroundColourId), inherited::allButtons},
+        _theMainComponent{new SliderMainComponent{theContext, setUpFunctor, launchFunctor}}
 {
-    auto    mainDisplay{getParentMonitorArea()};
-    auto    height{mainDisplay.getHeight()};
-    auto    width{mainDisplay.getWidth()};
+    ODL_ENTER(); //####
+    ODL_S1s(name.toStdString()); //####
+    ODL_P3(theContext.get(), setUpFunctor, launchFunctor); //####
+    auto    mainSlider{getParentMonitorArea()};
+    auto    height{mainSlider.getHeight()};
+    auto    width{mainSlider.getWidth()};
     auto    minHeight{height / 8};
     auto    minWidth{width / 8};
     auto    initialHeight{minHeight};
     auto    initialWidth{minWidth};
 
     setUsingNativeTitleBar(true);
-//!!    setContentOwned(_theMainComponent, true);
+    setContentOwned(_theMainComponent, true);
     setResizable(true, true);
     setResizeLimits(minWidth, minHeight, width, height);
     centreWithSize(initialWidth, initialHeight);
     setDropShadowEnabled(true);
     setVisible(true);
+    ODL_EXIT_P(this); //####
 } // SliderMainWindow::SliderMainWindow
 
 SliderMainWindow::~SliderMainWindow
     (void)
 {
+    ODL_OBJENTER(); //####
+    ODL_OBJEXIT(); //####
 } // SliderMainWindow::~SliderMainWindow
 
 #if defined(__APPLE__)
 # pragma mark Actions and Accessors
 #endif // defined(__APPLE__)
 
-#if 0
 void
 SliderMainWindow::addLine
     (CPtr(char) aLine)
 {
-    _theMainComponent->addLine(aLine);
+    ODL_OBJENTER(); //####
+    ODL_S1(aLine); //####
+    if (nullptr != _theMainComponent)
+    {
+        _theMainComponent->addLine(aLine);
+    }
+    ODL_OBJEXIT(); //####
+} // SliderMainWindow::addLine
+
+void
+SliderMainWindow::addLine
+    (const std::string &    aLine)
+{
+    ODL_OBJENTER(); //####
+    ODL_S1s(aLine); //####
+    if (nullptr != _theMainComponent)
+    {
+        _theMainComponent->addLine(aLine);
+    }
+    ODL_OBJEXIT(); //####
 } // SliderMainWindow::addLine
 
 void
 SliderMainWindow::closeButtonPressed
     (void)
 {
+    ODL_OBJENTER(); //####
     juce::JUCEApplication::getInstance()->systemRequestedQuit();
+    ODL_OBJEXIT(); //####
 } // SliderMainWindow::closeButtonPressed
-
-bool
-SliderMainWindow::getEnableTracking
-    (void)
-    const
-{
-    return _theMainComponent->getEnableTracking();
-} // SliderMainWindow::getEnableTracking
-
-bool
-SliderMainWindow::getWatchForLogMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForLogMessages();
-} // SliderMainWindow::getWatchForLogMessages
-
-bool
-SliderMainWindow::getWatchForRegistrySearchMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForRegistrySearchMessages();
-} // SliderMainWindow::getWatchForRegistrySearchMessages
-
-bool
-SliderMainWindow::getWatchForStatusMessages
-    (void)
-    const
-{
-    return _theMainComponent->getWatchForStatusMessages();
-} // SliderMainWindow::getWatchForStatusMessages
-#endif//0
 
 #if defined(__APPLE__)
 # pragma mark Global functions

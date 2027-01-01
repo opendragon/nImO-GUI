@@ -53,9 +53,6 @@
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
-// Forward declarations.
-//class DisplayMainWindow;
-
 /*! @brief A class to monitor the receive queue for the application. */
 class DisplayThread final : public juce::Thread
 {

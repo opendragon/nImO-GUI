@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   The class declaration for a GUI window to display SIGNAL data as a strip chart.
+//  Contains:   The class declaration for a GUI window to send SIGNAL data to a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -39,8 +39,8 @@
 #if (! defined(SliderMainWindow_H_))
 # define SliderMainWindow_H_   /* Header guard */
 
+# include <Contexts/nImOserviceContext.h>
 # include <JuceHeader.h>
-# include <nImOcommon.h>
 
 # if defined(__APPLE__)
 #  pragma clang diagnostic push
@@ -48,15 +48,21 @@
 #  pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 # endif // defined(__APPLE__)
 /*! @file
- @brief The class declaration for a GUI window to display SIGNAL data as a strip chart. */
+ @brief The class declaration for a GUI window to send SIGNAL data to a channel */
 # if defined(__APPLE__)
 #  pragma clang diagnostic pop
 # endif // defined(__APPLE__)
 
 // Forward declarations.
+class SliderApplication;
 class SliderMainComponent;
 
-/*! @brief A class to provide a GUI window to display SIGNAL data as a strip chart. */
+namespace nImO
+{
+    class SearchContext;
+}; // nImO
+
+/*! @brief A class to provide a GUI window to send SIGNAL data to a channel. */
 class SliderMainWindow final : public juce::DocumentWindow
 {
     public :
@@ -75,21 +81,33 @@ class SliderMainWindow final : public juce::DocumentWindow
         // Public methods.
 
         /*! @brief The constructor.
-         @param[in] name The name of the window. */
+         @param[in] name The name of the window.
+         @param[in] theApp The owning application.
+         @param[in] theContext The active context.
+         @param[in] setUpFunctor A function to handle normal setup.
+         @param[in] launchFunctor A function to handle launching the Registry. */
         SliderMainWindow
-            (CRef(juce::String) name);
+            (CRef(juce::String)             name,
+             nImO::SpServiceContext         theContext,
+             Ptr(nImO::CallbackWithVoid)    setUpFunctor = nullptr,
+             Ptr(nImO::CallbackWithVoid)    launchFunctor = nullptr);
 
         /*! @brief The destructor. */
         ~SliderMainWindow
             (void)
             override;
 
-#if 0
-    /*! @brief Add a line of text to the window.
+        /*! @brief Add a line of text to the window.
          @param[in] aLine The text to add. */
         void
         addLine
             (CPtr(char) aLine);
+
+        /*! @brief Add a line of text to the window.
+         @param[in] aLine The text to add. */
+        void
+        addLine
+            (const std::string &    aLine);
 
         /*! @brief The 'close' button has been pressed. */
         void
@@ -97,35 +115,6 @@ class SliderMainWindow final : public juce::DocumentWindow
             (void)
             override;
 
-        /*! @brief Return whether tracking is enabled.
-         @return @c true if message tracking is enabled and @c false if message tracking is disabled. */
-        bool
-        getEnableTracking
-            (void)
-            const;
-
-        /*! @brief Return @c true if log messages are being tracked.
-         @return @c true if log messages are being tracked. */
-        bool
-        getWatchForLogMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if Registry search messages are being tracked.
-         @return @c true if Registry search messages are being tracked. */
-        bool
-        getWatchForRegistrySearchMessages
-            (void)
-            const;
-
-        /*! @brief Return @c true if status messages are being tracked.
-         @return @c true if status messages are being tracked. */
-        bool
-        getWatchForStatusMessages
-            (void)
-            const;
-#endif//0
-    
     protected :
         // Protected methods.
 
@@ -142,7 +131,7 @@ class SliderMainWindow final : public juce::DocumentWindow
         // Private fields.
 
         /*! @brief The main component of the window. */
-        Ptr(SliderMainComponent)    _theMainComponent;
+        Ptr(SliderMainComponent)   _theMainComponent;
 
         JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SliderMainWindow)
 

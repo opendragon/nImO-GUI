@@ -4,7 +4,7 @@
 //
 //  Project:    nImO
 //
-//  Contains:   A utility application to display SIGNAL data as a strip chart.
+//  Contains:   A JUCE GUI application to send SIGNAL data to a channel.
 //
 //  Written by: Norman Jaffe
 //
@@ -47,7 +47,7 @@
 # pragma clang diagnostic ignored "-Wdocumentation-unknown-command"
 #endif // defined(__APPLE__)
 /*! @file
- @brief A utility application to display SIGNAL data as a strip chart. */
+ @brief A JUCE GUI application to send SIGNAL data to a channel. */
 #if defined(__APPLE__)
 # pragma clang diagnostic pop
 #endif // defined(__APPLE__)

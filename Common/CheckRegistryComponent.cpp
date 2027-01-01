@@ -40,7 +40,7 @@
 
 #include <Contexts/nImOsearchContext.h>
 
-#include <odlEnable.h>
+//#include <odlEnable.h>
 #include <odlInclude.h>
 
 #define BUTTON_HEIGHT_  25

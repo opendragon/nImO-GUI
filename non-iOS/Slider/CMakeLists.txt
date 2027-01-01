@@ -63,12 +63,14 @@ juce_add_gui_app(${THIS_TARGET}
 juce_generate_juce_header(${THIS_TARGET})
 
 target_sources(${THIS_TARGET} PRIVATE
+                ${THIS_SHARED_DIR}/CheckRegistryComponent.cpp
                 ${THIS_SOURCE_DIR}/SliderApplication.cpp
                 ${THIS_SOURCE_DIR}/SliderMain.cpp
-                #${THIS_SOURCE_DIR}/WatcherMainComponent.cpp
+                ${THIS_SOURCE_DIR}/SliderMainComponent.cpp
                 ${THIS_SOURCE_DIR}/SliderMainWindow.cpp
-                #${THIS_SOURCE_DIR}/WatcherMenuBar.cpp
+                ${THIS_SOURCE_DIR}/SliderMenuBar.cpp
                 ${THIS_SOURCE_DIR}/SliderThread.cpp
+                ${THIS_SHARED_DIR}/MeasurableLabel.cpp
                 ${VERS_RESOURCE})
 
 target_include_directories(${THIS_TARGET} PRIVATE ${THIS_SOURCE_DIR} ${THIS_SHARED_DIR})

@@ -88,6 +88,10 @@
 		F676B4DC30C086430017EC7E /* WatcherMenuBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherMenuBar.cpp; sourceTree = "<group>"; };
 		F676B4DD30C086430017EC7E /* WatcherThread.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = WatcherThread.h; sourceTree = "<group>"; };
 		F676B4DE30C086430017EC7E /* WatcherThread.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = WatcherThread.cpp; sourceTree = "<group>"; };
+		F6A4BD8F30E824D700F99700 /* SliderMainComponent.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SliderMainComponent.h; sourceTree = "<group>"; };
+		F6A4BD9030E824D700F99700 /* SliderMainComponent.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SliderMainComponent.cpp; sourceTree = "<group>"; };
+		F6A4BD9130E824D700F99700 /* SliderMenuBar.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SliderMenuBar.h; sourceTree = "<group>"; };
+		F6A4BD9230E824D700F99700 /* SliderMenuBar.cpp */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = SliderMenuBar.cpp; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -241,8 +245,12 @@
 				F676B4C530C086430017EC7E /* SliderApplication.cpp */,
 				F676B4C630C086430017EC7E /* sliderIconBig.jpg */,
 				F676B4C730C086430017EC7E /* SliderMain.cpp */,
+				F6A4BD8F30E824D700F99700 /* SliderMainComponent.h */,
+				F6A4BD9030E824D700F99700 /* SliderMainComponent.cpp */,
 				F676B4C830C086430017EC7E /* SliderMainWindow.h */,
 				F676B4C930C086430017EC7E /* SliderMainWindow.cpp */,
+				F6A4BD9130E824D700F99700 /* SliderMenuBar.h */,
+				F6A4BD9230E824D700F99700 /* SliderMenuBar.cpp */,
 				F676B4CA30C086430017EC7E /* SliderThread.h */,
 				F676B4CB30C086430017EC7E /* SliderThread.cpp */,
 			);
